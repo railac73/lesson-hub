@@ -1,0 +1,1151 @@
+/* ==========================================================================
+   Lesson 07 : 유기농 식빵 & 소보로빵 전용 스타일시트
+   ws_han/common/css/style_07.css
+   Meta Astryx Chocolate CSS 테마 오버라이드 + 오프라인 OKLCH 폴백
+   Google Modern Web Guidance (View Transitions, Container Queries, Subgrid,
+   Native Popover + Anchor Positioning, Fluid Typography, WCAG AA)
+   ========================================================================== */
+
+:root,
+[data-astryx-theme="chocolate"] {
+  /* OS 다크 모드에서도 라이트 프레젠테이션 배경에 맞춰 어두운 초콜릿 잉크 고정 */
+  color-scheme: light;
+
+  /* === Chocolate Theme OKLCH Core Tokens (오프라인 폴백 겸용) === */
+  --choco-bg: oklch(0.982 0.011 78);
+  --choco-surface: oklch(1 0 0);
+  --choco-surface-soft: oklch(0.958 0.016 74);
+  --choco-surface-warm: oklch(0.945 0.024 72);
+  --choco-ink: oklch(0.24 0.032 45);
+  --choco-ink-secondary: oklch(0.42 0.032 50);
+  --choco-muted: oklch(0.52 0.025 55);
+
+  /* Astryx light-dark() 텍스트 토큰 라이트 배경용 오버라이드 */
+  --color-text-primary: var(--choco-ink);
+  --color-text-secondary: var(--choco-ink-secondary);
+  --color-text-gray: var(--choco-ink);
+  --font-family-heading: var(--font-sans);
+  --font-family-body: var(--font-sans);
+  --choco-border: oklch(0.88 0.022 68);
+  --choco-border-strong: oklch(0.76 0.035 58);
+  --choco-primary: oklch(0.38 0.075 45);
+  --choco-primary-hover: oklch(0.31 0.075 42);
+  --choco-primary-soft: oklch(0.94 0.025 60);
+
+  /* === 2종 품목 시그니처 토큰 (WCAG AA 4.5:1+ 명도 대비 보장) === */
+  /* 식빵 (Bread — 버터 골드) */
+  --accent-bread: oklch(0.85 0.14 85);
+  --accent-bread-soft: oklch(0.968 0.038 88);
+  --accent-bread-border: oklch(0.76 0.125 82);
+  --accent-bread-ink: oklch(0.32 0.08 75);
+
+  /* 소보로 (Soboro — 크럼블 브라운) */
+  --accent-soboro: oklch(0.55 0.12 55);
+  --accent-soboro-soft: oklch(0.952 0.03 65);
+  --accent-soboro-border: oklch(0.68 0.105 56);
+  --accent-soboro-ink: oklch(0.33 0.08 48);
+
+  /* 보조 상태 컬러 (경고 / 팁 / 성공) */
+  --status-warn-bg: oklch(0.96 0.045 65);
+  --status-warn-border: oklch(0.66 0.14 48);
+  --status-warn-ink: oklch(0.36 0.11 40);
+  --status-tip-bg: oklch(0.96 0.026 155);
+  --status-tip-border: oklch(0.55 0.11 155);
+  --status-tip-ink: oklch(0.31 0.08 155);
+
+  /* 섹션별 기본 테마 변수 */
+  --theme-color: var(--choco-primary);
+  --theme-bg-soft: var(--choco-primary-soft);
+
+  /* 타이포그래피 */
+  --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Nanum Myeongjo', 'Gowun Batang', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* 반경 & 그림자 */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 10px oklch(0.24 0.03 45 / 0.05);
+  --shadow-md: 0 10px 30px oklch(0.24 0.03 45 / 0.08);
+  --shadow-lg: 0 18px 44px oklch(0.24 0.03 45 / 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--choco-bg);
+  color: var(--choco-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  min-height: 100vh;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--choco-ink);
+  font-family: var(--font-sans);
+  text-wrap: balance;
+}
+
+p, li, td, dd {
+  color: var(--choco-ink);
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-soboro);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   SPA View Switching
+   ========================================================================== */
+.view {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.view.active {
+  display: block;
+  opacity: 1;
+}
+
+#slide-view.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding-bottom: 84px;
+}
+
+/* ==========================================================================
+   View Transitions API (점진적 향상 + Reduced Motion 대응)
+   ========================================================================== */
+#active-slide-title {
+  view-transition-name: slide-heading;
+}
+
+#active-slide-content {
+  view-transition-name: slide-stage;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(slide-stage) {
+    animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both fade-out-slide;
+  }
+  ::view-transition-new(slide-stage) {
+    animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both fade-in-slide;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .view,
+  .card,
+  .hub-home-link,
+  .popover-trigger,
+  .tab-btn {
+    transition: none !important;
+  }
+}
+
+@keyframes fade-out-slide {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes fade-in-slide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   1. HUB VIEW (기존 1~6강 통일 목차 화면)
+   ========================================================================== */
+#hub-view {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 40px clamp(20px, 5vw, 80px) 80px;
+}
+
+.hub-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hub-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--choco-surface);
+  border: 1px solid var(--choco-border);
+  border-radius: 999px;
+  color: var(--choco-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.hub-home-link:hover {
+  transform: translateY(-1px);
+  border-color: var(--choco-primary);
+  background: var(--choco-primary-soft);
+}
+
+.hub-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hub-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  color: var(--choco-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.page-subtitle {
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  color: var(--choco-ink-secondary);
+  margin-bottom: 18px;
+}
+
+.hub-start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--choco-primary);
+  color: oklch(0.99 0.005 80);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.hub-start-btn:hover {
+  background: var(--choco-primary-hover);
+  transform: translateY(-2px);
+}
+
+/* Sections */
+.section {
+  margin-bottom: 36px;
+}
+
+.section-header {
+  font-size: 19px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-left: 4px solid var(--sec-color, var(--choco-primary));
+  color: var(--sec-ink, var(--choco-primary));
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--choco-surface);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.num-range {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--sec-color, var(--choco-primary));
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 16px;
+}
+
+#hub-view .card {
+  background: var(--choco-surface);
+  border: 1px solid var(--choco-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+#hub-view .card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sec-color, var(--choco-primary));
+  box-shadow: var(--shadow-md);
+}
+
+#hub-view .card .card-num {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--sec-color, var(--choco-primary));
+  line-height: 1.1;
+}
+
+#hub-view .card .card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--choco-ink);
+  line-height: 1.4;
+}
+
+#hub-view .card .card-file {
+  font-size: 11.5px;
+  color: var(--choco-muted);
+  font-family: var(--font-mono);
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* 섹션별 초콜릿 팔레트 변주 */
+.section-intro { --sec-color: oklch(0.42 0.085 45); --sec-ink: oklch(0.32 0.075 45); }
+.section-1     { --sec-color: oklch(0.55 0.115 72); --sec-ink: oklch(0.34 0.08 70); }
+.section-2     { --sec-color: oklch(0.47 0.095 148); --sec-ink: oklch(0.31 0.075 148); }
+.section-3     { --sec-color: oklch(0.54 0.125 52); --sec-ink: oklch(0.34 0.09 48); }
+.section-outro { --sec-color: oklch(0.38 0.075 45); --sec-ink: oklch(0.30 0.07 45); }
+
+#slide-view.section-intro { --theme-color: oklch(0.42 0.085 45); --theme-bg-soft: oklch(0.95 0.02 65); }
+#slide-view.section-1     { --theme-color: oklch(0.50 0.11 72);  --theme-bg-soft: var(--accent-bread-soft); }
+#slide-view.section-2     { --theme-color: oklch(0.45 0.095 148); --theme-bg-soft: oklch(0.96 0.022 152); }
+#slide-view.section-3     { --theme-color: var(--accent-soboro); --theme-bg-soft: var(--accent-soboro-soft); }
+#slide-view.section-outro { --theme-color: var(--choco-primary); --theme-bg-soft: var(--choco-primary-soft); }
+
+/* ==========================================================================
+   2. SLIDE VIEW
+   ========================================================================== */
+.slide-progress-wrap {
+  width: 100%;
+  height: 5px;
+  background: var(--choco-border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+}
+
+#slide-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 5px;
+  display: block;
+  border: none;
+  background: transparent;
+}
+
+#slide-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+#slide-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--accent-soboro), var(--accent-bread));
+  transition: width 0.25s ease;
+}
+
+#slide-progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--accent-soboro), var(--accent-bread));
+}
+
+.container {
+  width: min(1240px, 100%);
+  flex: 1;
+  padding: 28px clamp(20px, 4.5vw, 64px) 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.slide-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.slide-section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--theme-bg-soft);
+  color: var(--theme-color);
+  border: 1px solid color-mix(in oklch, var(--theme-color) 28%, transparent);
+}
+
+.slide-mini-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--choco-muted);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.slide-mini-home:hover {
+  color: var(--choco-primary);
+  background: var(--choco-surface-soft);
+}
+
+.title {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 800;
+  color: var(--choco-ink);
+  letter-spacing: -0.025em;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 2.5px solid color-mix(in oklch, var(--theme-color) 32%, var(--choco-border));
+}
+
+#active-slide-content {
+  width: 100%;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Bottom Navigation Bar (기존 1~6강 .slide-nav 호환)
+   ========================================================================== */
+.slide-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  background: oklch(1 0 0 / 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--choco-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.slide-nav-inner {
+  width: min(1240px, 100%);
+  padding: 0 clamp(20px, 4.5vw, 64px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.nav-left { justify-self: start; }
+.nav-center { justify-self: center; display: flex; align-items: center; gap: 10px; }
+.nav-right { justify-self: end; }
+
+.slide-nav a,
+.slide-nav .nav-disabled {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+#nav-prev-btn,
+#nav-next-btn {
+  background: var(--choco-surface);
+  color: var(--choco-primary);
+  border: 1.5px solid var(--choco-border-strong);
+}
+
+a#nav-prev-btn:hover,
+a#nav-next-btn:hover {
+  background: var(--choco-primary);
+  color: #ffffff;
+  border-color: var(--choco-primary);
+}
+
+.slide-nav .nav-disabled {
+  background: var(--choco-surface-soft);
+  color: var(--choco-muted);
+  border: 1.5px solid var(--choco-border);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#nav-hub-btn {
+  background: var(--theme-bg-soft);
+  color: var(--theme-color);
+  border: 1.5px solid color-mix(in oklch, var(--theme-color) 35%, transparent);
+  font-family: var(--font-mono);
+}
+
+#nav-hub-btn:hover {
+  background: var(--theme-color);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Reusable Astryx-Styled Slide Components (Vanilla Semantic HTML)
+   ========================================================================== */
+.surface-card {
+  background: var(--choco-surface);
+  border: 1.5px solid var(--choco-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 2.4vw, 30px);
+  box-shadow: var(--shadow-sm);
+}
+
+.surface-card--soft {
+  background: var(--theme-bg-soft);
+  border-color: color-mix(in oklch, var(--theme-color) 35%, var(--choco-border));
+}
+
+.surface-card--bread {
+  background: var(--accent-bread-soft);
+  border: 2px solid var(--accent-bread-border);
+}
+
+.surface-card--soboro {
+  background: var(--accent-soboro-soft);
+  border: 2px solid var(--accent-soboro-border);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.badge--choco {
+  background: var(--choco-primary);
+  color: #ffffff;
+}
+
+.badge--bread {
+  background: var(--accent-bread);
+  color: var(--accent-bread-ink);
+  border: 1px solid var(--accent-bread-border);
+}
+
+.badge--soboro {
+  background: var(--accent-soboro);
+  color: #ffffff;
+}
+
+.badge--prep {
+  background: oklch(0.92 0.08 78);
+  color: oklch(0.32 0.09 50);
+  border: 1.5px solid oklch(0.68 0.13 62);
+}
+
+.badge--step {
+  background: var(--theme-color);
+  color: #ffffff;
+  font-size: 15px;
+  padding: 7px 16px;
+}
+
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--status-warn-border);
+  background: var(--status-warn-bg);
+  color: var(--status-warn-ink);
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.callout--tip {
+  border-color: var(--status-tip-border);
+  background: var(--status-tip-bg);
+  color: var(--status-tip-ink);
+}
+
+.callout--bread {
+  border-color: var(--accent-bread-border);
+  background: var(--accent-bread-soft);
+  color: var(--accent-bread-ink);
+}
+
+.callout--soboro {
+  border-color: var(--accent-soboro-border);
+  background: var(--accent-soboro-soft);
+  color: var(--accent-soboro-ink);
+}
+
+.callout i {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Cover & Emotional Slides
+   ========================================================================== */
+.cover-hero {
+  background:
+    radial-gradient(circle at 12% 18%, oklch(0.85 0.14 85 / 0.28), transparent 46%),
+    radial-gradient(circle at 88% 82%, oklch(0.55 0.12 55 / 0.22), transparent 48%),
+    linear-gradient(135deg, oklch(0.28 0.055 44), oklch(0.36 0.072 48));
+  color: oklch(0.98 0.01 80);
+  border-radius: 24px;
+  padding: clamp(36px, 5vw, 64px);
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: oklch(0.99 0.01 85);
+  margin: 20px 0 14px;
+}
+
+.cover-title .hl-bread {
+  color: var(--accent-bread);
+}
+
+.cover-sub {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  color: oklch(0.91 0.02 78);
+  max-width: 720px;
+  line-height: 1.65;
+}
+
+.cover-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid oklch(1 0 0 / 0.18);
+  font-size: 15px;
+  color: oklch(0.92 0.015 80);
+}
+
+.intro-quote-box {
+  background:
+    radial-gradient(circle at top right, var(--accent-bread-soft), transparent 55%),
+    var(--choco-surface);
+  border: 2px solid var(--choco-border);
+  border-radius: 24px;
+  padding: clamp(32px, 4.5vw, 56px);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.intro-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--choco-primary);
+  max-width: 820px;
+}
+
+.intro-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   Container Queries + Subgrid (2종 비교 카드: Slide 14, Slide 18)
+   ========================================================================== */
+.compare-container {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.compare-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.compare-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  gap: 14px;
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.compare-card--bread {
+  background: var(--accent-bread-soft);
+  border: 2px solid var(--accent-bread-border);
+}
+
+.compare-card--soboro {
+  background: var(--accent-soboro-soft);
+  border: 2px solid var(--accent-soboro-border);
+}
+
+.compare-metric {
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.compare-card--bread .compare-metric { color: var(--accent-bread-ink); }
+.compare-card--soboro .compare-metric { color: var(--accent-soboro-ink); }
+
+@container (max-width: 720px) {
+  .compare-subgrid {
+    grid-template-columns: 1fr;
+  }
+  .compare-card {
+    grid-template-rows: auto;
+    grid-row: auto;
+  }
+}
+
+/* ==========================================================================
+   Vanilla Tabs & Recipe Table (Slide 07)
+   ========================================================================== */
+.tabs-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1.5px solid var(--choco-border-strong);
+  background: var(--choco-surface);
+  color: var(--choco-ink-secondary);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--choco-primary);
+  color: #ffffff;
+  border-color: var(--choco-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.recipe-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--choco-border);
+  background: var(--choco-surface);
+}
+
+.recipe-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.recipe-table th {
+  background: var(--choco-surface-warm);
+  color: var(--choco-primary);
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--choco-border-strong);
+}
+
+.recipe-table td {
+  padding: 8.5px 14px;
+  border-bottom: 1px solid var(--choco-border);
+  color: var(--choco-ink);
+}
+
+.recipe-table tr:last-child td {
+  border-bottom: none;
+}
+
+.recipe-table .col-qty {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--choco-primary);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Native HTML Popover API + CSS Anchor Positioning (5개 핵심 용어)
+   ========================================================================== */
+.popover-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--accent-soboro);
+  background: var(--choco-surface);
+  color: var(--accent-soboro-ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.popover-trigger:hover {
+  background: var(--accent-soboro-soft);
+  transform: translateY(-1px);
+}
+
+.term-popover {
+  max-width: 390px;
+  width: calc(100vw - 32px);
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--choco-primary);
+  background: var(--choco-surface);
+  color: var(--choco-ink);
+  box-shadow: var(--shadow-lg);
+  margin: auto; /* Anchor 미지원 브라우저 중앙 폴백 */
+}
+
+.term-popover::backdrop {
+  background: oklch(0.2 0.03 45 / 0.22);
+  backdrop-filter: blur(2px);
+}
+
+.term-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--choco-border);
+}
+
+.term-popover-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--choco-primary);
+}
+
+.term-popover-close {
+  border: none;
+  background: var(--choco-surface-soft);
+  color: var(--choco-ink);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.term-popover p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--choco-ink-secondary);
+}
+
+@supports (anchor-name: --test) and (position-anchor: --test) {
+  .pop-anchor-poolish { anchor-name: --anchor-poolish; }
+  .pop-anchor-t65     { anchor-name: --anchor-t65; }
+  .pop-anchor-window  { anchor-name: --anchor-window; }
+  .pop-anchor-round   { anchor-name: --anchor-round; }
+  .pop-anchor-perf    { anchor-name: --anchor-perf; }
+
+  #pop-poolish { position-anchor: --anchor-poolish; }
+  #pop-t65     { position-anchor: --anchor-t65; }
+  #pop-window  { position-anchor: --anchor-window; }
+  #pop-round   { position-anchor: --anchor-round; }
+  #pop-perf    { position-anchor: --anchor-perf; }
+
+  .term-popover {
+    margin: 0;
+    position: fixed;
+    top: calc(anchor(bottom) + 10px);
+    left: anchor(left);
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+}
+
+/* ==========================================================================
+   Layout Helpers (Step / Grid / Timeline / Metrics)
+   ========================================================================== */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.metric-big {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 800;
+  color: var(--theme-color);
+  line-height: 1.1;
+  font-family: var(--font-mono);
+}
+
+.roadmap-flow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.roadmap-node {
+  background: var(--choco-surface);
+  border: 1.5px solid var(--choco-border);
+  border-radius: var(--radius-md);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.roadmap-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--choco-primary);
+  width: fit-content;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.step-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--choco-ink);
+}
+
+.step-bullet {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--theme-color);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.instructor-grid {
+  display: flex;
+  gap: 32px;
+  width: 100%;
+  min-height: 450px;
+  align-items: stretch;
+}
+
+.instructor-photo {
+  flex: 0.92;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--choco-border);
+  background: var(--choco-surface);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+}
+
+.instructor-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.timer-bar {
+  height: 14px;
+  border-radius: 999px;
+  background: oklch(0.9 0.015 70);
+  overflow: hidden;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.outro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-primary {
+  background: var(--choco-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--choco-primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--choco-surface);
+  color: var(--choco-primary);
+  border-color: var(--choco-border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--choco-primary-soft);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 960px) {
+  .two-col,
+  .three-col,
+  .intro-points {
+    grid-template-columns: 1fr;
+  }
+  .roadmap-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .instructor-grid {
+    flex-direction: column;
+  }
+  .instructor-photo {
+    max-height: 300px;
+  }
+}
