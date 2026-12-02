@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>강사 이력서 · 한혜숙 (라일락의 작업실) — A4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --ink-primary: #231c18;
+      --ink-secondary: #4e433c;
+      --ink-muted: #7e726a;
+      --accent-plum: #66466d;
+      --accent-plum-soft: #f5eff7;
+      --accent-plum-border: #decfe2;
+      --accent-gold: #ad733b;
+      --accent-gold-soft: #fbf6ef;
+      --accent-gold-border: #eadbc9;
+      --surface-warm: #faf7f3;
+      --surface-white: #ffffff;
+      --border-light: #e6dfd7;
+      --border-strong: #cfc4b8;
+      --good-green: #2c6644;
+      --good-bg: #eef7f1;
+      --bad-red: #9a3e35;
+      --bad-bg: #fdf1f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      color: var(--ink-primary);
+      background: #e9e4de;
+      line-height: 1.4;
+      font-size: 8.6pt;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* === Screen-only Floating Toolbar === */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(35, 28, 24, 0.95);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .toolbar-brand {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #f6eadc;
+    }
+
+    .toolbar-hint {
+      font-size: 12px;
+      color: #c9beb5;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tb-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .tb-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .tb-btn.active {
+      background: #66466d;
+      border-color: #9e75a8;
+    }
+
+    .tb-btn.primary {
+      background: #b37a42;
+      border-color: #c98f56;
+      font-weight: 600;
+    }
+
+    .tb-btn.primary:hover {
+      background: #c5884c;
+    }
+
+    /* === A4 Preview Wrapper === */
+    .pages-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 16px 48px;
+    }
+
+    body.single-page-mode #page-2 {
+      display: none !important;
+    }
+
+    /* === Exact A4 Sheet (210mm x 297mm) === */
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--surface-white);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 10.5mm 13mm 9.5mm 13mm;
+      box-shadow: 0 10px 36px rgba(35, 28, 24, 0.18);
+    }
+
+    .top-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3mm;
+      background: linear-gradient(90deg, var(--accent-plum) 0%, #865a7b 55%, var(--accent-gold) 100%);
+    }
+
+    /* === Page 1 Header === */
+    .doc-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 2.5mm;
+      border-bottom: 1.5px solid var(--ink-primary);
+      margin-bottom: 3.4mm;
+    }
+
+    .doc-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .doc-title {
+      font-family: 'Gowun Batang', serif;
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+
+    .doc-subtitle-en {
+      font-size: 7.4pt;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--accent-plum);
+      text-transform: uppercase;
+    }
+
+    .program-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-plum-soft);
+      border: 1px solid var(--accent-plum-border);
+      border-radius: 5px;
+      padding: 3.5px 9px;
+    }
+
+    .program-label {
+      font-size: 7.2pt;
+      font-weight: 700;
+      color: var(--accent-plum);
+      white-space: nowrap;
+    }
+
+    .program-value {
+      font-size: 8.2pt;
+      font-weight: 600;
+      color: var(--ink-primary);
+      outline: none;
+      min-width: 110px;
+    }
+
+    .program-value:focus,
+    .editable-mask:focus {
+      background: #fff;
+      box-shadow: 0 0 0 2px rgba(102, 70, 109, 0.25);
+      border-radius: 3px;
+      padding: 0 4px;
+      outline: none;
+    }
+
+    .editable-mask {
+      outline: none;
+    }
+
+    .contact-box .editable-mask:focus {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+    }
+
+    /* === Profile Hero === */
+    .profile-hero {
+      display: grid;
+      grid-template-columns: 27mm 1fr;
+      gap: 4.8mm;
+      margin-bottom: 3.2mm;
+      align-items: stretch;
+    }
+
+    .portrait-frame {
+      width: 27mm;
+      height: 33mm;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.2px solid var(--border-strong);
+      background: var(--surface-warm);
+      flex-shrink: 0;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 16%;
+      transform: scale(1.14);
+      transform-origin: 54% 18%;
+      display: block;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 1.8mm;
+      margin-bottom: 1.8mm;
+    }
+
+    .name-main {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .name-ko {
+      font-family: 'Gowun Batang', serif;
+      font-size: 15.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+    }
+
+    .name-hanja {
+      font-size: 9pt;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .role-badge {
+      font-size: 8.1pt;
+      font-weight: 600;
+      color: var(--accent-plum);
+      background: var(--accent-plum-soft);
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--accent-plum-border);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2mm 4.5mm;
+      margin-bottom: 1.8mm;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 8.1pt;
+    }
+
+    .meta-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .meta-k {
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: var(--ink-muted);
+      width: 13.5mm;
+      flex-shrink: 0;
+    }
+
+    .meta-v {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .specialty-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+
+    .spec-chip {
+      font-size: 7pt;
+      font-weight: 600;
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--accent-gold-border);
+      padding: 1.2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* === Quote Strip === */
+    .quote-strip {
+      background: var(--surface-warm);
+      border-left: 3px solid var(--accent-plum);
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      border-radius: 0 5px 5px 0;
+      padding: 2mm 3.5mm;
+      margin-bottom: 3.4mm;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7mm;
+    }
+
+    .quote-main {
+      font-family: 'Gowun Batang', serif;
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .quote-sub {
+      font-size: 7.7pt;
+      color: var(--ink-secondary);
+      line-height: 1.38;
+    }
+
+    /* === Section Title === */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8mm;
+      padding-bottom: 1mm;
+      border-bottom: 1.2px solid var(--accent-plum);
+    }
+
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sec-num {
+      font-size: 7.1pt;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent-plum);
+      padding: 0.8px 5px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .sec-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .sec-note {
+      font-size: 7.2pt;
+      color: var(--ink-muted);
+    }
+
+    /* === Tables === */
+    .resume-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.75pt;
+    }
+
+    .resume-table th {
+      background: var(--surface-warm);
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 7.25pt;
+      text-align: left;
+      padding: 1.25mm 1.8mm;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .resume-table td {
+      padding: 1.04mm 1.8mm;
+      border-bottom: 1px solid #efeae3;
+      vertical-align: middle;
+      line-height: 1.28;
+    }
+
+    .resume-table tr:last-child td {
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .col-date {
+      width: 24mm;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      font-size: 7.4pt;
+    }
+
+    .col-org {
+      width: 49mm;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .col-menu {
+      color: var(--ink-secondary);
+    }
+
+    .year-pill {
+      display: inline-block;
+      font-size: 6.6pt;
+      font-weight: 700;
+      padding: 0.4px 4px;
+      border-radius: 3px;
+      margin-right: 3px;
+      vertical-align: 0.5px;
+    }
+
+    .y-2026 {
+      background: var(--accent-plum);
+      color: #fff;
+    }
+
+    .y-2025 {
+      background: var(--accent-gold);
+      color: #fff;
+    }
+
+    .y-2024 {
+      background: #e8dfd5;
+      color: var(--ink-primary);
+    }
+
+    .y-2023 {
+      background: #f0ece7;
+      color: var(--ink-secondary);
+    }
+
+    .tag-type {
+      display: inline-block;
+      font-size: 6.5pt;
+      font-weight: 600;
+      color: var(--accent-plum);
+      background: var(--accent-plum-soft);
+      padding: 0.4px 3.5px;
+      border-radius: 3px;
+      margin-left: 2.5px;
+    }
+
+    /* === Bottom 2-Column Section on Page 1 === */
+    .two-col-bottom {
+      display: grid;
+      grid-template-columns: 1.26fr 0.94fr;
+      gap: 4.8mm;
+      margin-top: 3.4mm;
+    }
+
+    .cert-table td {
+      padding: 1.02mm 1.5mm;
+      font-size: 7.45pt;
+      line-height: 1.26;
+    }
+
+    .cert-date {
+      width: 18.2mm;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-size: 7.15pt;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      font-size: 6.35pt;
+      font-weight: 700;
+      padding: 0.4px 3.8px;
+      border-radius: 3px;
+      margin-right: 3px;
+    }
+
+    .cb-nat {
+      background: var(--accent-plum);
+      color: #fff;
+    }
+
+    .cb-lic {
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold-border);
+    }
+
+    .cb-edu {
+      background: #f2eee9;
+      color: var(--ink-secondary);
+    }
+
+    .award-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.45mm;
+    }
+
+    .award-item {
+      background: var(--surface-warm);
+      border: 1px solid var(--border-light);
+      border-radius: 4.5px;
+      padding: 1.45mm 2.4mm;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35mm;
+    }
+
+    .award-item.highlight {
+      background: var(--accent-plum-soft);
+      border-color: var(--accent-plum-border);
+    }
+
+    .award-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .award-title {
+      font-size: 7.75pt;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .award-year {
+      font-size: 6.95pt;
+      font-weight: 700;
+      color: var(--accent-plum);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .award-desc {
+      font-size: 7pt;
+      color: var(--ink-secondary);
+      line-height: 1.28;
+    }
+
+    /* === Page Footer & Attestation === */
+    .attestation-footer {
+      margin-top: auto;
+      padding-top: 2.2mm;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .attest-text {
+      font-size: 7.6pt;
+      color: var(--ink-secondary);
+    }
+
+    .attest-sign {
+      text-align: right;
+      font-size: 8pt;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .sign-name {
+      font-family: 'Gowun Batang', serif;
+      font-weight: 700;
+      font-size: 9.4pt;
+      letter-spacing: 0.14em;
+    }
+
+    .page-num {
+      font-size: 7.2pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* =============================================
+       PAGE 2 : PHILOSOPHY, PORTFOLIO & CURRICULUM
+    ============================================= */
+    .p2-running-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 2.2mm;
+      border-bottom: 1.3px solid var(--ink-primary);
+      margin-bottom: 3.8mm;
+    }
+
+    .p2-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .p2-brand strong {
+      font-family: 'Gowun Batang', serif;
+      font-size: 11.2pt;
+      color: var(--ink-primary);
+    }
+
+    .p2-brand span {
+      font-size: 7.8pt;
+      color: var(--accent-plum);
+      font-weight: 600;
+    }
+
+    .p2-tag {
+      font-size: 7.4pt;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* Philosophy 2-col */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.04fr;
+      gap: 4.2mm;
+      margin-bottom: 4.2mm;
+    }
+
+    .story-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 2.8mm 3.4mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+    }
+
+    .story-lead {
+      font-family: 'Gowun Batang', serif;
+      font-size: 8.9pt;
+      font-weight: 700;
+      color: var(--accent-plum);
+      line-height: 1.38;
+    }
+
+    .story-body {
+      font-size: 7.6pt;
+      color: var(--ink-secondary);
+      line-height: 1.46;
+    }
+
+    .diff-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3.5px;
+      margin-top: auto;
+      padding-top: 1mm;
+    }
+
+    .diff-pill {
+      font-size: 6.9pt;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      padding: 1px 6px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .ingredients-card {
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 2.8mm 3.4mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+      background: #fff;
+    }
+
+    .ing-title {
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ing-title span {
+      font-size: 7pt;
+      color: var(--good-green);
+      font-weight: 700;
+      background: var(--good-bg);
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    .ing-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2mm;
+      flex: 1;
+    }
+
+    .ing-col {
+      border-radius: 5px;
+      padding: 2mm 2.4mm;
+    }
+
+    .ing-col.good {
+      background: var(--good-bg);
+      border: 1px solid #cce3d4;
+    }
+
+    .ing-col.bad {
+      background: var(--bad-bg);
+      border: 1px solid #efd2cf;
+    }
+
+    .ing-col h4 {
+      font-size: 7.3pt;
+      font-weight: 700;
+      margin-bottom: 1.2mm;
+    }
+
+    .ing-col.good h4 {
+      color: var(--good-green);
+    }
+
+    .ing-col.bad h4 {
+      color: var(--bad-red);
+    }
+
+    .ing-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1mm;
+      color: var(--ink-primary);
+      font-size: 7.15pt;
+      line-height: 1.32;
+    }
+
+    /* 4-Photo Gallery Strip */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.8mm;
+      margin-bottom: 3.4mm;
+    }
+
+    .photo-card {
+      border: 1px solid var(--border-light);
+      border-radius: 5.5px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 23.5mm;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card img.cake-img {
+      object-position: center 45%;
+    }
+
+    .photo-caption {
+      padding: 1.2mm 1.5mm;
+      font-size: 7pt;
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-align: center;
+      background: var(--surface-warm);
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Curriculum Table */
+    .curr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.5pt;
+      margin-bottom: 3.8mm;
+    }
+
+    .curr-table th {
+      background: var(--surface-warm);
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 7.15pt;
+      text-align: left;
+      padding: 1.35mm 1.8mm;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .curr-table td {
+      padding: 1.25mm 1.8mm;
+      border-bottom: 1px solid #efeae3;
+      vertical-align: middle;
+      line-height: 1.3;
+    }
+
+    .curr-table tr:last-child td {
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .curr-no {
+      width: 13.5mm;
+      font-weight: 700;
+      color: var(--accent-plum);
+      font-size: 7.1pt;
+      white-space: nowrap;
+    }
+
+    .curr-name {
+      width: 34mm;
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .curr-target {
+      width: 24.5mm;
+      font-size: 7.1pt;
+    }
+
+    .target-pill {
+      display: inline-block;
+      padding: 0.8px 4.5px;
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 6.7pt;
+      white-space: nowrap;
+    }
+
+    .t-parent {
+      background: var(--accent-plum-soft);
+      color: var(--accent-plum);
+    }
+
+    .t-student {
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+    }
+
+    .t-senior {
+      background: var(--good-bg);
+      color: var(--good-green);
+    }
+
+    .t-all {
+      background: #efeae4;
+      color: var(--ink-primary);
+    }
+
+    .curr-desc {
+      color: var(--ink-secondary);
+    }
+
+    .curr-time {
+      width: 15.5mm;
+      text-align: right;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-size: 7.1pt;
+    }
+
+    /* Operation & Contact Box */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 3.8mm;
+      margin-bottom: 2mm;
+    }
+
+    .guide-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 2.6mm 3.4mm;
+    }
+
+    .guide-box h4 {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--accent-plum);
+      margin-bottom: 1.3mm;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05mm;
+      font-size: 7.3pt;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #2d2129 0%, #46324b 100%);
+      color: #fff;
+      border-radius: 6px;
+      padding: 2.8mm 3.6mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-box h4 {
+      font-family: 'Gowun Batang', serif;
+      font-size: 8.6pt;
+      color: #f6e6d3;
+      margin-bottom: 1.2mm;
+    }
+
+    .contact-lines {
+      font-size: 7.45pt;
+      color: #eee6f0;
+      line-height: 1.5;
+    }
+
+    .contact-biz {
+      margin-top: 1.4mm;
+      padding-top: 1.3mm;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 6.9pt;
+      color: #d6c9d9;
+    }
+
+    /* === Print Rules === */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .screen-toolbar {
+        display: none !important;
+      }
+
+      .pages-wrapper {
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+
+      .a4-page {
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      body.single-page-mode #page-1 {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .program-value:focus {
+        box-shadow: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Screen-only Control Bar -->
+  <div class="screen-toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-brand">라일락의 작업실 · 한혜숙 강사 이력서 (A4)</span>
+      <span class="toolbar-hint">웹 공개용으로 개인정보가 마스킹되어 있습니다. 지원 프로그램·연락처 등을 클릭해 직접 수정 후 인쇄·PDF 저장할 수 있습니다.</span>
+    </div>
+    <div class="toolbar-actions">
+      <a class="tb-btn" href="../index.html">← 자료 홈</a>
+      <button class="tb-btn active" id="btn-full" type="button" onclick="setMode('full')">전체 (2페이지)</button>
+      <button class="tb-btn" id="btn-single" type="button" onclick="setMode('single')">요약 (1페이지)</button>
+      <button class="tb-btn primary" type="button" onclick="window.print()">🖨️ A4 인쇄 / PDF 저장</button>
+    </div>
+  </div>
+
+  <div class="pages-wrapper">
+
+    <!-- ==================== PAGE 1 : 공식 강사 이력서 ==================== -->
+    <section class="a4-page" id="page-1">
+      <div class="top-accent-bar"></div>
+
+      <!-- Document Header -->
+      <header class="doc-header">
+        <div class="doc-title-group">
+          <h1 class="doc-title">강사 이력서</h1>
+          <span class="doc-subtitle-en">Instructor Resume</span>
+        </div>
+        <div class="program-box">
+          <span class="program-label">지원 프로그램</span>
+          <span class="program-value" contenteditable="true" spellcheck="false" title="클릭하여 지원 프로그램명을 수정할 수 있습니다">첨가물이 없는 건강한 홈베이킹 교육</span>
+        </div>
+      </header>
+
+      <!-- Profile Hero -->
+      <section class="profile-hero">
+        <div class="portrait-frame">
+          <img src="images/instructor.png" alt="한혜숙 강사 프로필 사진" />
+        </div>
+        <div class="profile-info">
+          <div class="name-row">
+            <div class="name-main">
+              <span class="name-ko">한혜숙</span>
+              <span class="name-hanja">韓惠淑</span>
+            </div>
+            <span class="role-badge">라일락의 작업실 대표 · 제과제빵 전문 강사</span>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-k">생년월일</span>
+              <span class="meta-v editable-mask" contenteditable="true" spellcheck="false" title="클릭하여 수정 가능">1974. **. **</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-k">연락처</span>
+              <span class="meta-v editable-mask" contenteditable="true" spellcheck="false" title="클릭하여 수정 가능">010-****-****</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-k">이메일</span>
+              <span class="meta-v editable-mask" contenteditable="true" spellcheck="false" title="클릭하여 수정 가능">rai*****@gmail.com</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-k">활동지역</span>
+              <span class="meta-v">경기 하남 · 서울 · 수도권 출강</span>
+            </div>
+            <div class="meta-item full">
+              <span class="meta-k">현주소</span>
+              <span class="meta-v editable-mask" contenteditable="true" spellcheck="false" title="클릭하여 수정 가능">경기도 하남시 *** (상세 주소 비공개)</span>
+            </div>
+          </div>
+
+          <div class="specialty-row">
+            <span class="spec-chip">천연발효빵 마스터</span>
+            <span class="spec-chip">유기농 구움과자·케이크 디자인</span>
+            <span class="spec-chip">학교·복지관 맞춤 출강</span>
+            <span class="spec-chip">제과제빵 소품 제작</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quote Strip -->
+      <div class="quote-strip">
+        <div class="quote-main">“요리와 베이킹을 좋아해서 30년 야매 베이킹 인생에 마침표를 찍은 여자”</div>
+        <div class="quote-sub">
+          유기농 밀가루·100% 우유버터·비정제 원당·무항생제 달걀 등 정직한 식재료만을 고집하며, 아이부터 어르신까지 누구나 소화가 편하고 안심할 수 있는 따뜻한 홈베이킹 교육을 전합니다.
+        </div>
+      </div>
+
+      <!-- 01. 주요 강의 및 교육 이력 -->
+      <section>
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-num">01</span>
+            <h2 class="sec-title">주요 강의 및 교육 이력</h2>
+          </div>
+          <span class="sec-note">2023 ~ 2026 · 초·중·고교 및 복지관 출강 실적 (최신순)</span>
+        </div>
+
+        <table class="resume-table">
+          <thead>
+            <tr>
+              <th style="width: 24mm;">기간 / 일자</th>
+              <th style="width: 49mm;">기관 및 교육과정</th>
+              <th>교육 내용 및 실습 품목</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2026">26</span>2026.11</td>
+              <td class="col-org">하남경영고등학교 <span class="tag-type">학부모 특강</span></td>
+              <td class="col-menu">유기농 식빵 &amp; 소보로빵 (풀리쉬 사전반죽·T65 천연발효 홈베이킹)</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2026">26</span>2026.11.06</td>
+              <td class="col-org">청구노인복지관 <span class="tag-type">시니어</span></td>
+              <td class="col-menu">모카 마들렌 베이킹 교육 (어르신 맞춤형 저자극 구움과자)</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2026">26</span>2026.10.26</td>
+              <td class="col-org">하남중학교 <span class="tag-type">진로체험</span></td>
+              <td class="col-menu">고구마 크럼블 머핀 만들기 &amp; 시판 제과 식품성분 비교 탐구</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2026">26</span>2026.09</td>
+              <td class="col-org">산곡초등학교 <span class="tag-type">특강·학부모</span></td>
+              <td class="col-menu">귀여운 곰돌이 마들렌 케이크 (초코펜·무스띠 데코) · 무농약 수제 청귤청</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2026">26</span>2026.06~07</td>
+              <td class="col-org">약수노인복지관 <span class="tag-type">시니어</span></td>
+              <td class="col-menu">유기농 식빵 감자샐러드 샌드위치(06.26), 곰돌이 마들렌(07.03), 오픈 단팥빵</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2026">26</span>2026.06</td>
+              <td class="col-org">산곡초등학교 <span class="tag-type">학부모 교육</span></td>
+              <td class="col-menu">모카 파운드 케이크 (발효버터·유기농 박력분·디카페인 커피 활용)</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2025">25</span>2025.09.25</td>
+              <td class="col-org">산곡초등학교 <span class="tag-type">학부모 교육</span></td>
+              <td class="col-menu">제주 무농약 청귤 &amp; 비정제 원당 수제 청귤청 만들기</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2025">25</span>2025.09.01</td>
+              <td class="col-org">하남경영고등학교 <span class="tag-type">학부모 교육</span></td>
+              <td class="col-menu">모카 파운드 케이크 만들기</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2025">25</span>2025.07.04</td>
+              <td class="col-org">산곡초등학교 <span class="tag-type">학부모 교육</span></td>
+              <td class="col-menu">보우짱(미니 단호박) 크럼블 케이크 · 머핀 만들기</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2025">25</span>2025.04.24</td>
+              <td class="col-org">남한중학교 <span class="tag-type">학부모 교육</span></td>
+              <td class="col-menu">모카 파운드 케이크 만들기</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2024">24</span>2024.12.16</td>
+              <td class="col-org">서부초등학교 <span class="tag-type">출판의 날</span></td>
+              <td class="col-menu">출판의 날 기념 간식·답례품 만들기 (단짠 콘 쿠키, 제주 당근 머핀)</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2024">24</span>2024.11.15</td>
+              <td class="col-org">산곡초등학교 <span class="tag-type">학부모 교육</span></td>
+              <td class="col-menu">수제 파운드 케이크 만들기</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2024">24</span>2024.11.04~18</td>
+              <td class="col-org">서부초등학교 <span class="tag-type">학부모 3회</span></td>
+              <td class="col-menu">초코 머핀, 오트밀 초코칩 쿠키, 파운드 케이크 (시리즈 베이킹 과정)</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2024">24</span>2024.10.27~30</td>
+              <td class="col-org">감일초등학교 <span class="tag-type">5학년 생태</span></td>
+              <td class="col-menu">초등 5학년 생태교육 연계 고구마 머핀 만들기</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2024">24</span>2024.10.19</td>
+              <td class="col-org">감일초등학교 <span class="tag-type">학부모 교육</span></td>
+              <td class="col-menu">누구나 라자냐 &amp; 그리스식 샐러드 쿠킹 클래스</td>
+            </tr>
+            <tr>
+              <td class="col-date"><span class="year-pill y-2023">23</span>2023</td>
+              <td class="col-org">산곡초등학교 <span class="tag-type">학부모 교육</span></td>
+              <td class="col-menu">누구나 라자냐 &amp; 그리스식 샐러드 쿠킹 클래스</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Bottom 2-Column: 02. 자격/수료 + 03. 대표 활동/수상 -->
+      <div class="two-col-bottom">
+        <!-- Left: 02. 자격 및 전문 수료 -->
+        <section>
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <span class="sec-num">02</span>
+              <h2 class="sec-title">자격 및 전문 수료</h2>
+            </div>
+            <span class="sec-note">총 9건</span>
+          </div>
+
+          <table class="resume-table cert-table">
+            <tbody>
+              <tr>
+                <td class="cert-date">2025.03.03</td>
+                <td><span class="cert-badge cb-lic">자격</span><strong>아동요리지도사 1급</strong> 취득</td>
+              </tr>
+              <tr>
+                <td class="cert-date">2025.02.17</td>
+                <td><span class="cert-badge cb-lic">자격</span><strong>아동교육지도사 1급</strong> 취득</td>
+              </tr>
+              <tr>
+                <td class="cert-date">2023.05.26</td>
+                <td><span class="cert-badge cb-edu">수료</span>종로호텔제과직업전문학교 <strong>천연발효빵 과정</strong></td>
+              </tr>
+              <tr>
+                <td class="cert-date">2023.05.23</td>
+                <td><span class="cert-badge cb-lic">자격</span><strong>천연발효빵 마스터</strong> 자격 취득</td>
+              </tr>
+              <tr>
+                <td class="cert-date">2023.03.07</td>
+                <td><span class="cert-badge cb-edu">수료</span>종로호텔제과직업전문학교 <strong>케이크디자인 과정</strong></td>
+              </tr>
+              <tr>
+                <td class="cert-date">2023.02.03</td>
+                <td><span class="cert-badge cb-edu">수료</span>아동건강생활 코치 양성과정 수료 ((주)디에이블)</td>
+              </tr>
+              <tr>
+                <td class="cert-date">2022.10.11</td>
+                <td><span class="cert-badge cb-edu">수료</span>퍼스트아카데미 <strong>제과 과정</strong> 수료</td>
+              </tr>
+              <tr>
+                <td class="cert-date">2022.09.15</td>
+                <td><span class="cert-badge cb-nat">국가</span><strong>국가공인 제빵기능사</strong> 자격 취득</td>
+              </tr>
+              <tr>
+                <td class="cert-date">2022.07.19</td>
+                <td><span class="cert-badge cb-edu">수료</span>퍼스트아카데미 <strong>제빵 과정</strong> 수료</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Right: 03. 대표 경력 및 수상 이력 -->
+        <section>
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <span class="sec-num">03</span>
+              <h2 class="sec-title">대표 활동 및 수상</h2>
+            </div>
+            <span class="sec-note">주요 경력</span>
+          </div>
+
+          <ul class="award-list">
+            <li class="award-item highlight">
+              <div class="award-top">
+                <span class="award-title">라일락의 작업실 대표</span>
+                <span class="award-year">2024.10 ~ 현재</span>
+              </div>
+              <div class="award-desc">유기농·천연발효 홈베이킹 출강 및 제과제빵 소품 제작</div>
+            </li>
+            <li class="award-item">
+              <div class="award-top">
+                <span class="award-title">국회의원 표창장 수상</span>
+                <span class="award-year">2025</span>
+              </div>
+              <div class="award-desc">지역사회 교육·나눔 활동 공로 표창</div>
+            </li>
+            <li class="award-item">
+              <div class="award-top">
+                <span class="award-title">하남시장 감사장 · 한벚재단 감사장</span>
+                <span class="award-year">2023</span>
+              </div>
+              <div class="award-desc">하남시장 감사장 및 한벚재단 20년 지속 기부 감사장</div>
+            </li>
+            <li class="award-item">
+              <div class="award-top">
+                <span class="award-title">하남발도르프 숲골어린이집 대표</span>
+                <span class="award-year">2014.07 ~ 2017.02</span>
+              </div>
+              <div class="award-desc">아동 중심 교육·건강한 먹거리 환경 운영</div>
+            </li>
+            <li class="award-item">
+              <div class="award-top">
+                <span class="award-title">아토피 환아용 무첨가 찐빵 연구</span>
+                <span class="award-year">2010</span>
+              </div>
+              <div class="award-desc">첨가물 없는 건강한 베이킹 여정의 출발점</div>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Official Attestation Footer -->
+      <footer class="attestation-footer">
+        <div class="attest-text">위 기재 사항은 사실과 다름이 없음을 확인합니다.</div>
+        <div class="attest-sign">
+          <span>2026년 12월 2일</span>
+          <span>작성자(강사) : <span class="sign-name">한 혜 숙</span> (인)</span>
+          <span class="page-num" id="p1-num">1 / 2</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 2 : 강사 소개 · 교육 철학 & 대표 커리큘럼 ==================== -->
+    <section class="a4-page" id="page-2">
+      <div class="top-accent-bar"></div>
+
+      <!-- Running Header -->
+      <header class="p2-running-header">
+        <div class="p2-brand">
+          <strong>한혜숙 강사</strong>
+          <span>라일락의 작업실 · 교육 철학 및 대표 커리큘럼</span>
+        </div>
+        <span class="p2-tag">CURRICULUM &amp; PORTFOLIO</span>
+      </header>
+
+      <!-- 04. 강사 소개 및 교육 철학 -->
+      <section>
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-num">04</span>
+            <h2 class="sec-title">강사 소개 및 건강한 베이킹 철학</h2>
+          </div>
+          <span class="sec-note">아토피 아이도, 어르신도 안심하고 즐기는 정직한 먹거리 교육</span>
+        </div>
+
+        <div class="philosophy-grid">
+          <div class="story-box">
+            <div class="story-lead">“가격보다 재료가 먼저입니다. 아토피가 있는 아이도, 소화가 힘든 어르신도 편안히 드시는 빵을 만듭니다.”</div>
+            <p class="story-body">
+              시판 빵을 먹은 뒤 아토피가 심해지던 딸아이를 위해 식품 성분표를 살피며 직접 찐빵을 만들기 시작한 것이 출발점이었습니다. 국가공인 제빵기능사, 천연발효빵 마스터, 아동요리·아동교육지도사 1급 및 아동건강생활 코치 과정을 수료하며 30년 홈베이킹 경험에 전문성을 더했습니다.
+            </p>
+            <p class="story-body">
+              단순 실습을 넘어 <strong>식재료 영양·시판 빵 성분표 비교·풀리쉬 사전반죽의 소화 원리</strong>까지 눈높이에 맞춰 알기 쉽게 전달합니다.
+            </p>
+            <div class="diff-pills">
+              <span class="diff-pill">자체 시각 교안(HTML·PPT) 완비</span>
+              <span class="diff-pill">시판 빵 성분 분석</span>
+              <span class="diff-pill">연령별 난이도 조절</span>
+            </div>
+          </div>
+
+          <div class="ingredients-card">
+            <div class="ing-title">
+              라일락의 작업실 정직한 식재료 원칙
+              <span>무첨가 지향</span>
+            </div>
+            <div class="ing-compare">
+              <div class="ing-col good">
+                <h4>✓ 사용하는 정직한 재료</h4>
+                <ul>
+                  <li>• <strong>유기농 밀가루</strong> (강력·박력·T65)</li>
+                  <li>• <strong>100% 우유(발효)버터</strong></li>
+                  <li>• <strong>비정제 원당</strong> (사탕수수 즙)</li>
+                  <li>• <strong>무항생제 달걀</strong> · 목초우유</li>
+                  <li>• <strong>풀리쉬 사전반죽</strong> · 국산 천일염</li>
+                  <li>• 제주 무농약 청귤·국산 고구마</li>
+                </ul>
+              </div>
+              <div class="ing-col bad">
+                <h4>✕ 배제하는 인공 첨가물</h4>
+                <ul>
+                  <li>• 가공버터 · 마가린 · 쇼트닝</li>
+                  <li>• 정제 백설탕 · 액상과당</li>
+                  <li>• 표백·개량제 첨가 밀가루</li>
+                  <li>• 시판 전란액 · 인공 유화제</li>
+                  <li>• 합성 보존료 · 인공 향료</li>
+                  <li>• 소화 부담 주는 과도한 이스트</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. 대표 보유 교육 커리큘럼 (기존 8개 레슨 + 인기 특강) -->
+      <section>
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-num">05</span>
+            <h2 class="sec-title">대표 보유 교육 커리큘럼 (자체 교안 8종 + 인기 특강)</h2>
+          </div>
+          <span class="sec-note">대상·예산·시간에 맞춰 커리큘럼 맞춤 조합 가능</span>
+        </div>
+
+        <!-- 4 Real Visual Thumbnails -->
+        <div class="photo-strip">
+          <figure class="photo-card">
+            <img class="cake-img" src="images/bear_cake.jpg" alt="곰돌이 마들렌 케이크" />
+            <figcaption class="photo-caption">곰돌이 마들렌 케이크 (특강)</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/sweet_potato_muffin.png" alt="고구마 크럼블 머핀" />
+            <figcaption class="photo-caption">고구마 크럼블 머핀 (진로·생태)</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/pumpkin_muffin.png" alt="보우짱 크럼블 머핀" />
+            <figcaption class="photo-caption">보우짱 크럼블 머핀 (학부모)</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/cheongyul.jpg" alt="제주 무농약 수제 청귤청" />
+            <figcaption class="photo-caption">제주 무농약 수제 청귤청</figcaption>
+          </figure>
+        </div>
+
+        <!-- Structured Curriculum Table -->
+        <table class="curr-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>프로그램명</th>
+              <th>추천 대상</th>
+              <th>핵심 구성 및 교육 포인트</th>
+              <th style="text-align:right;">소요시간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="curr-no">Lesson 01</td>
+              <td class="curr-name">곰돌이 마들렌 만들기</td>
+              <td class="curr-target"><span class="target-pill t-all">전 연령·복지관</span></td>
+              <td class="curr-desc">1:1:1:1 황금 비율 반죽, 짤주머니 휴지, 오븐 굽기 및 초코펜 표정 꾸미기</td>
+              <td class="curr-time">40~60분</td>
+            </tr>
+            <tr>
+              <td class="curr-no">Lesson 02</td>
+              <td class="curr-name">감자샐러드 샌드위치</td>
+              <td class="curr-target"><span class="target-pill t-senior">시니어·복지관</span></td>
+              <td class="curr-desc">풀리쉬 유기농 수제 식빵, 우유에 삶은 고소한 감자·달걀 샐러드 조리</td>
+              <td class="curr-time">30~50분</td>
+            </tr>
+            <tr>
+              <td class="curr-no">Lesson 03</td>
+              <td class="curr-name">오픈 단팥빵 만들기</td>
+              <td class="curr-target"><span class="target-pill t-senior">시니어·초등 저학년</span></td>
+              <td class="curr-desc">수제 모닝빵 가르기 + 통팥 앙금 채우기 + 초코펜 드로잉 및 도시락 포장</td>
+              <td class="curr-time">20~40분</td>
+            </tr>
+            <tr>
+              <td class="curr-no">Lesson 04</td>
+              <td class="curr-name">보우짱 크럼블 머핀</td>
+              <td class="curr-target"><span class="target-pill t-parent">학부모·성인</span></td>
+              <td class="curr-desc">미니 단호박(보우짱)과 바삭한 수제 소보로 크럼블 토핑 영양 머핀</td>
+              <td class="curr-time">35~60분</td>
+            </tr>
+            <tr>
+              <td class="curr-no">Lesson 05</td>
+              <td class="curr-name">제주 무농약 청귤청</td>
+              <td class="curr-target"><span class="target-pill t-parent">학부모·계절 특강</span></td>
+              <td class="curr-desc">무농약 청귤 세척·손질(0.2~0.3cm 슬라이스) + 비정제 원당 1:1.2 숙성</td>
+              <td class="curr-time">30~50분</td>
+            </tr>
+            <tr>
+              <td class="curr-no">Lesson 06</td>
+              <td class="curr-name">고구마 크럼블 머핀</td>
+              <td class="curr-target"><span class="target-pill t-student">초·중등 진로·생태</span></td>
+              <td class="curr-desc">고구마 영양 탐구 + 머핀 실습 + <strong>시판 빵(3대 브랜드) 식품성분 비교</strong></td>
+              <td class="curr-time">40~90분</td>
+            </tr>
+            <tr>
+              <td class="curr-no">Lesson 07</td>
+              <td class="curr-name">유기농 식빵 &amp; 소보로빵</td>
+              <td class="curr-target"><span class="target-pill t-parent">학부모 심화 특강</span></td>
+              <td class="curr-desc">유기농 강력분·T65·풀리쉬 사전반죽으로 식빵 2개·소보로빵 4개 동시 완성</td>
+              <td class="curr-time">120~150분</td>
+            </tr>
+            <tr>
+              <td class="curr-no">Lesson 08</td>
+              <td class="curr-name">곰돌이 마들렌 케이크</td>
+              <td class="curr-target"><span class="target-pill t-student">초등·학부모 특강</span></td>
+              <td class="curr-desc">커피향 곰돌이 마들렌 굽기 + 초코펜 데코 + 무스띠·리본·토퍼 케이크 조립</td>
+              <td class="curr-time">90~120분</td>
+            </tr>
+            <tr>
+              <td class="curr-no">인기 특강</td>
+              <td class="curr-name">모카 파운드 · 쿠키류</td>
+              <td class="curr-target"><span class="target-pill t-parent">학부모·학교 행사</span></td>
+              <td class="curr-desc">모카 파운드 케이크, 오트밀 초코칩 쿠키, 콘 쿠키, 당근 머핀, 청귤 케이크</td>
+              <td class="curr-time">60~120분</td>
+            </tr>
+            <tr>
+              <td class="curr-no">쿠킹 특강</td>
+              <td class="curr-name">라자냐 &amp; 그리스 샐러드</td>
+              <td class="curr-target"><span class="target-pill t-parent">학부모 요리 교실</span></td>
+              <td class="curr-desc">가정에서도 손쉽게 완성하는 건강한 홈파티 요리 (감일초·산곡초 검증 과정)</td>
+              <td class="curr-time">90~120분</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 06. 출강 운영 안내 & 문의 -->
+      <section class="guide-grid">
+        <div class="guide-box">
+          <h4>06 · 출강 운영 및 맞춤형 수업 지원</h4>
+          <ul class="guide-list">
+            <li>• <strong>원스톱 재료 준비:</strong> 유기농 식재료 계량·소분, 베이킹 도구, 선물용 포장재까지 일괄 준비</li>
+            <li>• <strong>시각 중심 디지털 교안:</strong> 대형 화면용 단계별 시각 슬라이드 제공 (초보자도 높은 완성도)</li>
+            <li>• <strong>대상별 유연한 구성:</strong> 오븐 유무·인원(10~30명)·시간에 맞춰 무오븐/오븐 과정 탄력 운영</li>
+            <li>• <strong>행정 서류 완비:</strong> 사업자등록 기관으로 학교·복지관 견적서, 세금계산서·현금영수증 발급 가능</li>
+          </ul>
+        </div>
+        <div class="contact-box">
+          <div>
+            <h4>출강 및 교육 문의 · 라일락의 작업실</h4>
+            <div class="contact-lines">
+              <div><strong>강사</strong> 한혜숙 (라일락의 작업실 대표)</div>
+              <div><strong>전화</strong> <span class="editable-mask" contenteditable="true" spellcheck="false">010-****-****</span></div>
+              <div><strong>메일</strong> <span class="editable-mask" contenteditable="true" spellcheck="false">rai*****@gmail.com</span></div>
+              <div><strong>지역</strong> 경기 하남시 · 서울 · 경기 수도권</div>
+            </div>
+          </div>
+          <div class="contact-biz">
+            사업자등록번호 <span class="editable-mask" contenteditable="true" spellcheck="false">684-**-*****</span> · 상호명: 라일락의 작업실
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 2 Footer -->
+      <footer class="attestation-footer">
+        <div class="attest-text">라일락의 작업실 · 한혜숙 강사 포트폴리오 &amp; 커리큘럼 안내서</div>
+        <div class="attest-sign">
+          <span class="page-num">2 / 2</span>
+        </div>
+      </footer>
+    </section>
+
+  </div>
+
+  <script>
+    function setMode(mode) {
+      const isSingle = mode === 'single';
+      document.body.classList.toggle('single-page-mode', isSingle);
+      document.getElementById('btn-full').classList.toggle('active', !isSingle);
+      document.getElementById('btn-single').classList.toggle('active', isSingle);
+      document.getElementById('p1-num').textContent = isSingle ? '1 / 1' : '1 / 2';
+    }
+  </script>
+</body>
+
+</html>

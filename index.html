@@ -105,6 +105,141 @@
       stroke-width: 2 !important;
     }
 
+    .stat-chip-link {
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .stat-chip-link:hover {
+      border-color: #7132f5;
+      color: #7132f5;
+      background: #f9f6ff;
+      transform: translateY(-2px);
+    }
+
+    /* === Instructor Resume Banner === */
+    .resume-banner-wrap {
+      width: 1280px;
+      margin: 36px auto 0;
+      padding: 0 80px;
+    }
+
+    .resume-banner {
+      background: white;
+      border: 1px solid #e4ddf5;
+      border-radius: 20px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: 0 10px 32px rgba(113, 50, 245, 0.06);
+      transition: all 0.25s ease;
+    }
+
+    .resume-banner:hover {
+      border-color: #7132f5;
+      box-shadow: 0 16px 44px rgba(113, 50, 245, 0.12);
+    }
+
+    .resume-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .resume-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      object-fit: cover;
+      object-position: 54% 18%;
+      border: 2px solid #ede7fb;
+      flex-shrink: 0;
+    }
+
+    .resume-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7132f5;
+      background: #f5f0ff;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .resume-badge i {
+      width: 14px !important;
+      height: 14px !important;
+      stroke-width: 2.2 !important;
+    }
+
+    .resume-banner-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #101114;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .resume-banner-desc {
+      font-size: 14px;
+      color: #686b82;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .resume-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .resume-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .resume-btn i {
+      width: 17px !important;
+      height: 17px !important;
+      stroke-width: 2 !important;
+    }
+
+    .resume-btn-primary {
+      background: linear-gradient(135deg, #7132f5 0%, #9333ea 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(113, 50, 245, 0.24);
+    }
+
+    .resume-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(113, 50, 245, 0.34);
+    }
+
+    .resume-btn-secondary {
+      background: #f6f4fb;
+      color: #4b3872;
+      border: 1px solid #e2daf5;
+    }
+
+    .resume-btn-secondary:hover {
+      background: #ede7fb;
+      border-color: #c8b6f2;
+      transform: translateY(-2px);
+    }
+
     /* === Lesson Grid === */
     .lessons-container {
       width: 1280px;
@@ -332,15 +467,46 @@
       <i data-lucide="book-open"></i>
       총 8개 교육자료
     </div>
-    <div class="stat-chip">
+    <a class="stat-chip stat-chip-link" href="resume/instructor_resume.html">
       <i data-lucide="user"></i>
       강사: 한혜숙
-    </div>
+    </a>
     <div class="stat-chip">
       <i data-lucide="cake-slice"></i>
       베이킹 · 요리
     </div>
+    <a class="stat-chip stat-chip-link" href="resume/instructor_resume.html">
+      <i data-lucide="file-text"></i>
+      A4 강사 이력서
+    </a>
   </div>
+
+  <!-- Instructor Resume Banner -->
+  <section class="resume-banner-wrap" aria-label="강사 이력서">
+    <div class="resume-banner">
+      <div class="resume-banner-left">
+        <img class="resume-avatar" src="resume/images/instructor.png" alt="한혜숙 강사 프로필">
+        <div>
+          <div class="resume-badge">
+            <i data-lucide="award"></i>
+            INSTRUCTOR RESUME · A4
+          </div>
+          <h2 class="resume-banner-title">한혜숙 강사 이력서 &amp; 커리큘럼 안내서</h2>
+          <p class="resume-banner-desc">라일락의 작업실 대표 · 2023~2026 초·중·고·복지관 출강 이력, 국가공인 제빵기능사·천연발효빵 마스터 자격 및 대표 8개 레슨 포트폴리오</p>
+        </div>
+      </div>
+      <div class="resume-banner-actions">
+        <a class="resume-btn resume-btn-primary" href="resume/instructor_resume.html" id="resume-view">
+          <i data-lucide="file-text"></i>
+          A4 이력서 보기
+        </a>
+        <a class="resume-btn resume-btn-secondary" href="resume/강사_이력서_한혜숙_A4.pdf" target="_blank" rel="noopener" id="resume-pdf">
+          <i data-lucide="download"></i>
+          PDF 보기
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- Lesson Cards -->
   <main class="lessons-container">
