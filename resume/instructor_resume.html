@@ -572,22 +572,27 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 1.45mm;
+      gap: 1.1mm;
     }
 
     .award-item {
       background: var(--surface-warm);
       border: 1px solid var(--border-light);
       border-radius: 4.5px;
-      padding: 1.45mm 2.4mm;
+      padding: 1.15mm 2.2mm;
       display: flex;
       flex-direction: column;
-      gap: 0.35mm;
+      gap: 0.25mm;
     }
 
     .award-item.highlight {
       background: var(--accent-plum-soft);
       border-color: var(--accent-plum-border);
+    }
+
+    .award-item.award-new {
+      background: var(--accent-gold-soft);
+      border-color: var(--accent-gold-border);
     }
 
     .award-top {
@@ -598,23 +603,27 @@
     }
 
     .award-title {
-      font-size: 7.75pt;
+      font-size: 7.5pt;
       font-weight: 700;
       color: var(--ink-primary);
     }
 
     .award-year {
-      font-size: 6.95pt;
+      font-size: 6.85pt;
       font-weight: 700;
       color: var(--accent-plum);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
+    .award-item.award-new .award-year {
+      color: var(--accent-gold);
+    }
+
     .award-desc {
-      font-size: 7pt;
+      font-size: 6.85pt;
       color: var(--ink-secondary);
-      line-height: 1.28;
+      line-height: 1.24;
     }
 
     /* === Page Footer & Attestation === */
@@ -1318,6 +1327,13 @@
               </div>
               <div class="award-desc">유기농·천연발효 홈베이킹 출강 및 제과제빵 소품 제작</div>
             </li>
+            <li class="award-item award-new">
+              <div class="award-top">
+                <span class="award-title">약수노인종합복지관장 표창장</span>
+                <span class="award-year">2026.12.03</span>
+              </div>
+              <div class="award-desc">우수 후원자 단체부문 · 오븐엔조이 살바코리아팀 (지역사회 나눔 공로)</div>
+            </li>
             <li class="award-item">
               <div class="award-top">
                 <span class="award-title">국회의원 표창장 수상</span>
@@ -1354,7 +1370,7 @@
       <footer class="attestation-footer">
         <div class="attest-text">위 기재 사항은 사실과 다름이 없음을 확인합니다.</div>
         <div class="attest-sign">
-          <span>2026년 12월 2일</span>
+          <span>2026년 12월 3일</span>
           <span>작성자(강사) : <span class="sign-name">한 혜 숙</span> (인)</span>
           <span class="page-num" id="p1-num">1 / 2</span>
         </div>
