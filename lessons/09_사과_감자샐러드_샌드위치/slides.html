@@ -180,6 +180,89 @@
   font-size:14px;color:rgba(255,255,255,.66);margin-top:4px;
   line-height:1.5;word-break:keep-all;
 }
+/* Slide 02 Resume-aligned Career Layout (Warm Light Style) */
+.l09-s2-pad{
+  position:absolute;top:0;left:0;right:0;bottom:46px;
+  padding:36px 72px 24px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.l09-s2-top{
+  display:flex;align-items:baseline;gap:14px;
+}
+.l09-s2-grid{
+  display:grid;grid-template-columns:1.06fr 0.94fr;gap:36px;
+  margin-top:18px;align-items:start;
+}
+.l09-s2-sh{
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:7px;border-bottom:1.5px solid #2C2C2E;
+}
+.l09-s2-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:20px;padding:0 6px;border-radius:4px;
+  background:var(--warm);color:#fff;font-size:11px;font-weight:800;
+  letter-spacing:.04em;
+}
+.l09-s2-title{
+  font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.01em;
+}
+.l09-s2-meta{
+  margin-left:auto;font-size:12px;font-weight:500;color:var(--subtle);
+}
+.l09-s2-cert{list-style:none;margin-top:2px;}
+.l09-s2-cert li{
+  display:flex;align-items:center;gap:9px;
+  padding:6.5px 0;border-bottom:1px solid #ECECEF;
+  font-size:13px;line-height:1.35;color:var(--ink);
+}
+.l09-s2-dt{
+  width:72px;flex:none;font-size:12px;color:#6E6E73;
+  font-variant-numeric:tabular-nums;
+}
+.l09-s2-b{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:19px;border-radius:4px;flex:none;
+  font-size:10.5px;font-weight:700;letter-spacing:.02em;
+}
+.l09-s2-b.cert{background:#FFF4EA;color:#C45D12;border:1px solid #F3C49A;}
+.l09-s2-b.course{background:#F2F2F5;color:#55555E;border:1px solid #E3E3E8;}
+.l09-s2-b.nat{background:var(--warm);color:#fff;}
+.l09-s2-txt{word-break:keep-all;}
+.l09-s2-txt strong{font-weight:700;color:#111;}
+.l09-s2-cards{
+  display:flex;flex-direction:column;gap:6.5px;margin-top:9px;
+}
+.l09-s2-card{
+  background:#fff;border:1px solid #E5E5EA;border-radius:9px;
+  padding:7.5px 13px;
+}
+.l09-s2-card.hi{background:#FFF5EC;border-color:#F3C69D;}
+.l09-s2-card.aw{background:#FDF8EE;border-color:#E9D2A6;}
+.l09-s2-ch{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+}
+.l09-s2-ct{font-size:13px;font-weight:700;color:#1D1D1F;}
+.l09-s2-cd{
+  font-size:11.5px;font-weight:700;color:var(--warm);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.l09-s2-card.aw .l09-s2-cd{color:#B5721E;}
+.l09-s2-cs{
+  font-size:11.5px;color:#636366;margin-top:2px;line-height:1.35;
+  word-break:keep-all;
+}
+.l09-s2-lec{margin-top:16px;}
+.l09-s2-lec-grid{
+  display:grid;grid-template-columns:1.5fr 0.85fr 1.35fr 0.55fr;gap:20px;
+  margin-top:9px;
+}
+.l09-s2-ly{
+  font-size:12.5px;font-weight:800;color:var(--warm);letter-spacing:.02em;
+}
+.l09-s2-ld{
+  font-size:12px;color:#3A3A3C;line-height:1.45;margin-top:3px;
+  word-break:keep-all;
+}
 </style>
 </head>
 <body>
@@ -299,28 +382,73 @@
   </div>
 </div></section>
 <section class="slide" data-dark="0" data-n="02">
-<div class="pad">
-  <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg>Career</div>
-  <h1 class="h1" style="margin-top:10px;">강사 이력</h1>
-  <div class="tcols" style="word-break:keep-all;">
+<div class="l09-s2-pad">
+  <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg>Career</div>
+  <h1 class="h1" style="font-size:38px;margin-top:6px;">강사 이력</h1>
+  <div class="l09-s2-grid">
     <div>
-      <div class="col-h">주요 강의 이력</div>
-      <ul class="tl">
-        <li><span class="yr">2026</span><span class="d">하남경영고 학부모 특강 · 하남중 진로체험 · 산곡초 특강·학부모 · 청구·약수노인복지관 시니어 베이킹</span></li>
-        <li><span class="yr">2025</span><span class="d">하남경영고 · 남한중 · 산곡초 학부모 교육</span></li>
-        <li><span class="yr">2024</span><span class="d">감일초(학부모·5학년 생태) · 서부초 · 산곡초 학부모 교육 · 서부초 출판의 날 간식·답례품</span></li>
-        <li><span class="yr">2023</span><span class="d">산곡초 학부모 교육</span></li>
+      <div class="l09-s2-sh">
+        <span class="l09-s2-num">01</span>
+        <span class="l09-s2-title">자격 및 전문 수료</span>
+        <span class="l09-s2-meta">총 9건</span>
+      </div>
+      <ul class="l09-s2-cert">
+        <li><span class="l09-s2-dt">2025.03.03</span><span class="l09-s2-b cert">자격</span><span class="l09-s2-txt"><strong>아동요리지도사 1급</strong> 취득</span></li>
+        <li><span class="l09-s2-dt">2025.02.17</span><span class="l09-s2-b cert">자격</span><span class="l09-s2-txt"><strong>아동교육지도사 1급</strong> 취득</span></li>
+        <li><span class="l09-s2-dt">2023.05.26</span><span class="l09-s2-b course">수료</span><span class="l09-s2-txt">종로호텔제과직업전문학교 <strong>천연발효빵 과정</strong></span></li>
+        <li><span class="l09-s2-dt">2023.05.23</span><span class="l09-s2-b cert">자격</span><span class="l09-s2-txt"><strong>천연발효빵 마스터</strong> 자격 취득</span></li>
+        <li><span class="l09-s2-dt">2023.03.07</span><span class="l09-s2-b course">수료</span><span class="l09-s2-txt">종로호텔제과직업전문학교 <strong>케이크디자인 과정</strong></span></li>
+        <li><span class="l09-s2-dt">2023.02.03</span><span class="l09-s2-b course">수료</span><span class="l09-s2-txt">아동건강생활 코치 양성과정 수료 ((주)디에이블)</span></li>
+        <li><span class="l09-s2-dt">2022.10.11</span><span class="l09-s2-b course">수료</span><span class="l09-s2-txt">퍼스트아카데미 <strong>제과 과정</strong> 수료</span></li>
+        <li><span class="l09-s2-dt">2022.09.15</span><span class="l09-s2-b nat">국가</span><span class="l09-s2-txt"><strong>국가공인 제빵기능사</strong> 자격 취득</span></li>
+        <li><span class="l09-s2-dt">2022.07.19</span><span class="l09-s2-b course">수료</span><span class="l09-s2-txt">퍼스트아카데미 <strong>제빵 과정</strong> 수료</span></li>
       </ul>
     </div>
     <div>
-      <div class="col-h">자격 및 전문 수료 · 수상</div>
-      <ul class="tl">
-        <li><span class="yr">2025</span><span class="d">아동요리지도사 1급 · 아동교육지도사 1급</span></li>
-        <li><span class="yr">2023</span><span class="d">천연발효빵 마스터 · 종로호텔제과직업전문학교(케이크디자인·천연발효빵) · 아동건강생활 코치 양성과정</span></li>
-        <li><span class="yr">2022</span><span class="d">국가공인 제빵기능사 자격 취득 · 퍼스트아카데미 제과제빵 수료</span></li>
-        <li><span class="yr">2014</span><span class="d">하남발도르프 숲골어린이집 대표 · 2010 아토피 환아용 무첨가 찐빵 연구</span></li>
-        <li><span class="yr">수상</span><span class="d">2026 약수노인종합복지관장 표창장(오븐엔조이 살바코리아팀) · 2025 국회의원 표창장 · 2023 하남시장·한벚재단 20년 기부 감사장</span></li>
-      </ul>
+      <div class="l09-s2-sh">
+        <span class="l09-s2-num">02</span>
+        <span class="l09-s2-title">대표 활동 및 수상</span>
+        <span class="l09-s2-meta">주요 경력</span>
+      </div>
+      <div class="l09-s2-cards">
+        <div class="l09-s2-card hi">
+          <div class="l09-s2-ch"><span class="l09-s2-ct">라일락의 작업실 대표</span><span class="l09-s2-cd">2024.10 ~ 현재</span></div>
+          <div class="l09-s2-cs">유기농·천연발효 홈베이킹 출강 및 제과제빵 소품 제작</div>
+        </div>
+        <div class="l09-s2-card aw">
+          <div class="l09-s2-ch"><span class="l09-s2-ct">약수노인종합복지관장 표창장</span><span class="l09-s2-cd">2026.12.03</span></div>
+          <div class="l09-s2-cs">우수 후원자 단체부문 · 오븐엔조이 살바코리아팀 (지역사회 나눔 공로)</div>
+        </div>
+        <div class="l09-s2-card">
+          <div class="l09-s2-ch"><span class="l09-s2-ct">국회의원 표창장 수상</span><span class="l09-s2-cd">2025</span></div>
+          <div class="l09-s2-cs">지역사회 교육·나눔 활동 공로 표창</div>
+        </div>
+        <div class="l09-s2-card">
+          <div class="l09-s2-ch"><span class="l09-s2-ct">하남시장 감사장 · 한벚재단 감사장</span><span class="l09-s2-cd">2023</span></div>
+          <div class="l09-s2-cs">하남시장 감사장 및 한벚재단 20년 지속 기부 감사장</div>
+        </div>
+        <div class="l09-s2-card">
+          <div class="l09-s2-ch"><span class="l09-s2-ct">하남발도르프 숲골어린이집 대표</span><span class="l09-s2-cd">2014.07 ~ 2017.02</span></div>
+          <div class="l09-s2-cs">아동 중심 교육·건강한 먹거리 환경 운영</div>
+        </div>
+        <div class="l09-s2-card">
+          <div class="l09-s2-ch"><span class="l09-s2-ct">아토피 환아용 무첨가 찐빵 연구</span><span class="l09-s2-cd">2010</span></div>
+          <div class="l09-s2-cs">첨가물 없는 건강한 베이킹 여정의 출발점</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="l09-s2-lec">
+    <div class="l09-s2-sh">
+      <span class="l09-s2-num">03</span>
+      <span class="l09-s2-title">주요 강의 이력</span>
+      <span class="l09-s2-meta">2023 ~ 2026</span>
+    </div>
+    <div class="l09-s2-lec-grid">
+      <div><div class="l09-s2-ly">2026</div><div class="l09-s2-ld">하남경영고 학부모 특강 · 하남중 진로체험 · 산곡초 특강·학부모 · 청구·약수노인복지관 시니어 베이킹</div></div>
+      <div><div class="l09-s2-ly">2025</div><div class="l09-s2-ld">하남경영고 · 남한중 · 산곡초 학부모 교육</div></div>
+      <div><div class="l09-s2-ly">2024</div><div class="l09-s2-ld">감일초(학부모·5학년 생태) · 서부초 · 산곡초 학부모 교육 · 서부초 출판의 날 간식·답례품</div></div>
+      <div><div class="l09-s2-ly">2023</div><div class="l09-s2-ld">산곡초 학부모 교육</div></div>
     </div>
   </div>
 </div></section>
