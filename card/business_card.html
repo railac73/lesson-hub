@@ -1023,6 +1023,8 @@
       align-items: center;
       gap: 10px;
       box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+      text-decoration: none;
+      cursor: pointer;
     }
 
     .qr-box-img {
@@ -1471,34 +1473,34 @@
                 </div>
 
                 <div class="card-b-back-right">
-                  <div class="qr-panel-dark-card">
+                  <a class="qr-panel-dark-card" id="qr-back-link" href="profile.html" target="_blank" rel="noopener" title="터치하여 모바일 프로필 열기">
                     <img class="qr-box-img" id="qr-back-img" alt="모바일 강사 프로필 QR코드" />
                     <div class="qr-caption-title" data-bind="qrLabel">모바일 프로필 · 이력서</div>
-                    <div class="qr-caption-sub">인쇄 시 QR 스캔으로 바로 보기</div>
-                  </div>
+                    <div class="qr-caption-sub">인쇄 시 QR 스캔 · 화면 터치 연결</div>
+                  </a>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- One-Tap Send Controls (Image + Link + vCard) -->
+        <!-- One-Tap Send Controls (Single Kakao Message with OG Card + Greeting + Phone + Link) -->
         <div class="send-actions-box">
-          <button type="button" class="send-primary-btn" id="primary-send-btn" onclick="shareSelectedCardAndLink()">
-            💬 합본 명함 이미지 + 링크 보내기
+          <button type="button" class="send-primary-btn" id="primary-send-btn" onclick="shareOneTapKakao()">
+            💬 카톡으로 한 번에 보내기 (명함카드 + 인사말 + 링크)
           </button>
 
           <div class="send-secondary-grid">
-            <button type="button" class="send-sub-btn plum" onclick="shareOrDownloadVCard()">📇 연락처(.vcf) 보내기</button>
-            <button type="button" class="send-sub-btn" onclick="copyGreeting()">🔗 링크+인사말 복사</button>
+            <button type="button" class="send-sub-btn plum" onclick="shareSelectedCardImageOnly()">🖼️ 전화번호 박힌 PNG 공유</button>
+            <button type="button" class="send-sub-btn" onclick="shareOrDownloadVCard()">📇 연락처(.vcf) 보내기</button>
             <button type="button" class="send-sub-btn" onclick="downloadSelectedPng()">⬇ 선택 명함 PNG 저장</button>
-            <button type="button" class="send-sub-btn" onclick="copyMobileLink()">📎 프로필 링크만 복사</button>
+            <button type="button" class="send-sub-btn" onclick="copyGreeting()">📋 한 번 전송 메시지 복사</button>
           </div>
 
           <div class="send-link-preview">
             <div class="send-link-meta">
-              <span class="send-link-k">함께 전송되는 모바일 프로필 터치 링크</span>
-              <a class="send-link-v" id="live-share-link" href="profile.html" target="_blank" rel="noopener">https://railac73.github.io/lesson-hub/card/</a>
+              <span class="send-link-k">한 번에 전송 시 카톡에 자동 표시되는 명함 이미지 카드 + 터치 링크</span>
+              <a class="send-link-v" id="live-share-link" href="profile.html" target="_blank" rel="noopener">https://railac73.github.io/lesson-hub/card/?v=2</a>
             </div>
           </div>
         </div>
@@ -1512,11 +1514,11 @@
           <button type="button" class="send-sub-btn plum" style="width:100%;" onclick="copyGreeting()">📋 링크 포함 인사말 복사하기</button>
         </div>
         <div class="guide-col">
-          <h3>📱 스마트폰 전송 팁</h3>
+          <h3>📱 한 번에 보내는 방법</h3>
           <ul class="guide-list">
-            <li><strong>1. 카톡 한 번에 보내기:</strong> 위 노란색 <strong>[명함 이미지 + 링크 보내기]</strong>를 누르면 전화번호가 들어간 고해상도 명함 이미지 공유창이 열리고, 동시에 <strong>터치 링크+인사말</strong>도 클립보드에 자동 복사됩니다. (카톡이 이미지만 첨부할 경우 대화창에 바로 붙여넣기만 하시면 끝!)</li>
-            <li><strong>2. 연락처 자동 저장:</strong> <strong>[📇 연락처(.vcf) 보내기]</strong>를 함께 보내면 상대방이 터치 한 번으로 전화번호부에 바로 저장할 수 있습니다.</li>
-            <li><strong>3. 리멤버 등록:</strong> 위에서 <strong>[앞면]</strong> 탭 선택 후 <strong>[⬇ 선택 명함 PNG 저장]</strong>을 눌러 리멤버 앱에 등록하세요.</li>
+            <li><strong>1. 카톡 한 번에 보내기 (추천):</strong> 노란색 <strong>[💬 카톡으로 한 번에 보내기]</strong>를 누르면 <strong>인사말 + 실제 전화번호(바로 전화 가능) + 터치 링크 + 시안 B 명함 이미지 카드</strong>가 단 한 번에 전송됩니다! 받은 분이 <strong>명함 이미지를 터치</strong>하면 바로 모바일 프로필이 열립니다.</li>
+            <li><strong>2. 리멤버 등록:</strong> 위에서 <strong>[앞면]</strong> 탭 선택 후 <strong>[⬇ 선택 명함 PNG 저장]</strong>을 눌러 리멤버 앱에 등록하세요.</li>
+            <li><strong>3. 연락처 자동 저장:</strong> 필요 시 <strong>[📇 연락처(.vcf) 보내기]</strong>로 원터치 주소록 저장 파일도 보낼 수 있습니다.</li>
           </ul>
         </div>
       </section>
@@ -1797,24 +1799,29 @@
         console.error('QR generation failed:', e);
       }
 
+      const shareUrl = st.qrUrl === 'https://railac73.github.io/lesson-hub/card/'
+        ? 'https://railac73.github.io/lesson-hub/card/?v=2'
+        : st.qrUrl;
+
       const liveLink = document.getElementById('live-share-link');
       if (liveLink) {
-        liveLink.textContent = st.qrUrl;
+        liveLink.textContent = shareUrl;
         liveLink.href = st.qrUrl;
+      }
+
+      const qrBackLink = document.getElementById('qr-back-link');
+      if (qrBackLink) {
+        qrBackLink.href = st.qrUrl;
       }
 
       const phoneLine = hasRealPhone ? `\n📞 전화: ${st.phone}` : '';
       document.getElementById('greeting-preview').textContent =
 `안녕하세요, ${st.brand} ${st.name} 강사입니다.
-첨가물 없는 정직하고 건강한 유기농·천연발효 홈베이킹 교육을 진행하고 있습니다.
-
-아래 링크를 터치하시면 모바일에서 강사 프로필·출강 이력·커리큘럼을 바로 확인하실 수 있습니다.
-
-📱 모바일 강사 프로필 (터치하여 열기)
-${st.qrUrl}${phoneLine}
+첨가물 없는 정직하고 건강한 유기농·천연발효 홈베이킹 교육을 진행하고 있습니다.${phoneLine}
 ✉️ 이메일: ${st.email}
 
-감사합니다.`;
+아래 명함 카드를 터치하시면 모바일 프로필·출강 이력·커리큘럼을 바로 확인하실 수 있습니다.
+${shareUrl}`;
 
       saveLocal(st);
     }
@@ -1829,15 +1836,6 @@ ${st.qrUrl}${phoneLine}
       const slotBack = document.getElementById('slot-back');
       slotFront.classList.toggle('is-hidden', mode === 'back');
       slotBack.classList.toggle('is-hidden', mode === 'front');
-
-      const primaryBtn = document.getElementById('primary-send-btn');
-      if (mode === 'combined') {
-        primaryBtn.textContent = '💬 합본 명함 이미지 + 링크 보내기';
-      } else if (mode === 'front') {
-        primaryBtn.textContent = '💬 앞면 명함 이미지 + 링크 보내기';
-      } else {
-        primaryBtn.textContent = '💬 뒷면 명함 이미지 + 링크 보내기';
-      }
 
       saveLocal(getState());
       requestAnimationFrame(rescaleCards);
@@ -1995,15 +1993,32 @@ ${st.qrUrl}${phoneLine}
       }
     }
 
-    // One-tap Share: High-Res Card PNG (with real phone) + Clickable Link Message
-    async function shareSelectedCardAndLink() {
+    // ONE-TAP KakaoTalk / SMS Send: Greeting + Real Phone + Clickable URL -> KakaoTalk auto-attaches 2:1 OG Business Card Image!
+    async function shareOneTapKakao() {
       const st = getState();
       const greetingText = document.getElementById('greeting-preview').textContent;
-      showToast('명함 이미지 준비 중...');
 
-      // Copy link+greeting to clipboard so even if KakaoTalk strips text when attaching an image, 1 paste sends the clickable link
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${st.name} 강사 · ${st.brand}`,
+            text: greetingText
+          });
+          showToast('✅ 명함 카드 + 인사말 + 링크를 한 번에 전송했습니다!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
       await copyTextSilent(greetingText);
+      showToast('📋 복사 완료! 카톡에 한 번 붙여넣으면 명함 카드 이미지+인사말+링크가 함께 전송됩니다.');
+    }
 
+    // Separate Image File Share (when user specifically wants the PNG file with phone printed on image)
+    async function shareSelectedCardImageOnly() {
+      const st = getState();
+      showToast('고해상도 명함 이미지 생성 중...');
       try {
         const { canvas, filename } = await buildSelectedCanvasAndName();
         const blob = await canvasToBlob(canvas);
@@ -2013,21 +2028,19 @@ ${st.qrUrl}${phoneLine}
           try {
             await navigator.share({
               files: [file],
-              title: `${st.name} 강사 · ${st.brand}`,
-              text: greetingText
+              title: `${st.name} 강사 · ${st.brand}`
             });
-            showToast('✅ 명함 공유 완료! (링크+인사말도 클립보드에 복사됨)');
+            showToast('✅ 명함 PNG 이미지를 공유했습니다.');
             return;
           } catch (err) {
             if (err && err.name === 'AbortError') return;
           }
         }
 
-        // Fallback (Desktop or browsers without file share): download PNG + keep link copied
         const objUrl = URL.createObjectURL(blob);
         triggerDownload(objUrl, filename);
         setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
-        showToast('✅ 명함 PNG 저장 + 링크·인사말 복사 완료! 카톡에 함께 보내세요.');
+        showToast(`✅ ${filename} 저장 완료!`);
       } catch (err) {
         console.error(err);
         showToast('명함 이미지 생성 중 오류가 발생했습니다.');
