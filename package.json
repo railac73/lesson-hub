@@ -1,5 +1,9 @@
 {
   "dependencies": {
     "adm-zip": "^0.5.18"
+  },
+  "devDependencies": {
+    "html2canvas": "^1.4.1",
+    "qrcode-generator": "^2.0.4"
   }
 }

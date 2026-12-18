@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>디지털 명함 스튜디오 · 한혜숙 (라일락의 작업실)</title>
+  <meta name="description" content="라일락의 작업실 한혜숙 강사 — 카카오톡·리멤버 전송용 고해상도 명함(PNG) 및 원터치 연락처(vCard) 제작 스튜디오" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="lib/qrcode.js"></script>
+  <script src="lib/qrcode_UTF8.js"></script>
+  <script src="lib/html2canvas.min.js"></script>
+  <script src="assets/portrait-data.js"></script>
+  <style>
+    :root {
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      --ink-primary: #1f191d;
+      --ink-secondary: #4e444a;
+      --ink-muted: #7b7076;
+      --accent-plum: #5b3c63;
+      --accent-plum-dark: #33203a;
+      --accent-plum-soft: #f5eff7;
+      --accent-plum-border: #decfe2;
+      --accent-gold: #ad733b;
+      --accent-gold-light: #e4c394;
+      --surface-warm: #faf7f3;
+      --surface-bg: #efebe6;
+      --surface-white: #ffffff;
+      --border-light: #e4ddd5;
+      --border-strong: #cfc4b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      font-family: var(--font-sans);
+      background: var(--surface-bg);
+      color: var(--ink-primary);
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== TOP TOOLBAR ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(34, 24, 38, 0.96);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #f6eadc;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #e8caa0;
+      background: rgba(228, 195, 148, 0.14);
+      border: 1px solid rgba(228, 195, 148, 0.35);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tb-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 7.5px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .tb-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .tb-btn.gold {
+      background: var(--accent-gold);
+      border-color: #c88e56;
+      font-weight: 600;
+    }
+
+    .tb-btn.gold:hover {
+      background: #be8044;
+    }
+
+    /* ==================== STUDIO LAYOUT ==================== */
+    .studio-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 24px 64px;
+      display: grid;
+      grid-template-columns: 356px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .studio-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==================== LEFT EDITOR PANEL ==================== */
+    .editor-panel {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(35, 28, 24, 0.06);
+      position: sticky;
+      top: 72px;
+      max-height: calc(100vh - 92px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 1080px) {
+      .editor-panel {
+        position: static;
+        max-height: none;
+      }
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .privacy-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--accent-plum-soft);
+      border: 1px solid var(--accent-plum-border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      color: var(--accent-plum-dark);
+      margin-bottom: 16px;
+      line-height: 1.48;
+    }
+
+    .form-section {
+      border-top: 1px solid #f0ebe5;
+      padding-top: 13px;
+      margin-top: 13px;
+    }
+
+    .form-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-plum);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field {
+      margin-bottom: 9px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink-primary);
+      background: #fcfaf7;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--accent-plum);
+      box-shadow: 0 0 0 3px rgba(91, 60, 99, 0.14);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 54px;
+      line-height: 1.45;
+    }
+
+    .field input.highlight-input {
+      border-color: var(--accent-gold);
+      background: #fffcf7;
+      font-weight: 600;
+    }
+
+    .quick-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .preset-chip {
+      appearance: none;
+      border: 1px solid var(--accent-plum-border);
+      background: var(--accent-plum-soft);
+      color: var(--accent-plum);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-chip:hover {
+      background: var(--accent-plum);
+      color: #fff;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-plum);
+      cursor: pointer;
+    }
+
+    .panel-footer-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .soft-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-warm);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8.5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .soft-btn:hover {
+      border-color: var(--accent-plum);
+      color: var(--accent-plum);
+      background: var(--accent-plum-soft);
+    }
+
+    /* ==================== RIGHT STAGE ==================== */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .final-card-panel {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 22px 24px 26px;
+      box-shadow: 0 10px 30px rgba(35, 28, 24, 0.06);
+    }
+
+    .panel-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f0ebe5;
+    }
+
+    .panel-head-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .badge-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .final-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent-plum);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .panel-head-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .panel-head-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .export-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exp-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-warm);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8.5px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s;
+      text-decoration: none;
+    }
+
+    .exp-btn:hover {
+      border-color: var(--accent-plum);
+      background: var(--accent-plum-soft);
+      color: var(--accent-plum-dark);
+      transform: translateY(-1px);
+    }
+
+    .exp-btn.primary {
+      background: var(--accent-plum);
+      border-color: var(--accent-plum);
+      color: #fff;
+    }
+
+    .exp-btn.primary:hover {
+      background: #482e50;
+      color: #fff;
+    }
+
+    .exp-btn.kakao {
+      background: #fae100;
+      border-color: #e5cb00;
+      color: #391b1b;
+    }
+
+    .exp-btn.kakao:hover {
+      background: #f0d700;
+      color: #241010;
+    }
+
+    /* Smartphone Direct Link Share Strip */
+    .share-strip {
+      margin-bottom: 20px;
+      padding: 14px 16px;
+      background: #f9f6fb;
+      border: 1px solid var(--accent-plum-border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .share-strip-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 240px;
+    }
+
+    .share-strip-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-plum-dark);
+    }
+
+    .share-strip-url {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-plum);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-all;
+    }
+
+    .share-strip-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    /* Large crisp vertical/grid showcase for Final Card B */
+    .cards-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .card-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .slot-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 0 2px;
+    }
+
+    .slot-dim {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #94898f;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-scaler {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 5;
+      background: #e9e3dc;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(35, 28, 24, 0.14), 0 2px 6px rgba(35, 28, 24, 0.08);
+    }
+
+    /* Exact 900x500px logical business card canvas (90mm x 50mm, exported at 2x = 1800x1000px) */
+    .biz-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 900px;
+      height: 500px;
+      transform-origin: top left;
+      overflow: hidden;
+      user-select: none;
+      font-family: var(--font-sans);
+    }
+
+    /* =====================================================================
+       FINAL CONCEPT B — UNIFIED NOTO SANS KR EDITORIAL SYSTEM
+    ===================================================================== */
+
+    /* --- FRONT (900 x 500) --- */
+    .card-b-front {
+      background: #ffffff;
+      color: #1f191d;
+      display: flex;
+    }
+
+    .card-b-band {
+      width: 20px;
+      height: 100%;
+      background: linear-gradient(180deg, #4b2f54 0%, #734c7e 64%, #b88248 100%);
+      flex-shrink: 0;
+    }
+
+    .card-b-body {
+      flex: 1;
+      padding: 46px 56px 42px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-b-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .card-b-brand-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card-b-brand-ko {
+      font-size: 20px;
+      font-weight: 700;
+      color: #4b2f54;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .card-b-brand-en {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #ad733b;
+      text-transform: uppercase;
+    }
+
+    .card-b-top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .card-b-mini-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #decfe2;
+      display: none;
+    }
+
+    .card-b-mini-avatar img {
+      width: 72px;
+      height: 72px;
+      display: block;
+    }
+
+    .card-b-show-mini-photo .card-b-mini-avatar {
+      display: block;
+    }
+
+    .card-b-center {
+      margin-top: 4px;
+    }
+
+    .card-b-name-line {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .card-b-name {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #1f191d;
+      line-height: 1.1;
+    }
+
+    .card-b-divider-v {
+      color: #d6c8d9;
+      font-size: 24px;
+      font-weight: 300;
+    }
+
+    .card-b-role {
+      font-size: 19px;
+      font-weight: 600;
+      color: #5b3c63;
+      letter-spacing: -0.01em;
+    }
+
+    .card-b-specialty {
+      font-size: 15.5px;
+      color: #6b6166;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.45;
+    }
+
+    .card-b-footer {
+      border-top: 1.5px solid #ece4ee;
+      padding-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1.14fr;
+      gap: 13px 34px;
+    }
+
+    .card-b-meta-item {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .card-b-meta-k {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ad733b;
+      letter-spacing: 0.1em;
+      width: 64px;
+      flex-shrink: 0;
+    }
+
+    .card-b-meta-v {
+      font-size: 17px;
+      font-weight: 500;
+      color: #1f191d;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-b-meta-v.tel-strong {
+      font-weight: 700;
+      font-size: 18.5px;
+      letter-spacing: 0.02em;
+    }
+
+    /* --- BACK (900 x 500) — REFINED TYPOGRAPHY & GENEROUS RHYTHM --- */
+    .card-b-back {
+      background: linear-gradient(135deg, #2b1d31 0%, #3e2947 100%);
+      color: #faf6f1;
+      padding: 46px 56px 42px 58px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 48px;
+      position: relative;
+    }
+
+    .card-b-back-accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 248px;
+      height: 7px;
+      background: linear-gradient(90deg, #c89a64 0%, #e7c99b 100%);
+    }
+
+    .card-b-back-left {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Zone 1: Title */
+    .back-title-zone {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .card-b-back-brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: #efd8b8;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    /* Zone 2: Head (Slogan) with generous breathing space */
+    .back-head-zone {
+      margin-top: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(228, 195, 148, 0.24);
+    }
+
+    .card-b-back-slogan {
+      font-size: 20px;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.58;
+      letter-spacing: -0.02em;
+    }
+
+    /* Zone 3: Credentials & History with airy spacing */
+    .back-history-zone {
+      margin-top: 24px;
+    }
+
+    .back-history-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: #dfb985;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .card-b-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-b-bullets li {
+      font-size: 14.8px;
+      font-weight: 400;
+      color: #f1eaf4;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .gold-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #e4c394;
+      flex-shrink: 0;
+    }
+
+    /* Zone 4: Footer */
+    .card-b-back-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #bcaeC4;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right QR Column */
+    .card-b-back-right {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .qr-panel-dark-card {
+      width: 230px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 19px 19px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+    }
+
+    .qr-box-img {
+      width: 184px;
+      height: 184px;
+      display: block;
+    }
+
+    .qr-caption-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #3e2947;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+
+    .qr-caption-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: #7d727c;
+      text-align: center;
+      margin-top: -6px;
+    }
+
+    .hide-biz .biz-line {
+      display: none !important;
+    }
+
+    /* ==================== QR MOBILE PREVIEW & GUIDE ==================== */
+    .guide-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      box-shadow: 0 6px 22px rgba(35, 28, 24, 0.05);
+    }
+
+    @media (max-width: 820px) {
+      .guide-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .guide-col h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-plum);
+      margin-bottom: 10px;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .greeting-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      white-space: pre-line;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #231c18;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #export-stage {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-brand">라일락의 작업실 · 디지털 명함 스튜디오 (최종 확정안)</span>
+      <span class="topbar-badge">카톡 · 리멤버 최적 1800×1000px · Noto Sans KR 통일</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="tb-btn" href="../index.html">← 레슨 허브</a>
+      <a class="tb-btn" href="profile.html">📱 QR 모바일 프로필 보기</a>
+      <a class="tb-btn" href="../resume/instructor_resume.html">A4 이력서</a>
+      <button class="tb-btn gold" type="button" onclick="downloadVCard()">📇 연락처(.vcf) 저장</button>
+    </div>
+  </header>
+
+  <!-- Main Studio -->
+  <div class="studio-shell">
+    <!-- Left Editor Sidebar -->
+    <aside class="editor-panel" aria-label="명함 정보 편집">
+      <div class="panel-title">명함 정보 실시간 편집</div>
+      <p class="panel-sub">항목을 수정하면 앞·뒷면 명함, QR코드, vCard(.vcf) 파일에 즉시 반영됩니다.</p>
+
+      <div class="privacy-pill">
+        <span>🔒</span>
+        <span>GitHub 웹 공개 보호를 위해 기본 전화번호는 마스킹되어 있습니다. 실제 번호를 입력해 PNG·vCard를 저장하세요.</span>
+      </div>
+
+      <div class="field-grid-2">
+        <div class="field">
+          <label for="f-name">성명</label>
+          <input id="f-name" type="text" value="한혜숙" />
+        </div>
+        <div class="field">
+          <label for="f-brand">상호 / 브랜드명</label>
+          <input id="f-brand" type="text" value="라일락의 작업실" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-role">직함 / 전문 소개</label>
+        <input id="f-role" type="text" value="대표 · 제과제빵 전문 강사" />
+      </div>
+
+      <div class="field">
+        <label for="f-specialty">앞면 전문 분야 요약</label>
+        <input id="f-specialty" type="text" value="천연발효빵 마스터 · 유기농 구움과자 · 케이크 디자인 · 초·중·고·복지관 출강" />
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">연락처 (리멤버 OCR · vCard 반영)</div>
+
+        <div class="field">
+          <label for="f-phone">휴대전화 번호 (실제 번호 입력 권장)</label>
+          <input id="f-phone" class="highlight-input" type="text" value="010-****-****" placeholder="예: 010-1234-5678" />
+        </div>
+
+        <div class="field">
+          <label for="f-email">이메일</label>
+          <input id="f-email" type="email" value="railac73@gmail.com" />
+        </div>
+
+        <div class="field">
+          <label for="f-region">활동 지역</label>
+          <input id="f-region" type="text" value="경기 하남 · 서울 · 수도권 출강" />
+        </div>
+
+        <div class="field">
+          <label for="f-web">앞면 표시 URL (리멤버 터치 링크 인식)</label>
+          <input id="f-web" type="text" value="railac73.github.io/lesson-hub/card" />
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">뒷면 헤드 · 이력 · QR(인쇄용) 설정</div>
+
+        <div class="field">
+          <label for="f-slogan">뒷면 헤드 카피 (2줄 권장)</label>
+          <textarea id="f-slogan">30년의 홈베이킹 열정으로
+첨가물 없는 정직하고 건강한 빵을 전합니다</textarea>
+        </div>
+
+        <div class="field">
+          <label for="f-biz">사업자 정보</label>
+          <input id="f-biz" type="text" value="사업자등록번호 684-08-02928 · 라일락의 작업실" />
+        </div>
+
+        <div class="field">
+          <label for="f-qr-url">연결 주소 (QR 스캔 · 카톡 터치 링크 공용)</label>
+          <input id="f-qr-url" type="url" value="https://railac73.github.io/lesson-hub/card/" />
+          <div class="quick-presets">
+            <button type="button" class="preset-chip" onclick="setQrPreset('mobile')">모바일 프로필 (추천)</button>
+            <button type="button" class="preset-chip" onclick="setQrPreset('resume')">A4 이력서</button>
+            <button type="button" class="preset-chip" onclick="setQrPreset('hub')">레슨 허브</button>
+            <button type="button" class="preset-chip" onclick="setQrPreset('vcard')">연락처 내장</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-qr-label">QR코드 하단 안내 문구</label>
+          <input id="f-qr-label" type="text" value="모바일 프로필 · 이력서" />
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">표시 옵션</div>
+        <label class="toggle-row">
+          <span>앞면 우측 상단 미니 원형 사진 추가</span>
+          <input id="opt-b-photo" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>뒷면 사업자등록번호 표시</span>
+          <input id="opt-biz" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>입력한 내 정보 이 브라우저에 기억하기</span>
+          <input id="opt-remember" type="checkbox" />
+        </label>
+
+        <div class="panel-footer-btns">
+          <button type="button" class="soft-btn" onclick="resetDefaults()">↺ 기본값 복원</button>
+          <button type="button" class="soft-btn" onclick="copyGreeting()">📋 카톡 인사말 복사</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Preview & Export Stage -->
+    <main class="stage-col">
+      <section class="final-card-panel">
+        <div class="panel-head-row">
+          <div class="panel-head-meta">
+            <div class="badge-line">
+              <span class="final-pill">최종 확정 · 시안 B</span>
+              <h1 class="panel-head-title">모던 에디토리얼 타이포 명함</h1>
+            </div>
+            <p class="panel-head-desc">인쇄 시 뒷면 QR 스캔 · 스마트폰 전송 시 터치 링크로 모바일 프로필 바로 연결</p>
+          </div>
+          <div class="export-bar">
+            <button class="exp-btn primary" type="button" onclick="exportCardPng('front')">⬇ 앞면 PNG (리멤버)</button>
+            <button class="exp-btn" type="button" onclick="exportCardPng('back')">⬇ 뒷면 PNG (인쇄·QR)</button>
+            <button class="exp-btn kakao" type="button" onclick="exportCombinedPng()">💬 카톡 1장 합본 PNG</button>
+          </div>
+        </div>
+
+        <!-- Smartphone Direct Link Bar -->
+        <div class="share-strip" aria-label="스마트폰 직접 전송용 터치 링크">
+          <div class="share-strip-info">
+            <span class="share-strip-title">📱 스마트폰 전송 시 터치로 바로 연결되는 모바일 프로필 링크</span>
+            <a class="share-strip-url" id="live-share-link" href="profile.html" target="_blank" rel="noopener">https://railac73.github.io/lesson-hub/card/</a>
+          </div>
+          <div class="share-strip-actions">
+            <button class="exp-btn primary" type="button" onclick="copyMobileLink()">🔗 터치 링크 복사</button>
+            <button class="exp-btn" type="button" onclick="shareMobileDirect()">📤 카톡·문자 바로 공유</button>
+            <a class="exp-btn" href="profile.html" target="_blank" rel="noopener">👁️ 모바일 미리보기</a>
+          </div>
+        </div>
+
+        <div class="cards-stack">
+          <!-- Front -->
+          <div class="card-slot">
+            <div class="slot-label">
+              <span>앞면 (Front) — 리멤버 OCR 최적 고대비</span>
+              <span class="slot-dim">90 × 50 mm · 1800 × 1000 px</span>
+            </div>
+            <div class="card-scaler">
+              <div class="biz-card card-b-front" id="card-b-front">
+                <div class="card-b-band"></div>
+                <div class="card-b-body">
+                  <div class="card-b-top">
+                    <div class="card-b-brand-stack">
+                      <span class="card-b-brand-ko" data-bind="brand">라일락의 작업실</span>
+                      <span class="card-b-brand-en">LILAC'S ATELIER · BAKING STUDIO</span>
+                    </div>
+                    <div class="card-b-top-right">
+                      <div class="card-b-mini-avatar">
+                        <img class="portrait-circle-img" alt="한혜숙 강사" />
+                      </div>
+                      <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="30" fill="#faf7f3" stroke="#decfe2" stroke-width="1.6"/>
+                        <circle cx="32" cy="32" r="24" stroke="#e8d8c2" stroke-width="1" stroke-dasharray="2 3"/>
+                        <path d="M32 49V17" stroke="#5b3c63" stroke-width="2" stroke-linecap="round"/>
+                        <ellipse cx="24.5" cy="25.5" rx="6.2" ry="3.7" transform="rotate(-32 24.5 25.5)" fill="#5b3c63"/>
+                        <ellipse cx="39.5" cy="25.5" rx="6.2" ry="3.7" transform="rotate(32 39.5 25.5)" fill="#5b3c63"/>
+                        <ellipse cx="23.5" cy="36" rx="6.5" ry="3.9" transform="rotate(-24 23.5 36)" fill="#ad733b"/>
+                        <ellipse cx="40.5" cy="36" rx="6.5" ry="3.9" transform="rotate(24 40.5 36)" fill="#ad733b"/>
+                        <circle cx="32" cy="16.5" r="3.8" fill="#ad733b"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="card-b-center">
+                    <div class="card-b-name-line">
+                      <span class="card-b-name" data-bind="name">한혜숙</span>
+                      <span class="card-b-divider-v">|</span>
+                      <span class="card-b-role" data-bind="role">대표 · 제과제빵 전문 강사</span>
+                    </div>
+                    <div class="card-b-specialty" data-bind="specialty">천연발효빵 마스터 · 유기농 구움과자 · 케이크 디자인 · 초·중·고·복지관 출강</div>
+                  </div>
+
+                  <div class="card-b-footer">
+                    <div class="card-b-meta-item">
+                      <span class="card-b-meta-k">MOBILE</span>
+                      <span class="card-b-meta-v tel-strong" data-bind="phone">010-****-****</span>
+                    </div>
+                    <div class="card-b-meta-item">
+                      <span class="card-b-meta-k">REGION</span>
+                      <span class="card-b-meta-v" data-bind="region">경기 하남 · 서울 · 수도권 출강</span>
+                    </div>
+                    <div class="card-b-meta-item">
+                      <span class="card-b-meta-k">EMAIL</span>
+                      <span class="card-b-meta-v" data-bind="email">railac73@gmail.com</span>
+                    </div>
+                    <div class="card-b-meta-item">
+                      <span class="card-b-meta-k">WEB</span>
+                      <span class="card-b-meta-v" data-bind="web">railac73.github.io/lesson-hub/card</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back (Refined Typography & Generous Spacing) -->
+          <div class="card-slot">
+            <div class="slot-label">
+              <span>뒷면 (Back) — 딥 플럼 반전 · 모바일 프로필 QR</span>
+              <span class="slot-dim">90 × 50 mm · 1800 × 1000 px</span>
+            </div>
+            <div class="card-scaler">
+              <div class="biz-card card-b-back" id="card-b-back">
+                <div class="card-b-back-accent"></div>
+
+                <div class="card-b-back-left">
+                  <div>
+                    <!-- Zone 1: Title -->
+                    <div class="back-title-zone">
+                      <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 26V7" stroke="#dfb985" stroke-width="1.8" stroke-linecap="round"/>
+                        <ellipse cx="11.5" cy="13" rx="3.8" ry="2.2" transform="rotate(-30 11.5 13)" fill="#dfb985"/>
+                        <ellipse cx="20.5" cy="13" rx="3.8" ry="2.2" transform="rotate(30 20.5 13)" fill="#dfb985"/>
+                        <ellipse cx="11" cy="19.5" rx="3.8" ry="2.2" transform="rotate(-24 11 19.5)" fill="#f3dec1"/>
+                        <ellipse cx="21" cy="19.5" rx="3.8" ry="2.2" transform="rotate(24 21 19.5)" fill="#f3dec1"/>
+                        <circle cx="16" cy="7" r="2.4" fill="#f3dec1"/>
+                      </svg>
+                      <span class="card-b-back-brand" data-bind="brand">라일락의 작업실</span>
+                    </div>
+
+                    <!-- Zone 2: Head Copy -->
+                    <div class="back-head-zone">
+                      <div class="card-b-back-slogan" data-bind="slogan-html">30년의 홈베이킹 열정으로<br>첨가물 없는 정직하고 건강한 빵을 전합니다</div>
+                    </div>
+
+                    <!-- Zone 3: Credentials & History -->
+                    <div class="back-history-zone">
+                      <div class="back-history-label">CREDENTIALS &amp; CAREER</div>
+                      <ul class="card-b-bullets">
+                        <li><span class="gold-dot"></span>국가공인 제빵기능사 · 천연발효빵 마스터</li>
+                        <li><span class="gold-dot"></span>아동요리지도사 1급 · 아동교육지도사 1급</li>
+                        <li><span class="gold-dot"></span>초·중·고교 진로체험 · 학부모 · 복지관 출강</li>
+                        <li><span class="gold-dot"></span>약수노인복지관장 · 국회의원 · 하남시장 표창</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Zone 4: Business Footer -->
+                  <div class="card-b-back-foot biz-line" data-bind="biz">사업자등록번호 684-08-02928 · 라일락의 작업실</div>
+                </div>
+
+                <div class="card-b-back-right">
+                  <div class="qr-panel-dark-card">
+                    <img class="qr-box-img" id="qr-back-img" alt="모바일 강사 프로필 QR코드" />
+                    <div class="qr-caption-title" data-bind="qrLabel">모바일 프로필 · 이력서</div>
+                    <div class="qr-caption-sub">인쇄 시 QR 스캔으로 바로 보기</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guide & Kakao Greeting -->
+      <section class="guide-card">
+        <div class="guide-col">
+          <h3>📱 상황별 활용 가이드 (인쇄 QR · 스마트폰 직접 전송)</h3>
+          <ul class="guide-list">
+            <li><strong>1. 카카오톡·문자 직접 전송 (링크 터치 연결):</strong> 상대방 폰에서는 화면 속 QR을 찍기 어렵습니다. <strong>[카톡 1장 합본 PNG]</strong>와 <strong>[🔗 터치 링크 복사]</strong>(또는 아래 인사말)를 함께 보내면, 말풍선 속 링크를 터치해 바로 <a href="profile.html" style="color:var(--accent-plum);font-weight:600;">모바일 프로필</a>로 연결됩니다.</li>
+            <li><strong>2. 리멤버(Remember) 등록:</strong> 실제 전화번호 입력 후 <strong>[앞면 PNG (리멤버)]</strong>를 등록하면, 앞면의 <code>WEB</code> 주소(<code>railac73.github.io/lesson-hub/card</code>)가 리멤버 앱 내 <strong>터치 가능한 링크</strong>로 자동 인식됩니다.</li>
+            <li><strong>3. 오프라인 명함 인쇄 (QR 스캔):</strong> 앞·뒷면 PNG는 <code>1800×1000px</code>(90×50mm 기준 500DPI급) 고해상도로, 인쇄 후 뒷면 QR을 스캔하면 동일한 모바일 프로필이 즉시 열립니다.</li>
+          </ul>
+        </div>
+        <div class="guide-col">
+          <h3>💬 카톡 명함 전송 시 추천 인사말</h3>
+          <div class="greeting-box" id="greeting-preview"></div>
+          <button type="button" class="exp-btn primary" onclick="copyGreeting()">📋 인사말 복사하기</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="export-stage" aria-hidden="true"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULTS = {
+      name: '한혜숙',
+      brand: '라일락의 작업실',
+      role: '대표 · 제과제빵 전문 강사',
+      specialty: '천연발효빵 마스터 · 유기농 구움과자 · 케이크 디자인 · 초·중·고·복지관 출강',
+      phone: '010-****-****',
+      email: 'railac73@gmail.com',
+      region: '경기 하남 · 서울 · 수도권 출강',
+      web: 'railac73.github.io/lesson-hub/card',
+      slogan: '30년의 홈베이킹 열정으로\n첨가물 없는 정직하고 건강한 빵을 전합니다',
+      biz: '사업자등록번호 684-08-02928 · 라일락의 작업실',
+      qrUrl: 'https://railac73.github.io/lesson-hub/card/',
+      qrLabel: '모바일 프로필 · 이력서',
+      showBPhoto: false,
+      showBiz: true
+    };
+
+    const STORAGE_KEY = 'lilac_business_card_b_v3';
+    let qrMode = 'url';
+
+    const fields = {
+      name: document.getElementById('f-name'),
+      brand: document.getElementById('f-brand'),
+      role: document.getElementById('f-role'),
+      specialty: document.getElementById('f-specialty'),
+      phone: document.getElementById('f-phone'),
+      email: document.getElementById('f-email'),
+      region: document.getElementById('f-region'),
+      web: document.getElementById('f-web'),
+      slogan: document.getElementById('f-slogan'),
+      biz: document.getElementById('f-biz'),
+      qrUrl: document.getElementById('f-qr-url'),
+      qrLabel: document.getElementById('f-qr-label')
+    };
+
+    const opts = {
+      bPhoto: document.getElementById('opt-b-photo'),
+      biz: document.getElementById('opt-biz'),
+      remember: document.getElementById('opt-remember')
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function buildCroppedPortrait() {
+      const src = window.INSTRUCTOR_PORTRAIT_DATA_URI;
+      if (!src) return;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 240;
+        canvas.height = 240;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        const zoom = 1.55;
+        const crop = Math.min(img.width, img.height) / zoom;
+        const sx = Math.max(0, Math.min(img.width - crop, img.width * 0.54 - crop / 2));
+        const sy = Math.max(0, Math.min(img.height - crop, img.height * 0.30 - crop / 2));
+        ctx.drawImage(img, sx, sy, crop, crop, 0, 0, 240, 240);
+        const uri = canvas.toDataURL('image/jpeg', 0.93);
+        document.querySelectorAll('.portrait-circle-img').forEach(el => { el.src = uri; });
+      };
+      img.src = src;
+    }
+
+    function generateQrDataUri(text, darkColor) {
+      const qr = qrcode(0, 'M');
+      qr.addData(text || DEFAULTS.qrUrl, 'Byte');
+      qr.make();
+
+      const count = qr.getModuleCount();
+      const quiet = 3;
+      const totalModules = count + quiet * 2;
+      const cell = Math.max(8, Math.floor(420 / totalModules));
+      const size = totalModules * cell;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.fillStyle = darkColor;
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+          }
+        }
+      }
+      return canvas.toDataURL('image/png');
+    }
+
+    function getState() {
+      return {
+        name: fields.name.value.trim() || DEFAULTS.name,
+        brand: fields.brand.value.trim() || DEFAULTS.brand,
+        role: fields.role.value.trim() || DEFAULTS.role,
+        specialty: fields.specialty.value.trim() || DEFAULTS.specialty,
+        phone: fields.phone.value.trim() || DEFAULTS.phone,
+        email: fields.email.value.trim() || DEFAULTS.email,
+        region: fields.region.value.trim() || DEFAULTS.region,
+        web: fields.web.value.trim() || DEFAULTS.web,
+        slogan: fields.slogan.value.trim() || DEFAULTS.slogan,
+        biz: fields.biz.value.trim() || DEFAULTS.biz,
+        qrUrl: fields.qrUrl.value.trim() || DEFAULTS.qrUrl,
+        qrLabel: fields.qrLabel.value.trim() || DEFAULTS.qrLabel,
+        showBPhoto: opts.bPhoto.checked,
+        showBiz: opts.biz.checked
+      };
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function buildVCardString(st) {
+      const cleanPhone = st.phone.replace(/\s+/g, '');
+      const fullName = st.name;
+      const last = fullName.length >= 2 ? fullName.slice(0, 1) : fullName;
+      const first = fullName.length >= 2 ? fullName.slice(1) : '';
+      const urlValue = /^https?:\/\//i.test(st.qrUrl) ? st.qrUrl : DEFAULTS.qrUrl;
+      const note = [
+        st.slogan.replace(/\n/g, ' '),
+        '자격: 국가공인 제빵기능사, 천연발효빵 마스터, 아동요리지도사 1급, 아동교육지도사 1급',
+        st.biz
+      ].filter(Boolean).join(' / ');
+
+      return [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `N;CHARSET=UTF-8:${last};${first};;;`,
+        `FN;CHARSET=UTF-8:${fullName}`,
+        `ORG;CHARSET=UTF-8:${st.brand}`,
+        `TITLE;CHARSET=UTF-8:${st.role}`,
+        `TEL;TYPE=CELL,VOICE:${cleanPhone}`,
+        `EMAIL;TYPE=INTERNET,WORK:${st.email}`,
+        `ADR;TYPE=WORK;CHARSET=UTF-8:;;${st.region};;;;`,
+        `URL:${urlValue}`,
+        `NOTE;CHARSET=UTF-8:${note}`,
+        'END:VCARD'
+      ].join('\r\n');
+    }
+
+    function syncAll() {
+      const st = getState();
+
+      document.querySelectorAll('[data-bind="name"]').forEach(el => el.textContent = st.name);
+      document.querySelectorAll('[data-bind="brand"]').forEach(el => el.textContent = st.brand);
+      document.querySelectorAll('[data-bind="role"]').forEach(el => el.textContent = st.role);
+      document.querySelectorAll('[data-bind="specialty"]').forEach(el => el.textContent = st.specialty);
+      document.querySelectorAll('[data-bind="phone"]').forEach(el => el.textContent = st.phone);
+      document.querySelectorAll('[data-bind="email"]').forEach(el => el.textContent = st.email);
+      document.querySelectorAll('[data-bind="region"]').forEach(el => el.textContent = st.region);
+      document.querySelectorAll('[data-bind="web"]').forEach(el => el.textContent = st.web);
+      document.querySelectorAll('[data-bind="biz"]').forEach(el => el.textContent = st.biz);
+      document.querySelectorAll('[data-bind="qrLabel"]').forEach(el => el.textContent = st.qrLabel);
+
+      const sloganHtml = escapeHtml(st.slogan).replace(/\n/g, '<br>');
+      document.querySelectorAll('[data-bind="slogan-html"]').forEach(el => el.innerHTML = sloganHtml);
+
+      document.body.classList.toggle('card-b-show-mini-photo', st.showBPhoto);
+      document.body.classList.toggle('hide-biz', !st.showBiz);
+
+      const qrPayload = qrMode === 'vcard'
+        ? [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            `FN:${st.name}`,
+            `ORG:${st.brand}`,
+            `TITLE:${st.role}`,
+            `TEL;TYPE=CELL:${st.phone}`,
+            `EMAIL:${st.email}`,
+            `URL:${st.qrUrl}`,
+            'END:VCARD'
+          ].join('\n')
+        : st.qrUrl;
+
+      try {
+        document.getElementById('qr-back-img').src = generateQrDataUri(qrPayload, '#2b1d31');
+      } catch (e) {
+        console.error('QR generation failed:', e);
+      }
+
+      const liveLink = document.getElementById('live-share-link');
+      if (liveLink) {
+        liveLink.textContent = st.qrUrl;
+        liveLink.href = st.qrUrl;
+      }
+
+      const phoneLine = st.phone && !st.phone.includes('*') ? `\n📞 연락처: ${st.phone}` : '';
+      document.getElementById('greeting-preview').textContent =
+`안녕하세요, ${st.brand} ${st.name} 강사입니다.
+첨가물 없는 정직하고 건강한 유기농·천연발효 홈베이킹 교육을 진행하고 있습니다.
+
+아래 링크를 터치하시면 모바일에서 강사 프로필·출강 이력·커리큘럼을 바로 확인하실 수 있습니다.
+
+📱 모바일 강사 프로필 (터치하여 열기)
+${st.qrUrl}
+
+📄 공식 A4 이력서 PDF
+https://railac73.github.io/lesson-hub/resume/강사_이력서_한혜숙_A4.pdf${phoneLine}
+✉️ 이메일: ${st.email}
+
+감사합니다.`;
+
+      if (opts.remember.checked) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...st, qrMode }));
+        } catch (_) {}
+      }
+    }
+
+    function setQrPreset(type) {
+      if (type === 'mobile') {
+        qrMode = 'url';
+        fields.qrUrl.value = 'https://railac73.github.io/lesson-hub/card/';
+        fields.web.value = 'railac73.github.io/lesson-hub/card';
+        fields.qrLabel.value = '모바일 프로필 · 이력서';
+        showToast('모바일 프로필 짧은 주소로 설정했습니다.');
+      } else if (type === 'resume') {
+        qrMode = 'url';
+        fields.qrUrl.value = 'https://railac73.github.io/lesson-hub/resume/instructor_resume.html';
+        fields.qrLabel.value = 'A4 강사 이력서';
+        showToast('QR코드를 A4 강사 이력서로 설정했습니다.');
+      } else if (type === 'hub') {
+        qrMode = 'url';
+        fields.qrUrl.value = 'https://railac73.github.io/lesson-hub/';
+        fields.qrLabel.value = '레슨 허브 · 교육자료';
+        showToast('QR코드를 레슨 허브 메인으로 설정했습니다.');
+      } else if (type === 'vcard') {
+        qrMode = 'vcard';
+        fields.qrLabel.value = '스캔하여 연락처 저장';
+        showToast('QR코드에 연락처(vCard)를 직접 내장했습니다.');
+      }
+      syncAll();
+    }
+
+    function rescaleCards() {
+      document.querySelectorAll('.card-scaler').forEach(scaler => {
+        const card = scaler.querySelector('.biz-card');
+        if (!card) return;
+        const w = scaler.clientWidth;
+        if (w > 0) {
+          card.style.transform = `scale(${w / 900})`;
+        }
+      });
+    }
+
+    async function renderCardCanvas(side) {
+      await document.fonts.ready;
+      const source = document.getElementById(`card-b-${side}`);
+      const stage = document.getElementById('export-stage');
+      stage.innerHTML = '';
+
+      const clone = source.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.position = 'relative';
+      clone.style.transform = 'none';
+      clone.style.width = '900px';
+      clone.style.height = '500px';
+      stage.appendChild(clone);
+
+      const canvas = await html2canvas(clone, {
+        width: 900,
+        height: 500,
+        scale: 2,
+        useCORS: true,
+        backgroundColor: null,
+        logging: false
+      });
+
+      stage.innerHTML = '';
+      return canvas;
+    }
+
+    function triggerDownload(dataUrl, filename) {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    async function exportCardPng(side) {
+      const st = getState();
+      const sideKo = side === 'front' ? '앞면' : '뒷면';
+      showToast(`${sideKo} 고해상도 PNG(1800×1000) 생성 중...`);
+      try {
+        const canvas = await renderCardCanvas(side);
+        const filename = `${st.name}_명함_${sideKo}_1800x1000.png`;
+        triggerDownload(canvas.toDataURL('image/png'), filename);
+        showToast(`✅ ${filename} 저장 완료!`);
+      } catch (err) {
+        console.error(err);
+        showToast('PNG 생성 중 오류가 발생했습니다.');
+      }
+    }
+
+    async function exportCombinedPng() {
+      const st = getState();
+      showToast('카톡용 앞·뒷면 합본 PNG 생성 중...');
+      try {
+        const frontCanvas = await renderCardCanvas('front');
+        const backCanvas = await renderCardCanvas('back');
+
+        const padX = 70;
+        const padTop = 76;
+        const gap = 74;
+        const padBottom = 64;
+        const outW = 1800 + padX * 2;
+        const outH = padTop + 1000 + gap + 1000 + padBottom;
+
+        const out = document.createElement('canvas');
+        out.width = outW;
+        out.height = outH;
+        const ctx = out.getContext('2d');
+
+        ctx.fillStyle = '#efeae4';
+        ctx.fillRect(0, 0, outW, outH);
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(35, 28, 24, 0.18)';
+        ctx.shadowBlur = 34;
+        ctx.shadowOffsetY = 14;
+        ctx.drawImage(frontCanvas, padX, padTop, 1800, 1000);
+        ctx.drawImage(backCanvas, padX, padTop + 1000 + gap, 1800, 1000);
+        ctx.restore();
+
+        ctx.fillStyle = '#7b7076';
+        ctx.font = '600 24px "Noto Sans KR", sans-serif';
+        ctx.fillText('FRONT · 앞면', padX, padTop - 22);
+        ctx.fillText('BACK · 뒷면 (QR 스캔으로 모바일 프로필 보기)', padX, padTop + 1000 + gap - 22);
+
+        const filename = `${st.name}_명함_카톡용합본.png`;
+        triggerDownload(out.toDataURL('image/png'), filename);
+        showToast(`✅ ${filename} 저장 완료!`);
+      } catch (err) {
+        console.error(err);
+        showToast('합본 이미지 생성 중 오류가 발생했습니다.');
+      }
+    }
+
+    function downloadVCard() {
+      const st = getState();
+      const vcf = buildVCardString(st);
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const filename = `${st.name}_${st.brand.replace(/\s+/g, '')}_명함.vcf`;
+      triggerDownload(url, filename);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`📇 ${filename} 저장 완료! 카톡으로 바로 전송하세요.`);
+    }
+
+    async function copyMobileLink() {
+      const url = getState().qrUrl;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('🔗 터치 링크가 복사되었습니다! 카톡·문자에 바로 붙여넣으세요.');
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('🔗 터치 링크가 복사되었습니다!');
+      }
+    }
+
+    async function shareMobileDirect() {
+      const st = getState();
+      const text = document.getElementById('greeting-preview').textContent;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${st.name} 강사 · ${st.brand}`,
+            text: `${st.brand} ${st.name} 강사 모바일 프로필 및 커리큘럼 안내입니다.`,
+            url: st.qrUrl
+          });
+          showToast('✅ 공유를 완료했습니다.');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      await copyGreeting();
+      showToast('📋 PC 환경이라 카톡용 링크+인사말을 복사했습니다. 채팅창에 붙여넣으세요!');
+    }
+
+    async function copyGreeting() {
+      const text = document.getElementById('greeting-preview').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('📋 카톡 인사말이 클립보드에 복사되었습니다!');
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('📋 카톡 인사말이 복사되었습니다!');
+      }
+    }
+
+    function resetDefaults() {
+      Object.keys(fields).forEach(k => { fields[k].value = DEFAULTS[k]; });
+      opts.bPhoto.checked = DEFAULTS.showBPhoto;
+      opts.biz.checked = DEFAULTS.showBiz;
+      opts.remember.checked = false;
+      qrMode = 'url';
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      syncAll();
+      showToast('↺ 기본값(마스킹 상태)으로 복원했습니다.');
+    }
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        Object.keys(fields).forEach(k => {
+          if (typeof saved[k] === 'string') fields[k].value = saved[k];
+        });
+        if (typeof saved.showBPhoto === 'boolean') opts.bPhoto.checked = saved.showBPhoto;
+        if (typeof saved.showBiz === 'boolean') opts.biz.checked = saved.showBiz;
+        if (saved.qrMode) qrMode = saved.qrMode;
+        opts.remember.checked = true;
+      } catch (_) {}
+    }
+
+    Object.values(fields).forEach(el => {
+      el.addEventListener('input', () => {
+        if (el === fields.qrUrl) qrMode = 'url';
+        syncAll();
+      });
+    });
+
+    Object.values(opts).forEach(el => {
+      el.addEventListener('change', () => {
+        if (el === opts.remember && !opts.remember.checked) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        }
+        syncAll();
+      });
+    });
+
+    window.addEventListener('resize', rescaleCards);
+
+    loadSaved();
+    buildCroppedPortrait();
+    syncAll();
+    rescaleCards();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(rescaleCards);
+    }
+  </script>
+</body>
+
+</html>
