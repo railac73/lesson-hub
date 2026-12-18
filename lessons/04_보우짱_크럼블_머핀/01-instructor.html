@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script src="../../common/js/lesson-guard.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 · 한혜숙 강사 — 보우짱 크럼블 머핀 만들기</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../common/css/style_04.css">
+</head>
+<body class="standalone-slide">
+  <a class="skip-link" href="#main-slide">본문으로 건너뛰기</a>
+
+  <div class="slide-progress-track" role="progressbar" aria-label="강의 진행률" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1">
+    <div class="slide-progress-fill" style="width: 8.33%;"></div>
+  </div>
+
+  <main id="main-slide" class="slide-shell">
+    <header class="slide-header">
+      <div class="slide-header-main">
+        <span class="slide-eyebrow"><span class="slide-eyebrow-dot" aria-hidden="true"></span>INSTRUCTOR · 강사 소개</span>
+        <h1 class="slide-title">한혜숙 강사</h1>
+      </div>
+      <span class="slide-counter" aria-label="현재 슬라이드 1 / 전체 12">01 / 12</span>
+    </header>
+
+    <div class="slide-body layout-profile">
+        <figure class="media-stage">
+          <div class="media-frame media-frame--portrait">
+            <img src="images/instructor.png" width="1024" height="1024" fetchpriority="high" decoding="async" alt="자연광이 드는 베이킹 작업실에서 갓 구운 구움과자 식힘망을 들고 미소 짓는 한혜숙 강사">
+          </div>
+          <figcaption class="media-caption">라일락의 작업실 대표 · 제과제빵 전문 강사 한혜숙</figcaption>
+        </figure>
+
+        <div class="profile-stack">
+          <section class="content-panel content-panel--paper" aria-label="강사 철학 및 소개">
+            <div class="profile-name-row">
+              <h2 class="profile-name">한혜숙</h2>
+              <span class="panel-tag">라일락의 작업실 대표</span>
+            </div>
+            <p class="profile-quote">“30년의 홈베이킹 경험에 체계적인 전문성을 더해, 정직하고 건강한 빵을 전합니다.”</p>
+            <p class="profile-subcopy">유기농 식재료와 기본에 충실한 베이킹 공정으로, 누구나 현장에서 바로 적용할 수 있는 수제 디저트를 지도합니다.</p>
+          </section>
+
+          <section class="content-panel" aria-label="전문 지도 분야">
+            <h2 class="panel-heading">
+              <span>전문 지도 분야</span>
+              <span class="panel-tag">제과제빵 전문 강사</span>
+            </h2>
+            <ul class="editorial-list">
+              <li>제과제빵 및 케이크 디자인</li>
+              <li>천연 발효빵 마스터 과정</li>
+              <li>제과제빵 소품 제작 및 기관 맞춤형 베이킹 출강</li>
+            </ul>
+          </section>
+        </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav" aria-label="슬라이드 탐색">
+    <div class="slide-nav-inner">
+      <span class="slide-nav-btn is-disabled" aria-disabled="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>이전</span></span>
+      <a class="slide-nav-hub" href="slides.html" aria-label="전체 목차로 돌아가기 (현재 1 / 12)">01 / 12</a>
+      <a class="slide-nav-btn" href="02-career.html" aria-label="다음 슬라이드 (02번 강사 이력 및 수상 경력)"><span>다음</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const prevUrl = null;
+      const nextUrl = "02-career.html";
+      document.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowRight' && nextUrl) {
+          e.preventDefault();
+          window.location.href = nextUrl;
+        } else if (e.key === 'ArrowLeft' && prevUrl) {
+          e.preventDefault();
+          window.location.href = prevUrl;
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          window.location.href = 'slides.html';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
