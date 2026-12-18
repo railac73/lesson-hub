@@ -2,7 +2,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 .gemini/
-.agents/
+.agents/*
+!.agents/skills/
 *.pptx
 ~$*
 origin/
