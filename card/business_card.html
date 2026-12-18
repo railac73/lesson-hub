@@ -1246,7 +1246,7 @@
 
         <div class="field">
           <label for="f-phone">휴대전화 번호</label>
-          <input id="f-phone" class="highlight-input" type="tel" value="010-****-****" placeholder="예: 010-1234-5678" />
+          <input id="f-phone" class="highlight-input" type="tel" inputmode="numeric" maxlength="13" value="010-****-****" placeholder="예: 010-1234-5678" />
         </div>
 
         <div class="field">
@@ -1327,9 +1327,10 @@
             id="quick-phone"
             class="quick-phone-input"
             type="tel"
-            inputmode="tel"
+            inputmode="numeric"
+            maxlength="13"
             autocomplete="tel"
-            placeholder="010-1234-5678 (한 번만 입력)" />
+            placeholder="010-1234-5678 (숫자만 입력)" />
           <button type="button" class="quick-phone-clear" onclick="clearPhone()">숨김</button>
         </div>
         <p class="quick-phone-hint">번호를 입력하면 이 기기에만 자동 저장되어 명함 이미지와 연락처(.vcf)에 바로 반영됩니다. (GitHub 공개 웹에는 노출되지 않음)</p>
@@ -1584,14 +1585,60 @@
     }
 
     function formatKoreanPhone(raw) {
-      const digits = raw.replace(/\D/g, '');
-      if (digits.length === 11 && digits.startsWith('01')) {
-        return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+      if (!raw) return '';
+      if (raw.includes('*')) return raw.trim();
+      const digits = raw.replace(/\D/g, '').slice(0, 11);
+      if (!digits) return '';
+
+      // 02 (서울)
+      if (digits.startsWith('02')) {
+        if (digits.length <= 2) return digits;
+        if (digits.length <= 5) return `${digits.slice(0, 2)}-${digits.slice(2)}`;
+        if (digits.length <= 9) return `${digits.slice(0, 2)}-${digits.slice(2, 5)}-${digits.slice(5)}`;
+        return `${digits.slice(0, 2)}-${digits.slice(2, 6)}-${digits.slice(6, 10)}`;
       }
-      if (digits.length === 10 && digits.startsWith('01')) {
+
+      // 15xx / 16xx / 18xx 대표번호
+      if (/^1[568]/.test(digits)) {
+        if (digits.length <= 4) return digits;
+        return `${digits.slice(0, 4)}-${digits.slice(4, 8)}`;
+      }
+
+      // 010 및 3자리 지역·휴대폰 번호
+      if (digits.length <= 3) return digits;
+      if (digits.length <= 7) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+      if (digits.length <= 10 && !digits.startsWith('010')) {
         return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
       }
-      return raw.trim();
+      return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7, 11)}`;
+    }
+
+    function applyAutoDashToInput(inputEl) {
+      const prev = inputEl.value;
+      if (prev.includes('*')) return prev;
+      const selStart = inputEl.selectionStart;
+      const digitsBeforeCursor = selStart != null
+        ? prev.slice(0, selStart).replace(/\D/g, '').length
+        : null;
+
+      const formatted = formatKoreanPhone(prev);
+      if (formatted !== prev) {
+        inputEl.value = formatted;
+        if (digitsBeforeCursor != null) {
+          let seen = 0;
+          let newPos = formatted.length;
+          for (let i = 0; i < formatted.length; i++) {
+            if (/\d/.test(formatted[i])) seen++;
+            if (seen >= digitsBeforeCursor) {
+              newPos = i + 1;
+              break;
+            }
+          }
+          if (digitsBeforeCursor === 0) newPos = 0;
+          try { inputEl.setSelectionRange(newPos, newPos); } catch (_) {}
+        }
+      }
+      return formatted;
     }
 
     function buildCroppedPortrait() {
@@ -2066,27 +2113,19 @@ ${st.qrUrl}${phoneLine}
       } catch (_) {}
     }
 
-    // Two-way sync between Quick Mobile Phone Input and Full Editor Phone Input
+    // Two-way sync with live auto-dash between Quick Mobile Phone Input and Full Editor Phone Input
     quickPhone.addEventListener('input', () => {
-      const formatted = formatKoreanPhone(quickPhone.value);
+      const formatted = applyAutoDashToInput(quickPhone);
       fields.phone.value = formatted || DEFAULTS.phone;
       syncAll();
-    });
-
-    quickPhone.addEventListener('blur', () => {
-      if (quickPhone.value.trim()) {
-        const formatted = formatKoreanPhone(quickPhone.value);
-        quickPhone.value = formatted;
-        fields.phone.value = formatted;
-        syncAll();
-      }
     });
 
     Object.values(fields).forEach(el => {
       el.addEventListener('input', () => {
         if (el === fields.qrUrl) qrMode = 'url';
         if (el === fields.phone) {
-          quickPhone.value = el.value.includes('*') ? '' : el.value;
+          const formatted = applyAutoDashToInput(fields.phone);
+          quickPhone.value = formatted.includes('*') ? '' : formatted;
         }
         syncAll();
       });
