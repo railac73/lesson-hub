@@ -166,36 +166,17 @@
       max-width: 1280px;
       width: 100%;
       margin: 0 auto;
-      padding: 80px 80px 20px;
+      padding: 56px 80px 18px;
       text-align: center;
     }
 
-    .hero-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 72px;
-      height: 72px;
-      background: linear-gradient(135deg, #7132f5 0%, #a855f7 100%);
-      border-radius: 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 32px rgba(113, 50, 245, 0.2);
-    }
-
-    .hero-icon i {
-      color: white !important;
-      width: 36px !important;
-      height: 36px !important;
-      stroke-width: 1.8 !important;
-    }
-
     .hero h1 {
-      font-size: 48px;
+      font-size: clamp(36px, 5.6vw, 72px);
       font-weight: 700;
       color: #101114;
       letter-spacing: -0.03em;
-      margin-bottom: 12px;
-      line-height: 1.2;
+      margin-bottom: 16px;
+      line-height: 1.18;
     }
 
     .hero h1 .brand-r {
@@ -866,11 +847,11 @@
 
     @media (max-width: 680px) {
       .hero {
-        padding: 48px 20px 16px;
+        padding: 36px 20px 14px;
       }
 
       .hero h1 {
-        font-size: 32px;
+        font-size: clamp(32px, 8.6vw, 44px);
       }
 
       .hero p {
@@ -919,9 +900,6 @@
 
   <!-- Hero Section -->
   <header class="hero">
-    <div class="hero-icon">
-      <i data-lucide="chef-hat"></i>
-    </div>
     <h1><span class="brand-r" title="Lilac이 아닌 나만의 시그니처, Railac">R</span><span class="brand-accent">ailac의</span> 맛있는 자료 홈</h1>
     <p>라일락의 작업실 · 한혜숙 제과제빵·천연발효빵 전문 강사의 유기농 베이킹·요리 출강 프로그램.<br>경기 하남·서울·수도권 학교·학부모·복지관 교육자료를 한눈에 확인하세요.</p>
   </header>
