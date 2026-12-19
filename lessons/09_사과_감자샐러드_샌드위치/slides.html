@@ -2,790 +2,361 @@
 <html lang="ko">
 <head>
   <script src="../../common/js/lesson-guard.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=1280">
-<title>유기농 식빵으로 만드는 사과 감자샐러드 샌드위치</title>
-<link rel="stylesheet" href="../../common/css/style_02.css">
-<style id="l09-editorial">
-/* Lesson 09 Borderless Dark Editorial System (Slides 03-11, isolated from style_02.css) */
-.l09-bg{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-}
-.l09-scrim-l{
-  position:absolute;inset:0;
-  background:linear-gradient(90deg,
-    #1D1D1F 0%,
-    rgba(29,29,31,.96) 37%,
-    rgba(29,29,31,.74) 49%,
-    rgba(29,29,31,.14) 64%,
-    rgba(29,29,31,0) 78%);
-}
-.l09-scrim-l-step{
-  position:absolute;inset:0;
-  background:linear-gradient(90deg,
-    #1D1D1F 0%,
-    rgba(29,29,31,.97) 36%,
-    rgba(29,29,31,.78) 47%,
-    rgba(29,29,31,.14) 61%,
-    rgba(29,29,31,0) 74%);
-}
-.l09-scrim-r{
-  position:absolute;inset:0;
-  background:linear-gradient(270deg,
-    #1D1D1F 0%,
-    rgba(29,29,31,.97) 37%,
-    rgba(29,29,31,.78) 48%,
-    rgba(29,29,31,.12) 61%,
-    rgba(29,29,31,0) 74%);
-}
-.l09-pad-l{
-  position:absolute;top:0;bottom:46px;left:0;width:590px;
-  padding:56px 24px 36px 80px;
-  display:flex;flex-direction:column;justify-content:center;
-  z-index:2;
-}
-.l09-pad-r{
-  position:absolute;top:0;bottom:46px;right:0;width:580px;
-  padding:56px 80px 36px 24px;
-  display:flex;flex-direction:column;justify-content:center;
-  z-index:2;
-}
-.l09-h1{
-  font-size:46px;font-weight:700;color:#fff;
-  letter-spacing:-.02em;line-height:1.15;margin-top:14px;
-  word-break:keep-all;
-}
-.l09-lead{
-  font-size:17px;line-height:1.68;color:var(--darkSub);
-  margin-top:18px;word-break:keep-all;
-}
-/* Borderless editorial accent note (no box, no border) */
-.l09-note{
-  margin-top:28px;padding:2px 0 2px 16px;
-  border-left:2px solid var(--warm);
-}
-.l09-note-lbl{
-  font-size:12px;font-weight:700;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--warm);
-}
-.l09-note-txt{
-  font-size:15px;line-height:1.6;color:rgba(255,255,255,.82);
-  margin-top:6px;word-break:keep-all;
-}
-/* Soft borderless ingredient tags (Slide 04) */
-.l09-tags{
-  display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;max-width:500px;
-}
-.l09-tags span{
-  display:inline-flex;align-items:center;gap:7px;
-  background:rgba(255,255,255,.06);
-  border-radius:999px;padding:7px 14px;
-  font-size:13.5px;font-weight:500;color:rgba(255,255,255,.86);
-}
-.l09-tags span::before{
-  content:'';width:4px;height:4px;border-radius:50%;
-  background:var(--warm);flex:none;
-}
-/* Dark split layout (Slides 05 & 09) */
-.l09-split{
-  position:absolute;inset:0;bottom:46px;
-  padding:56px 80px 36px;
-  display:flex;gap:56px;align-items:center;
-  background:radial-gradient(ellipse at 78% 50%,rgba(230,126,34,.07) 0%,rgba(29,29,31,0) 60%);
-}
-.l09-frame{
-  border-radius:20px;overflow:hidden;
-  box-shadow:0 32px 64px -20px rgba(0,0,0,.68);
-}
-.l09-frame img{width:100%;height:100%;object-fit:cover;display:block;}
-.l09-numlist{list-style:none;margin-top:24px;}
-.l09-numlist li{
-  display:flex;align-items:baseline;gap:16px;
-  font-size:20px;font-weight:500;color:rgba(255,255,255,.88);
-  padding:11px 0;border-bottom:1px solid rgba(255,255,255,.09);
-}
-.l09-numlist li:last-child{border-bottom:none;}
-.l09-numlist .idx{
-  color:var(--warm);font-weight:700;font-size:14.5px;width:26px;flex:none;
-  letter-spacing:.06em;
-}
-.l09-numlist .star-row{color:#fff;font-weight:700;}
-.l09-star-meta{
-  margin-left:auto;font-size:13px;font-weight:600;letter-spacing:.02em;
-  color:var(--warm);
-}
-/* Borderless Hairline Step Rows (Slides 06, 07, 08) */
-.l09-steps{
-  margin-top:26px;display:flex;flex-direction:column;
-}
-.l09-step{
-  padding:22px 0;
-  border-top:1px solid rgba(255,255,255,.11);
-}
-.l09-step:first-child{
-  border-top:none;padding-top:4px;
-}
-.l09-step-hd{
-  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
-}
-.l09-step-no{
-  font-size:15px;font-weight:700;letter-spacing:.06em;
-  color:var(--warm);flex:none;
-}
-.l09-step-name{
-  font-size:22px;font-weight:700;color:#fff;letter-spacing:-.015em;
-}
-.l09-metric{
-  font-size:13.5px;font-weight:600;color:rgba(255,169,102,.92);
-  letter-spacing:.01em;margin-left:auto;
-}
-.l09-step-desc{
-  font-size:16px;line-height:1.6;color:rgba(255,255,255,.78);
-  margin-top:10px;padding-left:30px;word-break:keep-all;
-}
-.l09-tip{
-  margin-top:12px;margin-left:30px;padding-left:12px;
-  border-left:2px solid rgba(230,126,34,.70);
-  display:flex;align-items:baseline;gap:8px;
-}
-.l09-tip-k{
-  display:inline-flex;align-items:center;gap:4px;
-  font-size:11.5px;font-weight:800;letter-spacing:.12em;
-  color:var(--warm);flex:none;
-}
-.l09-tip-k .ic{position:relative;top:2px;}
-.l09-tip-v{
-  font-size:14.5px;font-weight:500;line-height:1.5;color:#F3D6B8;
-  word-break:keep-all;
-}
-/* Slide 10 Borderless Hairline Checklist */
-.l09-checks{
-  margin-top:26px;display:flex;flex-direction:column;
-}
-.l09-check{
-  display:flex;align-items:baseline;gap:16px;
-  padding:16px 0;
-  border-bottom:1px solid rgba(255,255,255,.10);
-}
-.l09-check:first-child{padding-top:4px;}
-.l09-check:last-child{border-bottom:none;}
-.l09-check-n{
-  color:var(--warm);font-size:15px;font-weight:700;
-  letter-spacing:.06em;width:26px;flex:none;
-}
-.l09-check-t{
-  font-size:17.5px;font-weight:700;color:#fff;line-height:1.35;
-  word-break:keep-all;
-}
-.l09-check-d{
-  font-size:14px;color:rgba(255,255,255,.66);margin-top:4px;
-  line-height:1.5;word-break:keep-all;
-}
-/* Slide 01 Lesson 08-inspired Instructor Layout (Warm Light Style) */
-.l09-s1-pad{
-  position:absolute;top:0;left:0;right:0;bottom:46px;
-  padding:40px 72px 28px;
-  display:flex;flex-direction:column;justify-content:center;
-}
-.l09-s1-hd{
-  padding-bottom:14px;border-bottom:1.5px solid #E5E5EA;
-}
-.l09-s1-grid{
-  display:grid;grid-template-columns:0.86fr 1.14fr;gap:34px;
-  margin-top:24px;height:460px;
-}
-.l09-s1-photo{
-  border-radius:18px;overflow:hidden;
-  border:1px solid #E5E5EA;
-  box-shadow:0 24px 48px -22px rgba(0,0,0,.22);
-}
-.l09-s1-photo img{
-  width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;
-}
-.l09-s1-col{
-  display:flex;flex-direction:column;gap:18px;
-}
-.l09-s1-card{
-  background:#fff;border:1px solid #E5E5EA;border-radius:16px;
-  padding:24px 28px;flex:1;
-  display:flex;flex-direction:column;justify-content:space-between;
-}
-.l09-s1-card.soft{
-  background:#FFF5EC;border:1.5px solid #E9A870;
-}
-.l09-s1-ch{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
-.l09-s1-ct{
-  display:inline-flex;align-items:center;gap:10px;
-  font-size:23px;font-weight:800;color:#1D1D1F;letter-spacing:-.015em;
-}
-.l09-s1-card.soft .l09-s1-ct{color:#A84B0E;}
-.l09-s1-pill{
-  display:inline-flex;align-items:center;
-  border-radius:999px;padding:6px 14px;
-  font-size:12.5px;font-weight:700;white-space:nowrap;
-}
-.l09-s1-pill.gold{background:#F8C555;color:#4A2E05;}
-.l09-s1-pill.warm{background:var(--warm);color:#fff;}
-.l09-s1-quote{
-  font-size:20px;font-weight:700;color:#1D1D1F;line-height:1.58;
-  word-break:keep-all;margin-top:10px;
-}
-.l09-s1-sub{
-  font-size:14.5px;font-weight:500;color:#636366;margin-top:8px;
-  word-break:keep-all;
-}
-.l09-s1-div{
-  padding-bottom:12px;border-bottom:1.5px solid #ECECEF;
-}
-.l09-s1-list{
-  list-style:none;display:flex;flex-direction:column;gap:13px;
-  margin-top:14px;
-}
-.l09-s1-list li{
-  display:flex;align-items:center;gap:11px;
-  font-size:16px;font-weight:500;color:#1D1D1F;line-height:1.4;
-}
-.l09-s1-list .ic{color:var(--warm);flex:none;}
-/* Slide 02 Resume-aligned Career Layout (Warm Light Style) */
-.l09-s2-pad{
-  position:absolute;top:0;left:0;right:0;bottom:46px;
-  padding:36px 72px 24px;
-  display:flex;flex-direction:column;justify-content:center;
-}
-.l09-s2-top{
-  display:flex;align-items:baseline;gap:14px;
-}
-.l09-s2-grid{
-  display:grid;grid-template-columns:1.06fr 0.94fr;gap:36px;
-  margin-top:18px;align-items:start;
-}
-.l09-s2-sh{
-  display:flex;align-items:center;gap:9px;
-  padding-bottom:7px;border-bottom:1.5px solid #2C2C2E;
-}
-.l09-s2-num{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:24px;height:20px;padding:0 6px;border-radius:4px;
-  background:var(--warm);color:#fff;font-size:11px;font-weight:800;
-  letter-spacing:.04em;
-}
-.l09-s2-title{
-  font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.01em;
-}
-.l09-s2-meta{
-  margin-left:auto;font-size:12px;font-weight:500;color:var(--subtle);
-}
-.l09-s2-cert{list-style:none;margin-top:2px;}
-.l09-s2-cert li{
-  display:flex;align-items:center;gap:9px;
-  padding:6.5px 0;border-bottom:1px solid #ECECEF;
-  font-size:13px;line-height:1.35;color:var(--ink);
-}
-.l09-s2-dt{
-  width:72px;flex:none;font-size:12px;color:#6E6E73;
-  font-variant-numeric:tabular-nums;
-}
-.l09-s2-b{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:19px;border-radius:4px;flex:none;
-  font-size:10.5px;font-weight:700;letter-spacing:.02em;
-}
-.l09-s2-b.cert{background:#FFF4EA;color:#C45D12;border:1px solid #F3C49A;}
-.l09-s2-b.course{background:#F2F2F5;color:#55555E;border:1px solid #E3E3E8;}
-.l09-s2-b.nat{background:var(--warm);color:#fff;}
-.l09-s2-txt{word-break:keep-all;}
-.l09-s2-txt strong{font-weight:700;color:#111;}
-.l09-s2-cards{
-  display:flex;flex-direction:column;gap:6.5px;margin-top:9px;
-}
-.l09-s2-card{
-  background:#fff;border:1px solid #E5E5EA;border-radius:9px;
-  padding:7.5px 13px;
-}
-.l09-s2-card.hi{background:#FFF5EC;border-color:#F3C69D;}
-.l09-s2-card.aw{background:#FDF8EE;border-color:#E9D2A6;}
-.l09-s2-ch{
-  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-}
-.l09-s2-ct{font-size:13px;font-weight:700;color:#1D1D1F;}
-.l09-s2-cd{
-  font-size:11.5px;font-weight:700;color:var(--warm);
-  font-variant-numeric:tabular-nums;white-space:nowrap;
-}
-.l09-s2-card.aw .l09-s2-cd{color:#B5721E;}
-.l09-s2-cs{
-  font-size:11.5px;color:#636366;margin-top:2px;line-height:1.35;
-  word-break:keep-all;
-}
-.l09-s2-lec{margin-top:16px;}
-.l09-s2-lec-grid{
-  display:grid;grid-template-columns:1.5fr 0.85fr 1.35fr 0.55fr;gap:20px;
-  margin-top:9px;
-}
-.l09-s2-ly{
-  font-size:12.5px;font-weight:800;color:var(--warm);letter-spacing:.02em;
-}
-.l09-s2-ld{
-  font-size:12px;color:#3A3A3C;line-height:1.45;margin-top:3px;
-  word-break:keep-all;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사과 감자샐러드 샌드위치 — 베이킹·요리 클래스 슬라이드</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../common/css/style_09.css">
 </head>
 <body>
-<div class="deck" id="deck">
-  <div class="pagenum" id="pagenum" style="display:none"></div>
-  <div class="hub show" id="hub">
-    <div class="hub-top-bar">
-      <div class="hub-eye eyebrow" style="text-transform:none;"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg>라일락의 작업실 · 한혜숙</div>
-      <a class="hub-home-link" href="../../index.html">&larr; 레슨 홈으로</a>
-    </div>
-    <h1 class="hub-h">유기농 식빵으로 만드는 사과 감자샐러드 샌드위치</h1>
-    <p class="hub-sub">11장 · 카드를 클릭하거나, ← → 키로 이동하세요. (목차 = Esc)</p>
-    <div class="grid">
-    <div class="card" onclick="go(1)">
-      <div class="card-top">
-        <span class="card-n">01</span>
-        <span class="card-ic" style="color:#FF8232;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></span>
-      </div>
-      <div class="card-t">강사 소개</div>
-      <div class="card-s" style="color:#FF8232;">인트로</div>
-    </div>
-    <div class="card" onclick="go(2)">
-      <div class="card-top">
-        <span class="card-n">02</span>
-        <span class="card-ic" style="color:#FF8232;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></span>
-      </div>
-      <div class="card-t">강사 이력</div>
-      <div class="card-s" style="color:#FF8232;">인트로</div>
-    </div>
-    <div class="card" onclick="go(3)">
-      <div class="card-top">
-        <span class="card-n">03</span>
-        <span class="card-ic" style="color:#34C759;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-      </div>
-      <div class="card-t">유기농 식빵으로 만드는 사과 감자샐러드 샌드위치</div>
-      <div class="card-s" style="color:#34C759;">커버</div>
-    </div>
-    <div class="card" onclick="go(4)">
-      <div class="card-top">
-        <span class="card-n">04</span>
-        <span class="card-ic" style="color:#34C759;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/></svg></span>
-      </div>
-      <div class="card-t">유기농 식빵</div>
-      <div class="card-s" style="color:#34C759;">재료</div>
-    </div>
-    <div class="card" onclick="go(5)">
-      <div class="card-top">
-        <span class="card-n">05</span>
-        <span class="card-ic" style="color:#FF8232;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg></span>
-      </div>
-      <div class="card-t">재료</div>
-      <div class="card-s" style="color:#FF8232;">조리</div>
-    </div>
-    <div class="card" onclick="go(6)">
-      <div class="card-top">
-        <span class="card-n">06</span>
-        <span class="card-ic" style="color:#FF8232;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg></span>
-      </div>
-      <div class="card-t">달걀 · 감자 삶기</div>
-      <div class="card-s" style="color:#FF8232;">조리</div>
-    </div>
-    <div class="card" onclick="go(7)">
-      <div class="card-top">
-        <span class="card-n">07</span>
-        <span class="card-ic" style="color:#FF8232;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg></span>
-      </div>
-      <div class="card-t">사과 · 햄 손질</div>
-      <div class="card-s" style="color:#FF8232;">조리</div>
-    </div>
-    <div class="card" onclick="go(8)">
-      <div class="card-top">
-        <span class="card-n">08</span>
-        <span class="card-ic" style="color:#FF8232;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg></span>
-      </div>
-      <div class="card-t">양파 · 옥수수 준비</div>
-      <div class="card-s" style="color:#FF8232;">조리</div>
-    </div>
-    <div class="card" onclick="go(9)">
-      <div class="card-top">
-        <span class="card-n">09</span>
-        <span class="card-ic" style="color:#FF8232;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg></span>
-      </div>
-      <div class="card-t">손질한 재료 섞기</div>
-      <div class="card-s" style="color:#FF8232;">조리</div>
-    </div>
-    <div class="card" onclick="go(10)">
-      <div class="card-top">
-        <span class="card-n">10</span>
-        <span class="card-ic" style="color:#1D1D1F;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span>
-      </div>
-      <div class="card-t">식빵에 샌드하기</div>
-      <div class="card-s" style="color:#1D1D1F;">마무리</div>
-    </div>
-    <div class="card" onclick="go(11)">
-      <div class="card-top">
-        <span class="card-n">11</span>
-        <span class="card-ic" style="color:#1D1D1F;"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span>
-      </div>
-      <div class="card-t">포장하기</div>
-      <div class="card-s" style="color:#1D1D1F;">마무리</div>
-    </div></div>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <!-- Top Progress Bar (Active in Slide View) -->
+  <div id="slide-progress-track" class="slide-progress-track" role="progressbar" aria-label="강의 진행률" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" hidden>
+    <div id="slide-progress-fill" class="slide-progress-fill"></div>
   </div>
-  <section class="slide" data-dark="0" data-n="01">
-<div class="l09-s1-pad">
-  <div class="l09-s1-hd">
-    <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>Instructor</div>
-    <h1 class="h1" style="font-size:38px;margin-top:6px;">강사 소개: 한혜숙</h1>
-  </div>
-  <div class="l09-s1-grid">
-    <div class="l09-s1-photo">
-      <img src="images/instructor.png" alt="한혜숙 강사 프로필 사진">
-    </div>
-    <div class="l09-s1-col">
-      <div class="l09-s1-card soft">
-        <div class="l09-s1-ch">
-          <div class="l09-s1-ct"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" style="color:var(--warm);" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg><span>한혜숙 강사</span></div>
-          <span class="l09-s1-pill gold">라일락의 작업실 대표</span>
+
+  <!-- 1. HUB VIEW -->
+  <main id="hub-view" class="view active" aria-label="강의 슬라이드 목차">
+    <header class="hub-header" id="main-content">
+      <div class="hub-topbar">
+        <span class="hub-kicker">라일락의 작업실 · LESSON 09</span>
+        <a class="hub-home-link" href="../../index.html" aria-label="레슨 홈으로 돌아가기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>레슨 홈으로</span></a>
+      </div>
+      <h1 class="page-title">사과 감자샐러드 샌드위치</h1>
+      <p class="page-subtitle">직접 만든 풀리쉬 유기농 식빵에 아삭하고 상큼한 사과와 포슬한 감자샐러드를 채운 건강 샌드위치</p>
+      <div class="hub-meta-row">
+        <span class="hub-meta-pill">총 11 슬라이드</span>
+        <span class="hub-meta-pill">풀리쉬 유기농 식빵</span>
+        <span class="hub-meta-pill">사과 아삭 변형 레시피</span>
+        <span class="hub-meta-pill">펄프 도시락 포장 완성</span>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="sec-intro">
+      <h2 id="sec-intro" class="section-header"><span class="num-range">01 – 02</span>강사 소개 및 이력</h2>
+      <div class="grid">
+          <a class="card" href="#slide-1" aria-label="01번 슬라이드: 강사 소개: 한혜숙">
+            <span class="card-num">01</span>
+            <span class="card-title">강사 소개: 한혜숙</span>
+            <span class="card-file">01-instructor.html</span>
+          </a>
+          <a class="card" href="#slide-2" aria-label="02번 슬라이드: 강사 이력 및 수상 경력">
+            <span class="card-num">02</span>
+            <span class="card-title">강사 이력 및 수상 경력</span>
+            <span class="card-file">02-career.html</span>
+          </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-base">
+      <h2 id="sec-base" class="section-header"><span class="num-range">03 – 05</span>메뉴 소개 · 유기농 식빵 · 재료</h2>
+      <div class="grid">
+          <a class="card" href="#slide-3" aria-label="03번 슬라이드: 사과 감자샐러드 샌드위치 소개">
+            <span class="card-num">03</span>
+            <span class="card-title">사과 감자샐러드 샌드위치 소개</span>
+            <span class="card-file">03-intro.html</span>
+          </a>
+          <a class="card" href="#slide-4" aria-label="04번 슬라이드: 유기농 식빵 소개">
+            <span class="card-num">04</span>
+            <span class="card-title">유기농 식빵 소개</span>
+            <span class="card-file">04-organic-bread.html</span>
+          </a>
+          <a class="card" href="#slide-5" aria-label="05번 슬라이드: 사과 감자샐러드 재료 (7종)">
+            <span class="card-num">05</span>
+            <span class="card-title">사과 감자샐러드 재료 (7종)</span>
+            <span class="card-file">05-ingredients.html</span>
+          </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-cook">
+      <h2 id="sec-cook" class="section-header"><span class="num-range">06 – 09</span>재료 손질 및 샐러드 버무리기</h2>
+      <div class="grid">
+          <a class="card" href="#slide-6" aria-label="06번 슬라이드: 달걀 · 감자 삶기 (STEP 01~02)">
+            <span class="card-num">06</span>
+            <span class="card-title">달걀 · 감자 삶기 (STEP 01~02)</span>
+            <span class="card-file">06-boil.html</span>
+          </a>
+          <a class="card" href="#slide-7" aria-label="07번 슬라이드: 사과 · 햄 손질 (STEP 03~04)">
+            <span class="card-num">07</span>
+            <span class="card-title">사과 · 햄 손질 (STEP 03~04)</span>
+            <span class="card-file">07-apple-ham.html</span>
+          </a>
+          <a class="card" href="#slide-8" aria-label="08번 슬라이드: 양파 · 옥수수 준비 (STEP 05~06)">
+            <span class="card-num">08</span>
+            <span class="card-title">양파 · 옥수수 준비 (STEP 05~06)</span>
+            <span class="card-file">08-onion-corn.html</span>
+          </a>
+          <a class="card" href="#slide-9" aria-label="09번 슬라이드: 손질한 재료 섞기 (STEP 07)">
+            <span class="card-num">09</span>
+            <span class="card-title">손질한 재료 섞기 (STEP 07)</span>
+            <span class="card-file">09-mixing.html</span>
+          </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-pack">
+      <h2 id="sec-pack" class="section-header"><span class="num-range">10 – 11</span>샌드 및 펄프 도시락 포장</h2>
+      <div class="grid">
+          <a class="card" href="#slide-10" aria-label="10번 슬라이드: 식빵에 샌드하기 (STEP 08)">
+            <span class="card-num">10</span>
+            <span class="card-title">식빵에 샌드하기 (STEP 08)</span>
+            <span class="card-file">10-sand.html</span>
+          </a>
+          <a class="card" href="#slide-11" aria-label="11번 슬라이드: 포장하기 (FINISH)">
+            <span class="card-num">11</span>
+            <span class="card-title">포장하기 (FINISH)</span>
+            <span class="card-file">11-packaging.html</span>
+          </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. SLIDE VIEW -->
+  <div id="slide-view" class="view" aria-live="polite">
+    <main class="slide-shell">
+      <header class="slide-header">
+        <div class="slide-header-main">
+          <span id="active-slide-eyebrow" class="slide-eyebrow"></span>
+          <h1 id="active-slide-title" class="slide-title"></h1>
         </div>
-        <div>
-          <p class="l09-s1-quote">“30년의 홈베이킹 열정에 체계적인 전문성을 더해, 정직하고 건강한 빵을 전합니다”</p>
-          <p class="l09-s1-sub">정직하고 건강한 유기농 식재료로 따뜻한 온기를 전하는 홈베이킹 전문가</p>
+        <span id="active-slide-counter" class="slide-counter"></span>
+      </header>
+
+      <div id="active-slide-body" class="slide-body"></div>
+    </main>
+
+    <nav class="slide-nav" aria-label="슬라이드 탐색">
+      <div class="slide-nav-inner">
+        <a id="nav-prev-btn" class="slide-nav-btn" href="#" aria-label="이전 슬라이드"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>이전</span></a>
+        <div class="slide-nav-center">
+          <a class="slide-nav-home" href="../../index.html" aria-label="레슨 홈으로 돌아가기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>레슨 홈</span></a>
+          <a id="nav-hub-btn" class="slide-nav-hub" href="#" aria-label="목차로 돌아가기">01 / 11</a>
         </div>
+        <a id="nav-next-btn" class="slide-nav-btn" href="#" aria-label="다음 슬라이드"><span>다음</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
       </div>
-      <div class="l09-s1-card">
-        <div class="l09-s1-ch l09-s1-div">
-          <div class="l09-s1-ct" style="font-size:20px;"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" style="color:var(--warm);" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg><span>전문 분야</span></div>
-          <span class="l09-s1-pill warm">제과제빵 전문 강사</span>
-        </div>
-        <ul class="l09-s1-list">
-          <li><svg class="ic" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>제과제빵 및 케이크 디자인</span></li>
-          <li><svg class="ic" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>천연 발효빵 마스터 &amp; 유기농 구움과자</span></li>
-          <li><svg class="ic" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>아동·학부모 맞춤형 베이킹 출강 및 소품 제작</span></li>
-        </ul>
-      </div>
-    </div>
+    </nav>
   </div>
-</div></section>
-<section class="slide" data-dark="0" data-n="02">
-<div class="l09-s2-pad">
-  <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg>Career</div>
-  <h1 class="h1" style="font-size:38px;margin-top:6px;">강사 이력</h1>
-  <div class="l09-s2-grid">
-    <div>
-      <div class="l09-s2-sh">
-        <span class="l09-s2-num">01</span>
-        <span class="l09-s2-title">자격 및 전문 수료</span>
-        <span class="l09-s2-meta">총 9건</span>
-      </div>
-      <ul class="l09-s2-cert">
-        <li><span class="l09-s2-dt">2025.03.03</span><span class="l09-s2-b cert">자격</span><span class="l09-s2-txt"><strong>아동요리지도사 1급</strong> 취득</span></li>
-        <li><span class="l09-s2-dt">2025.02.17</span><span class="l09-s2-b cert">자격</span><span class="l09-s2-txt"><strong>아동교육지도사 1급</strong> 취득</span></li>
-        <li><span class="l09-s2-dt">2023.05.26</span><span class="l09-s2-b course">수료</span><span class="l09-s2-txt">종로호텔제과직업전문학교 <strong>천연발효빵 과정</strong></span></li>
-        <li><span class="l09-s2-dt">2023.05.23</span><span class="l09-s2-b cert">자격</span><span class="l09-s2-txt"><strong>천연발효빵 마스터</strong> 자격 취득</span></li>
-        <li><span class="l09-s2-dt">2023.03.07</span><span class="l09-s2-b course">수료</span><span class="l09-s2-txt">종로호텔제과직업전문학교 <strong>케이크디자인 과정</strong></span></li>
-        <li><span class="l09-s2-dt">2023.02.03</span><span class="l09-s2-b course">수료</span><span class="l09-s2-txt">아동건강생활 코치 양성과정 수료 ((주)디에이블)</span></li>
-        <li><span class="l09-s2-dt">2022.10.11</span><span class="l09-s2-b course">수료</span><span class="l09-s2-txt">퍼스트아카데미 <strong>제과 과정</strong> 수료</span></li>
-        <li><span class="l09-s2-dt">2022.09.15</span><span class="l09-s2-b nat">국가</span><span class="l09-s2-txt"><strong>국가공인 제빵기능사</strong> 자격 취득</span></li>
-        <li><span class="l09-s2-dt">2022.07.19</span><span class="l09-s2-b course">수료</span><span class="l09-s2-txt">퍼스트아카데미 <strong>제빵 과정</strong> 수료</span></li>
-      </ul>
-    </div>
-    <div>
-      <div class="l09-s2-sh">
-        <span class="l09-s2-num">02</span>
-        <span class="l09-s2-title">대표 활동 및 수상</span>
-        <span class="l09-s2-meta">주요 경력</span>
-      </div>
-      <div class="l09-s2-cards">
-        <div class="l09-s2-card hi">
-          <div class="l09-s2-ch"><span class="l09-s2-ct">라일락의 작업실 대표</span><span class="l09-s2-cd">2024.10 ~ 현재</span></div>
-          <div class="l09-s2-cs">유기농·천연발효 홈베이킹 출강 및 제과제빵 소품 제작</div>
-        </div>
-        <div class="l09-s2-card aw">
-          <div class="l09-s2-ch"><span class="l09-s2-ct">약수노인종합복지관장 표창장</span><span class="l09-s2-cd">2026.12.03</span></div>
-          <div class="l09-s2-cs">우수 후원자 단체부문 · 오븐엔조이 살바코리아팀 (지역사회 나눔 공로)</div>
-        </div>
-        <div class="l09-s2-card">
-          <div class="l09-s2-ch"><span class="l09-s2-ct">국회의원 표창장 수상</span><span class="l09-s2-cd">2025</span></div>
-          <div class="l09-s2-cs">지역사회 교육·나눔 활동 공로 표창</div>
-        </div>
-        <div class="l09-s2-card">
-          <div class="l09-s2-ch"><span class="l09-s2-ct">하남시장 감사장 · 한벚재단 감사장</span><span class="l09-s2-cd">2023</span></div>
-          <div class="l09-s2-cs">하남시장 감사장 및 한벚재단 20년 지속 기부 감사장</div>
-        </div>
-        <div class="l09-s2-card">
-          <div class="l09-s2-ch"><span class="l09-s2-ct">하남발도르프 숲골어린이집 대표</span><span class="l09-s2-cd">2014.07 ~ 2017.02</span></div>
-          <div class="l09-s2-cs">아동 중심 교육·건강한 먹거리 환경 운영</div>
-        </div>
-        <div class="l09-s2-card">
-          <div class="l09-s2-ch"><span class="l09-s2-ct">아토피 환아용 무첨가 찐빵 연구</span><span class="l09-s2-cd">2010</span></div>
-          <div class="l09-s2-cs">첨가물 없는 건강한 베이킹 여정의 출발점</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="l09-s2-lec">
-    <div class="l09-s2-sh">
-      <span class="l09-s2-num">03</span>
-      <span class="l09-s2-title">주요 강의 이력</span>
-      <span class="l09-s2-meta">2023 ~ 2026</span>
-    </div>
-    <div class="l09-s2-lec-grid">
-      <div><div class="l09-s2-ly">2026</div><div class="l09-s2-ld">하남경영고 학부모 특강 · 하남중 진로체험 · 산곡초 특강·학부모 · 청구·약수노인복지관 시니어 베이킹</div></div>
-      <div><div class="l09-s2-ly">2025</div><div class="l09-s2-ld">하남경영고 · 남한중 · 산곡초 학부모 교육</div></div>
-      <div><div class="l09-s2-ly">2024</div><div class="l09-s2-ld">감일초(학부모·5학년 생태) · 서부초 · 산곡초 학부모 교육 · 서부초 출판의 날 간식·답례품</div></div>
-      <div><div class="l09-s2-ly">2023</div><div class="l09-s2-ld">산곡초 학부모 교육</div></div>
-    </div>
-  </div>
-</div></section>
-<section class="slide dark" data-dark="1" data-n="03">
-<img class="bleed" src="images/cover_apple_sandwich.jpg" alt="완성된 샌드위치">
-<div class="scrim"></div>
-<div class="pad" style="width:700px;">
-  <div class="eyebrow" style="margin-top:48px;"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Organic Recipe</div>
-  <h1 style="font-size:52px;font-weight:700;color:#fff;line-height:1.14;letter-spacing:-.02em;margin-top:20px;">
-    유기농 식빵으로 만드는<br>사과 감자샐러드 샌드위치</h1>
-  <p style="font-size:17px;color:var(--darkSub);line-height:1.65;margin-top:28px;max-width:520px;word-break:keep-all;">
-    안녕하세요! 오늘은 직접 만든 유기농 식빵에 아삭하고 상큼한 사과를 더해 사과 감자샐러드 샌드위치를 만들어 봅니다.
-    아침식사로, 아이들 간식으로 딱 좋은 메뉴예요.</p>
-</div></section>
-<section class="slide dark" data-dark="1" data-n="04">
-<img class="l09-bg" src="images/bread_organic.jpg" alt="갓 구운 유기농 식빵">
-<div class="l09-scrim-l"></div>
-<div class="l09-pad-l" style="width:600px;">
-  <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/></svg>Recipe · 01</div>
-  <h1 class="l09-h1" style="font-size:48px;">유기농 식빵</h1>
-  <p class="l09-lead" style="max-width:480px;">
-    사전반죽인 풀리쉬를 이용해 유기농 밀가루, 목초우유, 비정제 원당, 무항생제 달걀, 우유 버터와 천일염으로 빵을 만들었습니다.</p>
-  <div class="l09-note" style="max-width:470px;">
-    <div class="l09-note-lbl">KEY POINT · 풀리쉬(Poolish) 사전반죽</div>
-    <div class="l09-note-txt">저온 숙성 사전반죽으로 속결이 촉촉하고, 시간이 지나도 퍽퍽하지 않은 부드러운 식감을 유지합니다.</div>
-  </div>
-  <div class="eyebrow" style="font-size:12px;margin-top:28px;">핵심 재료 7종</div>
-  <div class="l09-tags">
-    <span>풀리쉬 사전반죽</span><span>유기농 밀가루</span><span>목초우유</span>
-    <span>비정제 원당</span><span>무항생제 달걀</span><span>우유 버터</span><span>천일염</span>
-  </div>
-</div></section>
-<section class="slide dark" data-dark="1" data-n="05">
-<div class="l09-split">
-  <div style="flex:none;width:390px;">
-    <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 21h10"/><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-2.77 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.51 2.51 0 0 1 .03 1.1"/><path d="m13 12 4-4"/><path d="M10.9 7.25A3.99 3.99 0 0 0 4 10c0 .73.2 1.41.54 2"/></svg>감자 샐러드 · 재료</div>
-    <h1 class="l09-h1" style="font-size:46px;">재료</h1>
-    <ol class="l09-numlist">
-      <li><span class="idx">01</span>감자</li>
-      <li><span class="idx">02</span>달걀</li>
-      <li><span class="idx">03</span>양파</li>
-      <li class="star-row"><span class="idx">04</span>사과<span class="l09-star-meta">아삭 · 상큼 포인트</span></li>
-      <li><span class="idx">05</span>옥수수</li>
-      <li><span class="idx">06</span>햄</li>
-      <li><span class="idx">07</span>마요네즈</li>
-    </ol>
-  </div>
-  <div class="l09-frame" style="flex:1;height:490px;">
-    <img src="images/apple_potato_salad.jpg" alt="사과 감자 샐러드 재료">
-  </div>
-</div></section>
-<section class="slide dark" data-dark="1" data-n="06">
-<img class="l09-bg" src="images/prep_boil.jpg" alt="삶은 감자와 달걀, 우유 준비">
-<div class="l09-scrim-l-step"></div>
-<div class="l09-pad-l">
-  <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>조리 · Cooking 01</div>
-  <h1 class="l09-h1">달걀 · 감자 삶기</h1>
-  <div class="l09-steps">
-    <div class="l09-step">
-      <div class="l09-step-hd">
-        <span class="l09-step-no">01</span>
-        <span class="l09-step-name">달걀 삶기</span>
-        <span class="l09-metric">끓고 7분</span>
-      </div>
-      <div class="l09-step-desc">냄비에 달걀을 넣고 끓기 시작하면 7분 후 찬물에 담근다.</div>
-      <div class="l09-tip">
-        <span class="l09-tip-k"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>TIP</span>
-        <span class="l09-tip-v">7분 후 바로 찬물에 담그기 — 껍질이 매끈하게 벗겨지고 노른자 색이 선명해짐</span>
-      </div>
-    </div>
-    <div class="l09-step">
-      <div class="l09-step-hd">
-        <span class="l09-step-no">02</span>
-        <span class="l09-step-name">감자 삶기</span>
-        <span class="l09-metric">물·우유 각 ½컵</span>
-      </div>
-      <div class="l09-step-desc">감자를 4등분 해 냄비에 넣고 물·우유 각 반 컵, 천일염과 비정제 원당을 넣어 삶는다.</div>
-      <div class="l09-tip">
-        <span class="l09-tip-k"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>TIP</span>
-        <span class="l09-tip-v">우유를 넣어 삶으면 한층 더 부드럽고 고소해진다</span>
-      </div>
-    </div>
-  </div>
-</div></section>
-<section class="slide dark" data-dark="1" data-n="07">
-<img class="l09-bg" src="images/prep_apple_ham_v2.jpg" alt="잘게 다진 사과와 데친 햄">
-<div class="l09-scrim-r"></div>
-<div class="l09-pad-r">
-  <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>조리 · Cooking 02</div>
-  <h1 class="l09-h1">사과 · 햄 손질</h1>
-  <div class="l09-steps">
-    <div class="l09-step">
-      <div class="l09-step-hd">
-        <span class="l09-step-no">03</span>
-        <span class="l09-step-name">사과 손질하기</span>
-        <span class="l09-metric">핵심 변형</span>
-      </div>
-      <div class="l09-step-desc">깨끗이 씻어 씨를 제거한 후 잘게 다진다.</div>
-    </div>
-    <div class="l09-step">
-      <div class="l09-step-hd">
-        <span class="l09-step-no">04</span>
-        <span class="l09-step-name">햄 준비하기</span>
-        <span class="l09-metric">살짝 데치기</span>
-      </div>
-      <div class="l09-step-desc">뜨거운 물에 살짝 데쳐 헹군 후 물기를 제거하고 잘게 다진다.</div>
-      <div class="l09-tip">
-        <span class="l09-tip-k"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>TIP</span>
-        <span class="l09-tip-v">물에 데쳐 아질산 나트륨 줄이기</span>
-      </div>
-    </div>
-  </div>
-</div></section>
-<section class="slide dark" data-dark="1" data-n="08">
-<img class="l09-bg" src="images/prep_onion_corn.jpg?v=2" alt="잘게 다진 양파와 채반에 받친 스위트콘">
-<div class="l09-scrim-l-step"></div>
-<div class="l09-pad-l">
-  <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>조리 · Cooking 03</div>
-  <h1 class="l09-h1">양파 · 옥수수 준비</h1>
-  <div class="l09-steps">
-    <div class="l09-step">
-      <div class="l09-step-hd">
-        <span class="l09-step-no">05</span>
-        <span class="l09-step-name">양파 손질하기</span>
-        <span class="l09-metric">잘게 다지기</span>
-      </div>
-      <div class="l09-step-desc">깨끗이 씻어 잘게 다진다.</div>
-    </div>
-    <div class="l09-step">
-      <div class="l09-step-hd">
-        <span class="l09-step-no">06</span>
-        <span class="l09-step-name">옥수수 준비하기</span>
-        <span class="l09-metric">물기 제거</span>
-      </div>
-      <div class="l09-step-desc">채반에 받쳐 물기를 제거한다.</div>
-      <div class="l09-tip">
-        <span class="l09-tip-k"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>TIP</span>
-        <span class="l09-tip-v">키친타올로 남은 물기 제거 — 샐러드가 질어지지 않도록 관리</span>
-      </div>
-    </div>
-  </div>
-</div></section>
-<section class="slide dark" data-dark="1" data-n="09">
-<div class="l09-split">
-  <div style="flex:none;width:430px;">
-    <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 21h10"/><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-2.77 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.51 2.51 0 0 1 .03 1.1"/><path d="m13 12 4-4"/><path d="M10.9 7.25A3.99 3.99 0 0 0 4 10c0 .73.2 1.41.54 2"/></svg>조리 · Step 07</div>
-    <h1 class="l09-h1" style="font-size:46px;">손질한 재료 섞기</h1>
-    <p class="l09-lead" style="font-size:19px;">볼에 손질한 재료들을 모두 담고 마요네즈로 골고루 버무린다.</p>
-    <div class="l09-note">
-      <div class="l09-note-lbl">MIXING POINT · 식감 살리기</div>
-      <div class="l09-note-txt">삶은 감자를 너무 곱게 으깨기보다 알갱이를 살짝 남기면, 아삭한 사과와 톡톡 터지는 옥수수가 어우러져 풍미가 더욱 살아납니다.</div>
-    </div>
-  </div>
-  <div class="l09-frame" style="flex:1;height:490px;">
-    <img src="images/mixing_apple_salad.jpg" alt="버무린 사과 감자 샐러드">
-  </div>
-</div></section>
-<section class="slide dark" data-dark="1" data-n="10">
-<img class="l09-bg" src="images/step_sand_apple.jpg" alt="유기농 식빵에 사과 감자샐러드 샌드하기">
-<div class="l09-scrim-l-step"></div>
-<div class="l09-pad-l" style="width:550px;">
-  <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m2.37 11.223 8.372-6.777a2 2 0 0 1 2.516 0l8.371 6.777"/><path d="M21 15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.25"/><path d="M3 15a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9"/><path d="m6.67 15 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2"/><rect width="20" height="4" x="2" y="11" rx="1"/></svg>샌드 &amp; 포장 · Step 08</div>
-  <h1 class="l09-h1" style="font-size:46px;">식빵에 샌드하기</h1>
-  <p class="l09-lead">식빵에 마요네즈를 바른 후 사과 감자샐러드를 올리고 식빵으로 덮어 모양을 정리한다.</p>
-  <div class="l09-checks">
-    <div class="l09-check">
-      <span class="l09-check-n">01</span>
-      <div>
-        <div class="l09-check-t">식빵 안쪽에 마요네즈 얇게 펴 바르기</div>
-        <div class="l09-check-d">샐러드 수분이 빵에 스며들어 눅눅해지는 것을 방지</div>
-      </div>
-    </div>
-    <div class="l09-check">
-      <span class="l09-check-n">02</span>
-      <div>
-        <div class="l09-check-t">사과 감자샐러드 중앙을 도톰하게 올리기</div>
-        <div class="l09-check-d">가운데를 봉긋하게 채워 커팅 시 먹음직스러운 단면 완성</div>
-      </div>
-    </div>
-    <div class="l09-check">
-      <span class="l09-check-n">03</span>
-      <div>
-        <div class="l09-check-t">식빵 덮고 가볍게 눌러 가장자리 정리하기</div>
-        <div class="l09-check-d">속재료가 빠지지 않게 네 면을 다듬어 깔끔하게 마무리</div>
-      </div>
-    </div>
-  </div>
-</div></section>
-<section class="slide dark" data-dark="1" data-n="11">
-<img class="l09-bg" src="images/step_pack_box.jpg" alt="유산지 포장 후 반으로 커팅해 펄프 도시락에 담은 사과 감자샐러드 샌드위치">
-<div class="l09-scrim-l-step"></div>
-<div class="pad" style="width:540px;z-index:2;">
-  <div class="eyebrow" style="margin-top:40px;"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>샌드 &amp; 포장 · Finish</div>
-  <h1 style="font-size:50px;font-weight:700;color:#fff;margin-top:18px;letter-spacing:-.02em;">포장하기</h1>
-  <p style="color:var(--darkSub);font-size:18px;line-height:1.65;margin-top:24px;max-width:440px;word-break:keep-all;">
-    유산지에 샌드위치를 올리고 모양을 잡아 포장한다.<br>반으로 커팅 후 펄프 도시락에 담는다.</p>
-  <div style="font-size:34px;font-weight:700;color:var(--warm);margin-top:38px;letter-spacing:-.02em;">맛있게 드세요!</div>
-  <div style="position:absolute;left:84px;bottom:84px;font-size:13px;color:var(--faint);letter-spacing:.08em;">라일락의 작업실 · 한혜숙</div>
-</div></section>
-  <nav class="nav" id="nav">
-    <div><a id="navp">&larr; 이전</a></div>
-    <div class="center"><a href="../../index.html" class="nav-home-link">레슨 홈</a><span class="nav-sep" aria-hidden="true">|</span><a id="navc">01 / 11</a></div>
-    <div><a id="navn">다음 &rarr;</a></div>
-  </nav>
-</div>
-<script>
-(function(){
-  var TOTAL=11;
-  var deck=document.getElementById('deck');
-  var hub=document.getElementById('hub');
-  var nav=document.getElementById('nav');
-  var pn=document.getElementById('pagenum');
-  var secs=[].slice.call(document.querySelectorAll('.slide'));
-  var navp=document.getElementById('navp'),navc=document.getElementById('navc'),navn=document.getElementById('navn');
-  var cur=0; // 0 = hub, 1..TOTAL = slides
-  function pad(n){return (n<10?'0':'')+n;}
-  function render(){
-    if(cur===0){
-      hub.className='hub show'; nav.style.display='none'; pn.style.display='none';
-      deck.classList.remove('dark');
-      secs.forEach(function(s){s.className=s.className.replace(' show','');});
-      return;
-    }
-    hub.className='hub';
-    secs.forEach(function(s,i){ s.className='slide'+(s.getAttribute('data-dark')==='1'?' dark':'')+(i===cur-1?' show':''); });
-    var sec=secs[cur-1];
-    deck.classList.toggle('dark', sec.getAttribute('data-dark')==='1');
-    nav.style.display='flex'; pn.style.display='block';
-    pn.textContent=pad(cur)+' / '+TOTAL;
-    navc.textContent=pad(cur)+' / '+TOTAL;
-    navp.className=''; navn.className='';
-    navp.innerHTML='&larr; 이전';
-    if(cur>=TOTAL){ navn.className='disabled'; navn.innerHTML='다음 &rarr;'; } else { navn.innerHTML='다음 &rarr;'; }
+
+  <script>
+    (function () {
+      'use strict';
+
+      const slidesData = [
+  {
+    "num": 1,
+    "file": "01-instructor.html",
+    "eyebrow": "INSTRUCTOR · 강사 소개",
+    "title": "한혜숙 강사",
+    "bodyClass": "layout-profile",
+    "bodyHtml": "\n        <figure class=\"media-stage\">\n          <div class=\"media-frame media-frame--portrait\">\n            <img src=\"images/instructor.png\" width=\"1152\" height=\"864\" fetchpriority=\"high\" decoding=\"async\" alt=\"자연광이 드는 베이킹 작업실에서 갓 구운 구움과자 식힘망을 들고 미소 짓는 한혜숙 강사\">\n          </div>\n          <figcaption class=\"media-caption\">라일락의 작업실 대표 · 제과제빵 전문 강사 한혜숙</figcaption>\n        </figure>\n\n        <div class=\"profile-stack\">\n          <section class=\"content-panel content-panel--paper\" aria-label=\"강사 철학 및 소개\">\n            <div class=\"profile-name-row\">\n              <h2 class=\"profile-name\">한혜숙</h2>\n              <span class=\"panel-tag\">라일락의 작업실 대표</span>\n            </div>\n            <p class=\"profile-quote\">“30년의 홈베이킹 경험에 체계적인 전문성을 더해, 정직하고 건강한 빵을 전합니다.”</p>\n            <p class=\"profile-subcopy\">유기농 식재료와 기본에 충실한 공정으로 아이부터 어르신까지 누구나 안심하고 즐길 수 있는 수제 베이킹과 요리를 지도합니다.</p>\n          </section>\n\n          <section class=\"content-panel\" aria-label=\"전문 지도 분야\">\n            <h2 class=\"panel-heading\">\n              <span>전문 지도 분야</span>\n              <span class=\"panel-tag\">제과제빵 전문 강사</span>\n            </h2>\n            <ul class=\"editorial-list\">\n              <li>제과제빵 및 케이크 디자인</li>\n              <li>천연 발효빵 마스터 과정</li>\n              <li>제과제빵 소품 제작 및 기관 맞춤형 베이킹·쿠킹 출강</li>\n            </ul>\n          </section>\n        </div>"
+  },
+  {
+    "num": 2,
+    "file": "02-career.html",
+    "eyebrow": "CREDENTIALS · 강사 이력",
+    "title": "강사 이력 및 수상 경력",
+    "bodyClass": "layout-career",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"주요 강의 이력\">\n          <h2 class=\"panel-heading\">\n            <span>주요 강의 이력</span>\n            <span class=\"panel-tag\">2023 – 2026</span>\n          </h2>\n          <ul class=\"timeline-list\">\n            <li class=\"timeline-item\">\n              <span class=\"timeline-year\">2026</span>\n              <div class=\"timeline-detail\">\n                하남경영고 학부모 특강(유기농 식빵·소보로빵 · 크리스마스 과일 케이크)<br>\n                하남중 진로체험 · 산곡초 특강·학부모 교육 · 청구·약수노인복지관 시니어 베이킹\n              </div>\n            </li>\n            <li class=\"timeline-item\">\n              <span class=\"timeline-year\">2025</span>\n              <div class=\"timeline-detail\">하남경영고 · 남한중 · 산곡초 학부모 교육</div>\n            </li>\n            <li class=\"timeline-item\">\n              <span class=\"timeline-year\">2024</span>\n              <div class=\"timeline-detail\">\n                감일초(학부모·5학년 생태교육) · 서부초 · 산곡초 학부모 교육<br>\n                서부초 출판의 날 기념 간식·답례품 제작\n              </div>\n            </li>\n            <li class=\"timeline-item\">\n              <span class=\"timeline-year\">2023</span>\n              <div class=\"timeline-detail\">산곡초 학부모 교육</div>\n            </li>\n          </ul>\n          <p class=\"career-footnote\">초·중·고 학생 진로·생태체험, 학부모 교육 및 복지관 맞춤형 베이킹·요리 강좌 출강</p>\n        </section>\n\n        <div class=\"career-column\">\n          <section class=\"content-panel\" aria-label=\"자격 및 전문 수료\">\n            <h2 class=\"panel-heading\">\n              <span>자격 및 전문 수료</span>\n              <span class=\"panel-tag\">국가·민간 자격</span>\n            </h2>\n            <ul class=\"timeline-list\">\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2025</span>\n                <div class=\"timeline-detail\">아동요리지도사 1급 · 아동교육지도사 1급</div>\n              </li>\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2023</span>\n                <div class=\"timeline-detail\">\n                  천연발효빵 마스터 자격 취득<br>\n                  종로호텔제과직업전문학교 케이크디자인·천연발효빵 수료<br>\n                  아동건강생활 코치 양성과정 수료\n                </div>\n              </li>\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2022</span>\n                <div class=\"timeline-detail\">국가공인 제빵기능사 취득 · 퍼스트아카데미 제과제빵 수료</div>\n              </li>\n            </ul>\n          </section>\n\n          <section class=\"content-panel content-panel--paper\" aria-label=\"대표 활동 및 수상 이력\">\n            <h2 class=\"panel-heading\">\n              <span>대표 활동 및 수상 이력</span>\n              <span class=\"panel-tag\">라일락의 작업실</span>\n            </h2>\n            <ul class=\"timeline-list\">\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2026</span>\n                <div class=\"timeline-detail\">\n                  약수노인종합복지관장 표창장\n                  <span class=\"timeline-detail-note\">우수 후원자 단체부문 · 오븐엔조이 살바코리아팀</span>\n                </div>\n              </li>\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2025</span>\n                <div class=\"timeline-detail\">국회의원 표창장</div>\n              </li>\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2023</span>\n                <div class=\"timeline-detail\">하남시장 감사장 · 한벚재단 20년 지속 기부 감사장</div>\n              </li>\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2014</span>\n                <div class=\"timeline-detail\">하남발도르프 숲골어린이집 대표 · 2010 아토피 환아용 무첨가 찐빵 연구</div>\n              </li>\n            </ul>\n          </section>\n        </div>"
+  },
+  {
+    "num": 3,
+    "file": "03-intro.html",
+    "eyebrow": "ORGANIC RECIPE · 오늘의 쿠킹",
+    "title": "유기농 식빵으로 만드는 사과 감자샐러드 샌드위치",
+    "bodyClass": "layout-showcase",
+    "bodyHtml": "\n        <div class=\"showcase-stack\">\n          <section class=\"content-panel content-panel--paper\" aria-label=\"오늘의 쿠킹 인사말\">\n            <h2 class=\"panel-heading\">\n              <span>상큼하고 든든한 건강 한 끼</span>\n              <span class=\"panel-tag\">아침 · 간식 추천</span>\n            </h2>\n            <p class=\"step-desc\">안녕하세요! 오늘은 직접 만든 <strong>유기농 식빵</strong>에 아삭하고 상큼한 <strong>사과</strong>를 더해 사과 감자샐러드 샌드위치를 만들어 봅니다. 아침식사로, 아이들 간식으로 딱 좋은 메뉴입니다.</p>\n          </section>\n\n          <div class=\"recipe-facts\" aria-label=\"레시피 핵심 특징\">\n            <div class=\"recipe-fact\">\n              <span class=\"recipe-fact-label\">식빵 베이스</span>\n              <span class=\"recipe-fact-value\">풀리쉬 유기농</span>\n            </div>\n            <div class=\"recipe-fact\">\n              <span class=\"recipe-fact-label\">핵심 변형</span>\n              <span class=\"recipe-fact-value\">아삭한 사과</span>\n            </div>\n            <div class=\"recipe-fact\">\n              <span class=\"recipe-fact-label\">마무리 포장</span>\n              <span class=\"recipe-fact-value\">펄프 도시락</span>\n            </div>\n          </div>\n        </div>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/cover_apple_sandwich.jpg\" width=\"1152\" height=\"864\" loading=\"lazy\" decoding=\"async\" alt=\"직접 구운 유기농 식빵 사이에 아삭한 사과가 들어간 감자샐러드를 도톰하게 채운 샌드위치 완성 모습\">\n          </div>\n          <figcaption class=\"media-caption\">풀리쉬 유기농 식빵과 상큼한 사과 감자샐러드가 어우러진 완성 샌드위치</figcaption>\n        </figure>"
+  },
+  {
+    "num": 4,
+    "file": "04-organic-bread.html",
+    "eyebrow": "RECIPE 01 · 유기농 식빵",
+    "title": "풀리쉬 유기농 식빵",
+    "bodyClass": "layout-ingredients",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"유기농 식빵 핵심 재료 7종\">\n          <h2 class=\"panel-heading\">\n            <span>핵심 재료 7종</span>\n            <span class=\"panel-tag\">저온 숙성 풀리쉬</span>\n          </h2>\n          <p class=\"step-desc\">사전반죽인 <strong>풀리쉬(Poolish)</strong>를 이용해 유기농 밀가루, 목초우유, 비정제 원당, 무항생제 달걀, 우유 버터와 천일염으로 정직하게 빵을 만들었습니다.</p>\n          <div class=\"spec-grid\">\n            <div class=\"spec-row spec-row--highlight\">\n              <div><span class=\"spec-name\">풀리쉬 사전반죽</span><span class=\"spec-note\">촉촉한 속결 · 소화 용이</span></div>\n              <span class=\"spec-qty\">핵심</span>\n            </div>\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">유기농 밀가루</span><span class=\"spec-note\">구수하고 탄력 있는 빵 결</span></div>\n              <span class=\"spec-qty\">가루</span>\n            </div>\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">목초우유</span><span class=\"spec-note\">고소하고 부드러운 풍미</span></div>\n              <span class=\"spec-qty\">유제품</span>\n            </div>\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">비정제 원당</span><span class=\"spec-note\">은은한 천연 단맛</span></div>\n              <span class=\"spec-qty\">당류</span>\n            </div>\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">무항생제 달걀</span><span class=\"spec-note\">건강하고 폭신한 조직감</span></div>\n              <span class=\"spec-qty\">달걀</span>\n            </div>\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">우유 버터 · 천일염</span><span class=\"spec-note\">깊은 풍미와 깔끔한 간</span></div>\n              <span class=\"spec-qty\">풍미</span>\n            </div>\n          </div>\n          <div class=\"tip-callout\">\n            <span class=\"tip-callout-label\">KEY POINT · 풀리쉬(Poolish) 사전반죽</span>\n            <p class=\"tip-callout-text\">저온 숙성 사전반죽으로 속결이 촉촉하고, 시간이 지나도 퍽퍽하지 않은 부드러운 식감을 유지합니다.</p>\n          </div>\n        </section>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/bread_organic.jpg\" width=\"1152\" height=\"864\" loading=\"lazy\" decoding=\"async\" alt=\"풀리쉬 사전반죽과 유기농 식재료로 노릇하고 폭신하게 구워낸 수제 유기농 식빵\">\n          </div>\n          <figcaption class=\"media-caption\">저온 숙성 풀리쉬로 구워 속결이 부드럽고 촉촉한 수제 유기농 식빵</figcaption>\n        </figure>"
+  },
+  {
+    "num": 5,
+    "file": "05-ingredients.html",
+    "eyebrow": "INGREDIENTS · 감자 샐러드 재료",
+    "title": "사과 감자샐러드 재료",
+    "bodyClass": "layout-ingredients",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"사과 감자샐러드 재료 7종\">\n          <h2 class=\"panel-heading\">\n            <span>감자 샐러드 재료 7종</span>\n            <span class=\"panel-tag\">사과 아삭 포인트</span>\n          </h2>\n          <div class=\"spec-grid\">\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">01 · 감자</span><span class=\"spec-note\">우유·물 각 반 컵으로 고소하게 삶기</span></div>\n              <span class=\"spec-qty\">베이스</span>\n            </div>\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">02 · 달걀</span><span class=\"spec-note\">끓고 7분 삶아 바로 찬물 냉각</span></div>\n              <span class=\"spec-qty\">단백질</span>\n            </div>\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">03 · 양파</span><span class=\"spec-note\">깨끗이 씻어 잘게 다지기</span></div>\n              <span class=\"spec-qty\">향미</span>\n            </div>\n            <div class=\"spec-row spec-row--highlight\">\n              <div><span class=\"spec-name\">04 · 사과</span><span class=\"spec-note\">아삭하고 상큼한 핵심 변형 포인트</span></div>\n              <span class=\"spec-qty\">핵심</span>\n            </div>\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">05 · 옥수수</span><span class=\"spec-note\">톡톡 터지는 식감 · 물기 완전 제거</span></div>\n              <span class=\"spec-qty\">식감</span>\n            </div>\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">06 · 햄</span><span class=\"spec-note\">뜨거운 물에 데쳐 아질산나트륨 저감</span></div>\n              <span class=\"spec-qty\">감칠맛</span>\n            </div>\n            <div class=\"spec-row\">\n              <div><span class=\"spec-name\">07 · 마요네즈</span><span class=\"spec-note\">재료 결속 및 빵 수분 방지막</span></div>\n              <span class=\"spec-qty\">드레싱</span>\n            </div>\n          </div>\n          <div class=\"tip-callout\">\n            <span class=\"tip-callout-label\">사과 감자샐러드 매력</span>\n            <p class=\"tip-callout-text\">오이 대신 아삭하고 은은하게 달콤한 사과를 넣으면 물이 덜 생기고 아이들도 거부감 없이 맛있게 즐길 수 있습니다.</p>\n          </div>\n        </section>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/apple_potato_salad.jpg\" width=\"1152\" height=\"864\" loading=\"lazy\" decoding=\"async\" alt=\"감자, 달걀, 양파, 사과, 옥수수, 햄, 마요네즈 등 사과 감자샐러드 신선 재료 일체\">\n          </div>\n          <figcaption class=\"media-caption\">아삭하고 상큼한 사과를 포인트로 준비한 감자샐러드 7가지 재료</figcaption>\n        </figure>"
+  },
+  {
+    "num": 6,
+    "file": "06-boil.html",
+    "eyebrow": "COOKING 01 · 달걀 · 감자 삶기",
+    "title": "달걀 · 감자 삶기",
+    "bodyClass": "layout-step",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"달걀과 감자 삶기 공정\">\n          <div class=\"step-meta\">\n            <span class=\"step-badge\">STEP 01–02</span>\n            <span class=\"step-phase\">기본 재료 삶기</span>\n          </div>\n          <h2 class=\"step-heading\">끓고 7분 달걀과 우유 넣은 고소한 감자</h2>\n          <ul class=\"compare-list\">\n            <li class=\"compare-item\">\n              <span class=\"compare-item-title\">01 · 달걀 삶기 (끓고 7분)</span>\n              <p class=\"compare-item-desc\">냄비에 달걀을 넣고 끓기 시작하면 7분 후 바로 찬물에 담급니다. 껍질이 매끈하게 벗겨지고 노른자 색이 선명해집니다.</p>\n            </li>\n            <li class=\"compare-item\">\n              <span class=\"compare-item-title\">02 · 감자 삶기 (물·우유 각 ½컵)</span>\n              <p class=\"compare-item-desc\">감자를 4등분 해 냄비에 넣고 물·우유 각 반 컵, 천일염과 비정제 원당을 넣어 삶습니다.</p>\n            </li>\n          </ul>\n          <div class=\"tip-callout\">\n            <span class=\"tip-callout-label\">COOKING TIP</span>\n            <p class=\"tip-callout-text\">감자를 삶을 때 우유를 함께 넣으면 퍽퍽하지 않고 한층 더 부드럽고 고소해집니다.</p>\n          </div>\n        </section>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/prep_boil.jpg\" width=\"1152\" height=\"864\" loading=\"lazy\" decoding=\"async\" alt=\"노른자 색이 선명하게 삶아진 달걀과 물과 우유를 넣어 고소하게 삶은 감자 준비 모습\">\n          </div>\n          <figcaption class=\"media-caption\">끓고 7분 냉각한 달걀과 우유·천일염·원당을 넣어 고소하게 삶은 감자</figcaption>\n        </figure>"
+  },
+  {
+    "num": 7,
+    "file": "07-apple-ham.html",
+    "eyebrow": "COOKING 02 · 사과 · 햄 손질",
+    "title": "사과 · 햄 손질",
+    "bodyClass": "layout-step",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"사과와 햄 손질 공정\">\n          <div class=\"step-meta\">\n            <span class=\"step-badge\">STEP 03–04</span>\n            <span class=\"step-phase\">부재료 손질</span>\n          </div>\n          <h2 class=\"step-heading\">상큼한 사과 다지기와 햄 데쳐 준비하기</h2>\n          <ul class=\"compare-list\">\n            <li class=\"compare-item\">\n              <span class=\"compare-item-title\">03 · 사과 손질하기 (핵심 변형)</span>\n              <p class=\"compare-item-desc\">사과를 깨끗이 씻어 씨를 제거한 후, 감자샐러드와 잘 어우러지도록 잘게 다져 준비합니다.</p>\n            </li>\n            <li class=\"compare-item\">\n              <span class=\"compare-item-title\">04 · 햄 준비하기 (살짝 데치기)</span>\n              <p class=\"compare-item-desc\">뜨거운 물에 살짝 데쳐 헹군 후 물기를 제거하고 잘게 다집니다.</p>\n            </li>\n          </ul>\n          <div class=\"tip-callout\">\n            <span class=\"tip-callout-label\">건강한 손질 TIP</span>\n            <p class=\"tip-callout-text\">햄은 사용하기 전 뜨거운 물에 한 번 살짝 데쳐 헹구면 첨가물(아질산나트륨)과 여분의 기름기를 효과적으로 줄일 수 있습니다.</p>\n          </div>\n        </section>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/prep_apple_ham_v2.jpg\" width=\"1152\" height=\"864\" loading=\"lazy\" decoding=\"async\" alt=\"씨를 제거해 잘게 다진 아삭한 사과와 뜨거운 물에 살짝 데쳐 다진 햄 손질 모습\">\n          </div>\n          <figcaption class=\"media-caption\">잘게 다진 아삭한 사과와 데쳐서 깔끔하게 손질한 햄</figcaption>\n        </figure>"
+  },
+  {
+    "num": 8,
+    "file": "08-onion-corn.html",
+    "eyebrow": "COOKING 03 · 양파 · 옥수수 준비",
+    "title": "양파 · 옥수수 준비",
+    "bodyClass": "layout-step",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"양파와 옥수수 준비 공정\">\n          <div class=\"step-meta\">\n            <span class=\"step-badge\">STEP 05–06</span>\n            <span class=\"step-phase\">수분 관리 손질</span>\n          </div>\n          <h2 class=\"step-heading\">양파 잘게 다지기와 옥수수 물기 완전 제거</h2>\n          <ul class=\"compare-list\">\n            <li class=\"compare-item\">\n              <span class=\"compare-item-title\">05 · 양파 손질하기 (잘게 다지기)</span>\n              <p class=\"compare-item-desc\">양파를 깨끗이 씻어 샐러드 식감을 해치지 않도록 곱고 잘게 다집니다.</p>\n            </li>\n            <li class=\"compare-item\">\n              <span class=\"compare-item-title\">06 · 옥수수 준비하기 (물기 제거)</span>\n              <p class=\"compare-item-desc\">스위트콘을 채반에 받쳐 국물을 충분히 뺀 뒤 물기를 완전히 제거합니다.</p>\n            </li>\n          </ul>\n          <div class=\"tip-callout\">\n            <span class=\"tip-callout-label\">수분 관리 TIP</span>\n            <p class=\"tip-callout-text\">채반에 건진 옥수수의 남은 물기를 키친타올로 한 번 더 닦아내야 샐러드가 질어지지 않고 깔끔한 맛을 유지합니다.</p>\n          </div>\n        </section>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/prep_onion_corn.jpg\" width=\"1152\" height=\"864\" loading=\"lazy\" decoding=\"async\" alt=\"곱게 다진 양파와 채반에 받쳐 키친타올로 물기를 뺀 노란 스위트콘 준비 모습\">\n          </div>\n          <figcaption class=\"media-caption\">잘게 다진 양파와 물기를 말끔히 제거해 준비한 스위트콘</figcaption>\n        </figure>"
+  },
+  {
+    "num": 9,
+    "file": "09-mixing.html",
+    "eyebrow": "COOKING STEP 07 · 재료 버무리기",
+    "title": "손질한 재료 섞기",
+    "bodyClass": "layout-step",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"7단계 재료 버무리기\">\n          <div class=\"step-meta\">\n            <span class=\"step-badge\">STEP 07</span>\n            <span class=\"step-phase\">샐러드 완성</span>\n          </div>\n          <h2 class=\"step-heading\">모든 손질 재료를 마요네즈로 골고루 버무리기</h2>\n          <p class=\"step-desc\">넓은 볼에 삶은 감자·달걀과 손질한 사과·햄·양파·옥수수를 모두 담고 마요네즈로 골고루 버무립니다.</p>\n          <ul class=\"step-checklist\">\n            <li><strong>감자 질감:</strong> 완전히 곱게 갈기보다 포슬한 알갱이를 살짝 남기기</li>\n            <li><strong>식감 조화:</strong> 부드러운 감자와 아삭한 사과, 톡톡 터지는 옥수수가 고루 섞이도록 혼합</li>\n          </ul>\n          <div class=\"tip-callout\">\n            <span class=\"tip-callout-label\">MIXING POINT · 식감 살리기</span>\n            <p class=\"tip-callout-text\">삶은 감자를 너무 곱게 으깨기보다 알갱이를 살짝 남기면, 아삭한 사과와 톡톡 터지는 옥수수가 어우러져 풍미가 더욱 살아납니다.</p>\n          </div>\n        </section>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/mixing_apple_salad.jpg\" width=\"1152\" height=\"864\" loading=\"lazy\" decoding=\"async\" alt=\"볼에 감자, 달걀, 사과, 햄, 양파, 옥수수를 넣고 마요네즈로 부드럽게 버무린 사과 감자샐러드\">\n          </div>\n          <figcaption class=\"media-caption\">포슬한 감자 알갱이와 아삭한 사과 식감을 살려 버무린 사과 감자샐러드</figcaption>\n        </figure>"
+  },
+  {
+    "num": 10,
+    "file": "10-sand.html",
+    "eyebrow": "SAND & PACK · STEP 08",
+    "title": "식빵에 샌드하기",
+    "bodyClass": "layout-step",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"8단계 식빵 샌드 공정\">\n          <div class=\"step-meta\">\n            <span class=\"step-badge\">STEP 08</span>\n            <span class=\"step-phase\">샌드위치 조립</span>\n          </div>\n          <h2 class=\"step-heading\">도톰한 단면이 살아나는 3단계 샌드</h2>\n          <p class=\"step-desc\">식빵에 마요네즈를 바른 후 사과 감자샐러드를 올리고 식빵으로 덮어 모양을 정리합니다.</p>\n          <ul class=\"compare-list\">\n            <li class=\"compare-item\">\n              <span class=\"compare-item-title\">01 · 식빵 안쪽에 마요네즈 얇게 펴 바르기</span>\n              <p class=\"compare-item-desc\">샐러드 수분이 빵에 스며들어 눅눅해지는 것을 방지합니다.</p>\n            </li>\n            <li class=\"compare-item\">\n              <span class=\"compare-item-title\">02 · 사과 감자샐러드 중앙을 도톰하게 올리기</span>\n              <p class=\"compare-item-desc\">가운데를 봉긋하게 채워 커팅 시 먹음직스러운 단면을 완성합니다.</p>\n            </li>\n            <li class=\"compare-item\">\n              <span class=\"compare-item-title\">03 · 식빵 덮고 가볍게 눌러 가장자리 정리하기</span>\n              <p class=\"compare-item-desc\">속재료가 빠지지 않게 네 면을 다듬어 깔끔하게 마무리합니다.</p>\n            </li>\n          </ul>\n        </section>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/step_sand_apple.jpg\" width=\"1152\" height=\"864\" loading=\"lazy\" decoding=\"async\" alt=\"마요네즈를 얇게 바른 유기농 식빵 중앙에 사과 감자샐러드를 도톰하게 올려 샌드하는 과정\">\n          </div>\n          <figcaption class=\"media-caption\">마요네즈 방습막을 펴 바른 뒤 사과 감자샐러드를 중앙에 도톰하게 채운 모습</figcaption>\n        </figure>"
+  },
+  {
+    "num": 11,
+    "file": "11-packaging.html",
+    "eyebrow": "FINISH · 포장 및 완성",
+    "title": "포장하기",
+    "bodyClass": "layout-step",
+    "bodyHtml": "\n        <section class=\"content-panel content-panel--paper\" aria-label=\"포장 및 완성 안내\">\n          <div class=\"step-meta\">\n            <span class=\"step-badge\">FINISH</span>\n            <span class=\"step-phase\">유산지 · 펄프 도시락</span>\n          </div>\n          <h2 class=\"step-heading\">유산지 포장 · 반 커팅 · 펄프 도시락 담기</h2>\n          <p class=\"step-desc\">유산지에 샌드위치를 올리고 모양을 단단히 잡아 포장한 뒤, 반으로 깔끔하게 커팅해 펄프 도시락에 담습니다.</p>\n          <ul class=\"step-checklist\">\n            <li><strong>유산지 밀착:</strong> 속재료가 흐트러지지 않게 단단히 감싸 테이프로 고정</li>\n            <li><strong>단면 커팅:</strong> 유산지째 반으로 깔끔하게 썰어 예쁜 단면이 보이도록 도시락에 수납</li>\n          </ul>\n          <div class=\"tip-callout\">\n            <span class=\"tip-callout-label\">라일락의 작업실 · 한혜숙</span>\n            <p class=\"tip-callout-text\">맛있게 드세요! 정성껏 만든 유기농 식빵과 아삭한 사과 감자샐러드로 가족과 행복한 식사 시간을 즐겨보세요.</p>\n          </div>\n        </section>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/step_pack_box.jpg\" width=\"1152\" height=\"864\" loading=\"lazy\" decoding=\"async\" alt=\"유산지로 깔끔하게 감싸 반으로 커팅한 뒤 펄프 도시락에 정갈하게 담은 사과 감자샐러드 샌드위치\">\n          </div>\n          <figcaption class=\"media-caption\">유산지 포장 후 반으로 커팅해 펄프 도시락에 담은 사과 감자샐러드 샌드위치 완성작</figcaption>\n        </figure>"
   }
-  window.go=function(n){ cur=Math.max(0,Math.min(TOTAL,n)); render(); try{history.replaceState(null,'',cur?('#'+cur):'#0');}catch(e){} };
-  navp.onclick=function(){ go(cur>1?cur-1:0); };
-  navn.onclick=function(){ if(cur<TOTAL) go(cur+1); };
-  navc.onclick=function(){ go(0); };
-  document.addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight'||e.key==='PageDown'){ if(cur===0) go(1); else if(cur<TOTAL) go(cur+1); }
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ if(cur>1) go(cur-1); else if(cur===1) go(0); }
-    else if(e.key==='Escape'){ go(0); }
-    else if(e.key==='Home'){ go(0); }
-  });
-  var h=parseInt((location.hash||'').replace('#',''),10);
-  if(h>=1&&h<=TOTAL){ cur=h; }
-  render();
-  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);deck.style.transform='scale('+s+')';}
-  addEventListener('resize',fit); fit();
-})();
-</script>
+];
+      const total = slidesData.length;
+      const pad2 = (n) => String(n).padStart(2, '0');
+
+      let currentIdx = -1;
+
+      const hubView = document.getElementById('hub-view');
+      const slideView = document.getElementById('slide-view');
+      const progressTrack = document.getElementById('slide-progress-track');
+      const progressFill = document.getElementById('slide-progress-fill');
+      const slideEyebrow = document.getElementById('active-slide-eyebrow');
+      const slideTitle = document.getElementById('active-slide-title');
+      const slideCounter = document.getElementById('active-slide-counter');
+      const slideBody = document.getElementById('active-slide-body');
+      const prevBtn = document.getElementById('nav-prev-btn');
+      const nextBtn = document.getElementById('nav-next-btn');
+      const hubBtn = document.getElementById('nav-hub-btn');
+
+      function renderHub() {
+        currentIdx = -1;
+        slideView.classList.remove('active');
+        hubView.classList.add('active');
+        progressTrack.hidden = true;
+        progressFill.style.width = '0%';
+        progressTrack.setAttribute('aria-valuenow', '0');
+        document.title = "사과 감자샐러드 샌드위치 — 베이킹·요리 클래스 슬라이드";
+        window.scrollTo(0, 0);
+      }
+
+      function renderSlide(idx) {
+        if (idx < 0 || idx >= total) {
+          renderHub();
+          return;
+        }
+
+        currentIdx = idx;
+        const slide = slidesData[idx];
+        const numLabel = pad2(idx + 1) + ' / ' + pad2(total);
+
+        hubView.classList.remove('active');
+        slideView.classList.add('active');
+
+        slideEyebrow.innerHTML = '<span class="slide-eyebrow-dot" aria-hidden="true"></span>' + slide.eyebrow;
+        slideTitle.textContent = slide.title;
+        slideCounter.textContent = numLabel;
+        slideCounter.setAttribute('aria-label', '현재 슬라이드 ' + (idx + 1) + ' / 전체 ' + total);
+
+        slideBody.className = 'slide-body ' + slide.bodyClass;
+        slideBody.innerHTML = slide.bodyHtml;
+
+        const pct = (((idx + 1) / total) * 100).toFixed(2) + '%';
+        progressTrack.hidden = false;
+        progressFill.style.width = pct;
+        progressTrack.setAttribute('aria-valuenow', String(idx + 1));
+
+        hubBtn.textContent = numLabel;
+        hubBtn.setAttribute('aria-label', '전체 목차로 돌아가기 (현재 ' + (idx + 1) + ' / ' + total + ')');
+
+        if (idx === 0) {
+          prevBtn.setAttribute('aria-disabled', 'true');
+          prevBtn.classList.add('is-disabled');
+          prevBtn.setAttribute('tabindex', '-1');
+          prevBtn.href = '#slide-1';
+        } else {
+          prevBtn.removeAttribute('aria-disabled');
+          prevBtn.classList.remove('is-disabled');
+          prevBtn.removeAttribute('tabindex');
+          prevBtn.href = '#slide-' + idx;
+          prevBtn.setAttribute('aria-label', '이전 슬라이드 (' + pad2(idx) + '번 ' + slidesData[idx - 1].title + ')');
+        }
+
+        if (idx === total - 1) {
+          nextBtn.setAttribute('aria-disabled', 'true');
+          nextBtn.classList.add('is-disabled');
+          nextBtn.setAttribute('tabindex', '-1');
+          nextBtn.href = '#slide-' + total;
+        } else {
+          nextBtn.removeAttribute('aria-disabled');
+          nextBtn.classList.remove('is-disabled');
+          nextBtn.removeAttribute('tabindex');
+          nextBtn.href = '#slide-' + (idx + 2);
+          nextBtn.setAttribute('aria-label', '다음 슬라이드 (' + pad2(idx + 2) + '번 ' + slidesData[idx + 1].title + ')');
+        }
+
+        document.title = pad2(idx + 1) + ' · ' + slide.title + ' — ' + "사과 감자샐러드 샌드위치";
+        window.scrollTo(0, 0);
+      }
+
+      function handleHashChange() {
+        const match = window.location.hash.match(/^#slide-([0-9]+)$/);
+        if (match) {
+          renderSlide(parseInt(match[1], 10) - 1);
+        } else {
+          renderHub();
+        }
+      }
+
+      window.addEventListener('hashchange', handleHashChange);
+
+      document.addEventListener('keydown', function (e) {
+        if (currentIdx === -1 || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowRight') {
+          if (currentIdx < total - 1) {
+            e.preventDefault();
+            window.location.hash = '#slide-' + (currentIdx + 2);
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (currentIdx > 0) {
+            e.preventDefault();
+            window.location.hash = '#slide-' + currentIdx;
+          }
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          window.location.hash = '';
+        }
+      });
+
+      hubBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.location.hash = '';
+      });
+
+      handleHashChange();
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+# 라일락의 작업실 · 한혜숙 강사 (Google / Naver Search Crawling Policy)
+User-agent: *
+Allow: /
+Disallow: /lesson-hub/lessons/
+Disallow: /lessons/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /lesson-hub/lessons/
+Disallow: /lessons/
+
+User-agent: Yeti
+Allow: /
+Disallow: /lesson-hub/lessons/
+Disallow: /lessons/
+
+Sitemap: https://railac73.github.io/lesson-hub/sitemap.xml

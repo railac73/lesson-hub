@@ -8,3 +8,7 @@ Thumbs.db
 ~$*
 origin/
 **/origin/
+backup_files/
+**/backup_files/
+images_backup/
+**/images_backup/

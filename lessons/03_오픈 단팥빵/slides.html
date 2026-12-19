@@ -2,453 +2,290 @@
 <html lang="ko">
 <head>
   <script src="../../common/js/lesson-guard.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=1280">
-<title>오픈 단팥빵 만들기 — 비주얼 자료</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest"></script>
-<link rel="stylesheet" href="../../common/css/style_03.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오픈 단팥빵 만들기 — 베이킹·요리 클래스 슬라이드</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../common/css/style_03.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
-<!-- 1. HUB VIEW -->
-<div id="hub-view" class="view active">
-  <div class="lesson-home-bar"><a class="lesson-home-link" href="../../index.html">&larr; 레슨 홈으로</a></div>
-    <h1 class="page-title">오픈 단팥빵 만들기 — 비주얼 자료</h1>
-  <p class="page-subtitle">전체 6개 슬라이드 · 클릭하여 개별 페이지로 이동</p>
-
-  <div class="section section-intro">
-    <div class="section-header"><span class="num-range">01-02</span> Intro</div>
-    <div class="grid">
-      <a class="card" href="#slide-1">
-        <span class="card-num">01</span>
-        <span class="card-title">강사 소개: 한혜숙</span>
-        <span class="card-file">01-instructor-intro.html</span>
-      </a>
-      <a class="card" href="#slide-2">
-        <span class="card-num">02</span>
-        <span class="card-title">강사 이력 및 수상 경력</span>
-        <span class="card-file">02-instructor-history.html</span>
-      </a>
-    </div>
+  <!-- Top Progress Bar (Active in Slide View) -->
+  <div id="slide-progress-track" class="slide-progress-track" role="progressbar" aria-label="강의 진행률" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" hidden>
+    <div id="slide-progress-fill" class="slide-progress-fill"></div>
   </div>
-  
-  <div class="section section-1">
-    <div class="section-header"><span class="num-range">03</span> Prep</div>
-    <div class="grid">
-      <a class="card" href="#slide-3">
-        <span class="card-num">03</span>
-        <span class="card-title">오픈 단팥빵 만들기</span>
-        <span class="card-file">03-open-redbean-intro.html</span>
-      </a>
-    </div>
-  </div>
-  
-  <div class="section section-2">
-    <div class="section-header"><span class="num-range">04-05</span> Steps</div>
-    <div class="grid">
-      <a class="card" href="#slide-4">
-        <span class="card-num">04</span>
-        <span class="card-title">[1단계] 모닝빵 가르기</span>
-        <span class="card-file">04-step-1.html</span>
-      </a>
-      <a class="card" href="#slide-5">
-        <span class="card-num">05</span>
-        <span class="card-title">[2단계] 단팥 앙금 넣기</span>
-        <span class="card-file">05-step-2.html</span>
-      </a>
-    </div>
-  </div>
-  
-  <div class="section section-outro">
-    <div class="section-header"><span class="num-range">06</span> Outro</div>
-    <div class="grid">
-      <a class="card" href="#slide-6">
-        <span class="card-num">06</span>
-        <span class="card-title">[3단계] 초코펜 장식 및 포장</span>
-        <span class="card-file">06-finished.html</span>
-      </a>
-    </div>
-  </div>
-</div>
 
-<!-- 2. SLIDE VIEW -->
-<div id="slide-view" class="view">
-  <div class="container">
-    <h1 id="active-slide-title" class="title"></h1>
-    <div id="active-slide-content" style="width:100%; display:flex; justify-content:center; align-items:center;"></div>
-  </div>
-  
-  <nav class="slide-nav">
-    <div class="slide-nav-inner">
-      <div class="nav-left"><a href="#" id="nav-prev-btn">이전</a></div>
-      <div class="nav-center"><a href="../../index.html" class="nav-home-link">레슨 홈</a><span class="nav-sep" aria-hidden="true">|</span><a href="#" id="nav-hub-btn">01 / 06</a></div>
-      <div class="nav-right"><a href="#" id="nav-next-btn">다음</a></div>
-    </div>
-  </nav>
-</div>
-
-<script>
-const slidesData = [
-  {
-        "title": "강사 소개: 한혜숙",
-        "html": `
-      <div style="display: flex; gap: 36px; width: 100%; height: 460px; align-items: stretch;">
-        <!-- Left: 강사 프로필 사진 -->
-        <div style="flex: 0.95; border-radius: 18px; overflow: hidden; border: 1px solid #dedee5; background: #ffffff; padding: 0; height: 460px; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.04);">
-          <img src="images/instructor.png" alt="한혜숙 강사" style="width: 100%; height: 100%; object-fit: cover;">
-        </div>
-
-        <!-- Right: 강사 정보 및 전문 분야 -->
-        <div style="flex: 1.25; display: flex; flex-direction: column; gap: 20px; height: 460px;">
-          <!-- 상단: 강사 메인 프로필 -->
-          <div class="card" style="margin: 0; opacity: 1; transform: none; animation: none; flex: 1.05; text-align: left; padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; background: var(--theme-bg-soft); border: 2px solid var(--theme-color); border-radius: 16px;">
-            <div style="display: flex; align-items: center; justify-content: space-between;">
-              <div style="display: flex; align-items: center; gap: 12px;">
-                <i data-lucide="chef-hat" style="width: 30px; height: 30px; color: var(--theme-color);"></i>
-                <h3 style="font-size: 26px; font-weight: 700; color: var(--theme-color); letter-spacing: -0.01em;">한혜숙 강사</h3>
-              </div>
-              <span style="font-size: 13.5px; font-weight: 700; padding: 4px 12px; background: white; border: 1.5px solid var(--theme-color); border-radius: 6px; color: var(--theme-color);">라일락의 작업실 대표</span>
-            </div>
-
-            <div style="padding: 6px 0;">
-              <p style="font-size: 19px; line-height: 1.65; color: #101114; font-weight: 600; margin-bottom: 6px; word-break: keep-all;">
-                “30년의 홈베이킹 열정에 체계적인 전문성을 더해, 정직하고 건강한 빵을 전합니다”
-              </p>
-              <p style="font-size: 15px; line-height: 1.6; color: #555768; font-weight: 500;">
-                정직하고 건강한 유기농 식재료로 따뜻한 온기를 전하는 홈베이킹 전문가
-              </p>
-            </div>
-          </div>
-
-          <!-- 하단: 전문 분야 -->
-          <div class="card" style="margin: 0; opacity: 1; transform: none; animation: none; flex: 1.15; text-align: left; padding: 24px 30px; display: flex; flex-direction: column; justify-content: space-between; background: #ffffff; border: 1.5px solid #dedee5; border-radius: 16px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #eaebf2; padding-bottom: 10px;">
-              <div style="display: flex; align-items: center; gap: 10px;">
-                <i data-lucide="cake" style="width: 24px; height: 24px; color: var(--theme-color);"></i>
-                <h3 style="font-size: 22px; font-weight: 700; color: #101114; letter-spacing: -0.01em;">전문 분야</h3>
-              </div>
-              <span style="font-size: 13px; font-weight: 700; padding: 4px 10px; background: var(--theme-color); color: white; border-radius: 6px;">제과제빵 전문 강사</span>
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 11px; font-size: 16.5px; line-height: 1.5; color: #202228; font-weight: 600; padding-top: 6px;">
-              <div style="display: flex; align-items: center; gap: 10px;">
-                <i data-lucide="check-circle-2" style="width: 18px; height: 18px; color: var(--theme-color); flex-shrink: 0;"></i>
-                <span>제과제빵 및 케이크 디자인</span>
-              </div>
-              <div style="display: flex; align-items: center; gap: 10px;">
-                <i data-lucide="check-circle-2" style="width: 18px; height: 18px; color: var(--theme-color); flex-shrink: 0;"></i>
-                <span>천연 발효빵 마스터</span>
-              </div>
-              <div style="display: flex; align-items: center; gap: 10px;">
-                <i data-lucide="check-circle-2" style="width: 18px; height: 18px; color: var(--theme-color); flex-shrink: 0;"></i>
-                <span>제과제빵 소품 전문 제작 및 맞춤형 베이킹 출강 전문</span>
-              </div>
-            </div>
-          </div>
-        </div>
+  <!-- 1. HUB VIEW -->
+  <main id="hub-view" class="view active" aria-label="강의 슬라이드 목차">
+    <header class="hub-header" id="main-content">
+      <div class="hub-topbar">
+        <span class="hub-kicker">LILAC ATELIER · EASY BAKING HANDOUT</span>
+        <a class="hub-home-link" href="../../index.html" aria-label="레슨 홈으로 돌아가기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>레슨 홈으로</span></a>
       </div>
-`,
-        "sectionClass": "section-intro"
-      },
-  {
-        "title": "강사 이력 및 수상 경력",
-        "html": `
-      <div style="display: flex; gap: 28px; width: 100%; height: 460px; align-items: stretch;">
-        <!-- Left Column: 주요 강의 이력 -->
-        <div style="flex: 1.15; background: #f8f8fa; border: 1px solid #dedee5; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between;">
-          <div style="display: flex; align-items: center; gap: 12px; border-bottom: 2.5px solid var(--theme-color); padding-bottom: 10px;">
-            <i data-lucide="presentation" style="width: 24px; height: 24px; color: var(--theme-color);"></i>
-            <h3 style="font-size: 22px; font-weight: 700; color: #101114; letter-spacing: -0.01em;">주요 강의 이력</h3>
-          </div>
-
-          <div style="display: flex; flex-direction: column; justify-content: space-between; flex: 1; padding: 12px 0 8px 0;">
-            <div style="display: flex; gap: 14px; align-items: flex-start;">
-              <span style="font-weight: 700; color: white; background: var(--theme-color); padding: 4px 10px; border-radius: 6px; font-size: 13.5px; flex-shrink: 0; line-height: 1.3;">2026</span>
-              <div style="font-size: 14.8px; line-height: 1.5; font-weight: 600; color: #1e2025; word-break: keep-all;">
-                • 하남경영고 학부모 특강 &nbsp;|&nbsp; 하남중 진로체험<br>
-                • 산곡초 특강·학부모 &nbsp;|&nbsp; 청구·약수노인복지관
-              </div>
-            </div>
-
-            <div style="display: flex; gap: 14px; align-items: flex-start;">
-              <span style="font-weight: 700; color: white; background: var(--theme-color); padding: 4px 10px; border-radius: 6px; font-size: 13.5px; flex-shrink: 0; line-height: 1.3;">2025</span>
-              <div style="font-size: 14.8px; line-height: 1.5; font-weight: 600; color: #1e2025; word-break: keep-all;">
-                • 하남경영고 · 남한중 · 산곡초 학부모 교육
-              </div>
-            </div>
-
-            <div style="display: flex; gap: 14px; align-items: flex-start;">
-              <span style="font-weight: 700; color: white; background: var(--theme-color); padding: 4px 10px; border-radius: 6px; font-size: 13.5px; flex-shrink: 0; line-height: 1.3;">2024</span>
-              <div style="font-size: 14.8px; line-height: 1.5; font-weight: 600; color: #1e2025; word-break: keep-all;">
-                • 감일초(학부모·5학년 생태) · 서부초 · 산곡초<br>
-                • 서부초 출판의 날 기념 간식·답례품 제작
-              </div>
-            </div>
-
-            <div style="display: flex; gap: 14px; align-items: flex-start;">
-              <span style="font-weight: 700; color: white; background: var(--theme-color); padding: 4px 10px; border-radius: 6px; font-size: 13.5px; flex-shrink: 0; line-height: 1.3;">2023</span>
-              <div style="font-size: 14.8px; line-height: 1.5; font-weight: 600; color: #1e2025;">
-                • 산곡초 학부모 교육
-              </div>
-            </div>
-          </div>
-
-          <div style="padding-top: 10px; border-top: 1px dashed #dedee5; font-size: 12.5px; color: #727586; font-weight: 500;">
-            ※ 초·중·고 학생 진로·생태체험, 학부모 교육 및 복지관 맞춤형 베이킹 강좌 다수 출강
-          </div>
-        </div>
-
-        <!-- Right Column: 자격 및 수료 정보 + 대표 활동/수상 -->
-        <div style="flex: 1.15; display: flex; flex-direction: column; gap: 14px; height: 460px;">
-          <!-- 자격 및 전문 수료 -->
-          <div class="card" style="margin: 0; opacity: 1; transform: none; animation: none; text-align: left; padding: 17px 24px; flex: 1.08; background: #ffffff; border: 1px solid #dedee5; border-radius: 16px; display: flex; flex-direction: column; justify-content: space-between;">
-            <div style="display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #e2e2ea; padding-bottom: 7px;">
-              <i data-lucide="graduation-cap" style="width: 22px; height: 22px; color: var(--theme-color);"></i>
-              <h3 style="font-size: 20px; font-weight: 700; color: #101114; letter-spacing: -0.01em;">자격 및 전문 수료</h3>
-            </div>
-            
-            <div style="display: flex; flex-direction: column; justify-content: space-around; flex: 1; font-size: 14.2px; line-height: 1.48; color: #30323a; padding: 4px 0;">
-              <div style="display: flex; gap: 12px; align-items: baseline;">
-                <strong style="color: var(--theme-color); font-size: 14.8px; font-weight: 700; flex-shrink: 0;">2025</strong>
-                <span style="font-weight: 600;">• 아동요리지도사 1급 &nbsp;|&nbsp; 아동교육지도사 1급</span>
-              </div>
-              <div style="display: flex; gap: 12px; align-items: baseline;">
-                <strong style="color: var(--theme-color); font-size: 14.8px; font-weight: 700; flex-shrink: 0;">2023</strong>
-                <div style="font-weight: 600;">
-                  • 천연발효빵 마스터 자격 취득<br>
-                  • 종로호텔제과직업전문학교 케이크디자인·천연발효빵 수료<br>
-                  • 아동건강생활 코치 양성과정 수료
-                </div>
-              </div>
-              <div style="display: flex; gap: 12px; align-items: baseline;">
-                <strong style="color: var(--theme-color); font-size: 14.8px; font-weight: 700; flex-shrink: 0;">2022</strong>
-                <span style="font-weight: 600;">• 국가공인 제빵기능사 취득 &nbsp;|&nbsp; 퍼스트아카데미 제과제빵 수료</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 대표 경력 및 수상 이력 -->
-          <div class="card" style="margin: 0; opacity: 1; transform: none; animation: none; text-align: left; padding: 15px 24px; flex: 1.05; background: var(--theme-bg-soft); border: 2px solid var(--theme-color); border-radius: 16px; display: flex; flex-direction: column; justify-content: space-between;">
-            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--theme-color); padding-bottom: 6px;">
-              <div style="display: flex; align-items: center; gap: 10px;">
-                <i data-lucide="award" style="width: 21px; height: 21px; color: var(--theme-color);"></i>
-                <h3 style="font-size: 18.5px; font-weight: 700; color: var(--theme-color); letter-spacing: -0.01em;">대표 활동 및 수상 이력</h3>
-              </div>
-              <span style="font-size: 12px; padding: 2px 9px; background: white; border: 1.5px solid var(--theme-color); border-radius: 6px; color: var(--theme-color); font-weight: 700;">라일락의 작업실</span>
-            </div>
-            
-            <div style="font-size: 13.6px; line-height: 1.48; color: #101114; display: flex; flex-direction: column; justify-content: space-around; flex: 1; padding-top: 4px;">
-              <div>• <strong>2026</strong> 약수노인종합복지관장 표창장 <span style="font-size: 12px; color: #555768;">(우수 후원자 단체 · 오븐엔조이 살바코리아팀)</span></div>
-              <div>• <strong>2025</strong> 국회의원 표창장</div>
-              <div>• <strong>2023</strong> 하남시장 감사장 &nbsp;|&nbsp; 한벚재단 20년 지속 기부 감사장</div>
-              <div>• <strong>2014</strong> 하남발도르프 숲골어린이집 대표 &nbsp;|&nbsp; <strong>2010</strong> 아토피 환아용 무첨가 찐빵</div>
-            </div>
-          </div>
-        </div>
+      <h1 class="page-title">오픈 단팥빵 만들기</h1>
+      <p class="page-subtitle">직접 구운 폭신한 수제 모닝빵과 달콤한 통팥 앙금, 초코펜 드로잉으로 어르신과 아이 누구나 즐겁게 완성하는 무오븐 오픈 단팥빵 실습 자료</p>
+      <div class="hub-meta-row">
+        <span class="hub-meta-pill">총 6 슬라이드</span>
+        <span class="hub-meta-pill">시니어·초등 저학년</span>
+        <span class="hub-meta-pill">약 20~40분</span>
+        <span class="hub-meta-pill">무오븐 간편 실습</span>
       </div>
-`,
-        "sectionClass": "section-intro"
-      },
-  {
-    "title": "오픈 단팥빵 만들기",
-    "html": `
-      <div style="display: flex; gap: 40px; width: 100%; height: 460px; align-items: stretch;">
-        <div style="flex: 1.1; display: flex; flex-direction: column; gap: 16px; height: 460px;">
-          <div class="card" style="margin: 0; opacity: 1; transform: none; animation: none; flex: 1; text-align: left; padding: 24px; display: flex; flex-direction: column; justify-content: center;">
-            <i data-lucide="cookie" class="slide-icon-hero"></i>
-            <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 8px; color: var(--theme-color);">오늘의 요리</h3>
-            <p class="card-text" style="font-size: 14.5px; line-height: 1.6; color: #101114;">
-              오늘은 직접 만든 모닝빵과 달달한 통팥을 이용하여 맛있는 <strong>오픈 단팥빵</strong>을 만들어 보겠습니다.
-            </p>
-          </div>
-          <div class="card" style="margin: 0; opacity: 1; transform: none; animation: none; flex: 1; text-align: left; padding: 24px; display: flex; flex-direction: column; justify-content: center;">
-            <i data-lucide="sparkles" class="slide-icon-hero"></i>
-            <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 8px; color: var(--theme-color);">베이킹 매력</h3>
-            <p class="card-text" style="font-size: 13.5px; line-height: 1.5; color: #101114;">직접 만든 폭신한 모닝빵에 단팥 앙금과 초코펜 장식을 더해 나만의 특별한 단팥빵을 완성합니다.</p>
-            <span class="card-label" style="margin-top: auto; align-self: flex-start; font-size: 11px; padding: 2px 8px;">Homemade Baking</span>
-          </div>
-        </div>
-        <div style="flex: 0.9; border-radius: 0px; overflow: hidden; border: none; background: transparent; padding: 0; height: 460px; display: flex; justify-content: center; align-items: center;">
-          <img src="images/image1.png" style="width: 100%; height: 100%; object-fit: contain;">
-        </div>
+    </header>
+
+    <section class="section" aria-labelledby="sec-intro">
+      <h2 id="sec-intro" class="section-header"><span class="num-range">01 – 02</span>강사 소개</h2>
+      <div class="grid">
+          <a class="card" href="#slide-1" aria-label="01번 슬라이드: 강사 소개: 한혜숙">
+            <span class="card-num">01</span>
+            <span class="card-title">강사 소개: 한혜숙</span>
+            <span class="card-file">01-instructor.html</span>
+          </a>
+          <a class="card" href="#slide-2" aria-label="02번 슬라이드: 강사 이력 및 수상 경력">
+            <span class="card-num">02</span>
+            <span class="card-title">강사 이력 및 수상 경력</span>
+            <span class="card-file">02-career.html</span>
+          </a>
       </div>
-    `,
-    "sectionClass": "section-1"
+    </section>
+
+    <section class="section" aria-labelledby="sec-overview">
+      <h2 id="sec-overview" class="section-header"><span class="num-range">03</span>레슨 소개</h2>
+      <div class="grid">
+          <a class="card" href="#slide-3" aria-label="03번 슬라이드: 오픈 단팥빵 소개">
+            <span class="card-num">03</span>
+            <span class="card-title">오픈 단팥빵 소개</span>
+            <span class="card-file">03-intro.html</span>
+          </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-steps">
+      <h2 id="sec-steps" class="section-header"><span class="num-range">04 – 06</span>만드는 순서 (3단계)</h2>
+      <div class="grid">
+          <a class="card" href="#slide-4" aria-label="04번 슬라이드: 1단계: 모닝빵 가르기">
+            <span class="card-num">04</span>
+            <span class="card-title">1단계: 모닝빵 가르기</span>
+            <span class="card-file">04-step-1.html</span>
+          </a>
+          <a class="card" href="#slide-5" aria-label="05번 슬라이드: 2단계: 단팥 앙금 넣기">
+            <span class="card-num">05</span>
+            <span class="card-title">2단계: 단팥 앙금 넣기</span>
+            <span class="card-file">05-step-2.html</span>
+          </a>
+          <a class="card" href="#slide-6" aria-label="06번 슬라이드: 3단계: 초코펜 장식 및 포장">
+            <span class="card-num">06</span>
+            <span class="card-title">3단계: 초코펜 장식 및 포장</span>
+            <span class="card-file">06-step-3.html</span>
+          </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. SLIDE VIEW -->
+  <div id="slide-view" class="view" aria-live="polite">
+    <main class="slide-shell">
+      <header class="slide-header">
+        <div class="slide-header-main">
+          <span id="active-slide-eyebrow" class="slide-eyebrow"></span>
+          <h1 id="active-slide-title" class="slide-title"></h1>
+        </div>
+        <span id="active-slide-counter" class="slide-counter"></span>
+      </header>
+
+      <div id="active-slide-body" class="slide-body"></div>
+    </main>
+
+    <nav class="slide-nav" aria-label="슬라이드 탐색">
+      <div class="slide-nav-inner">
+        <a id="nav-prev-btn" class="slide-nav-btn" href="#" aria-label="이전 슬라이드"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>이전</span></a>
+        <div class="slide-nav-center">
+          <a class="slide-nav-home" href="../../index.html" aria-label="레슨 홈으로 돌아가기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>레슨 홈</span></a>
+          <a id="nav-hub-btn" class="slide-nav-hub" href="#" aria-label="목차로 돌아가기">01 / 06</a>
+        </div>
+        <a id="nav-next-btn" class="slide-nav-btn" href="#" aria-label="다음 슬라이드"><span>다음</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const slidesData = [
+  {
+    "num": 1,
+    "file": "01-instructor.html",
+    "eyebrow": "INSTRUCTOR · 강사 소개",
+    "title": "한혜숙 강사",
+    "bodyClass": "layout-profile",
+    "bodyHtml": "\n        <figure class=\"media-stage\">\n          <div class=\"media-frame media-frame--portrait\">\n            <img src=\"images/instructor.png\" width=\"1024\" height=\"1024\" fetchpriority=\"high\" decoding=\"async\" alt=\"자연광이 드는 베이킹 작업실에서 갓 구운 구움과자 식힘망을 들고 미소 짓는 한혜숙 강사\">\n          </div>\n          <figcaption class=\"media-caption\">라일락의 작업실 대표 · 제과제빵 전문 강사 한혜숙</figcaption>\n        </figure>\n\n        <div class=\"profile-stack\">\n          <section class=\"content-panel content-panel--paper\" aria-label=\"강사 철학 및 소개\">\n            <div class=\"profile-name-row\">\n              <h2 class=\"profile-name\">한혜숙</h2>\n              <span class=\"panel-tag\">라일락의 작업실 대표</span>\n            </div>\n            <p class=\"profile-quote\">“30년의 홈베이킹 경험에 체계적인 전문성을 더해, 정직하고 건강한 빵을 전합니다.”</p>\n            <p class=\"profile-subcopy\">유기농 식재료와 기본에 충실한 공정으로 아이부터 어르신까지 누구나 안심하고 즐길 수 있는 수제 베이킹과 요리를 지도합니다.</p>\n          </section>\n\n          <section class=\"content-panel\" aria-label=\"전문 지도 분야\">\n            <h2 class=\"panel-heading\">\n              <span>전문 지도 분야</span>\n              <span class=\"panel-tag\">제과제빵 전문 강사</span>\n            </h2>\n            <ul class=\"editorial-list\">\n              <li>제과제빵 및 케이크 디자인</li>\n              <li>천연 발효빵 마스터 과정</li>\n              <li>제과제빵 소품 제작 및 기관 맞춤형 베이킹·쿠킹 출강</li>\n            </ul>\n          </section>\n        </div>"
   },
   {
-    "title": "[1단계] 모닝빵 가르기",
-    "html": `
-      <div class="step-container">
-        <div class="step-text-box">
-          <div class="step-badge">STEP 01</div>
-          <p class="step-description">
-            직접 만든 폭신한 모닝빵을 반으로 갈라 뚜껑을 분리해 주세요.<br><br>
-            <span style="font-size: 14.5px; color: #686b82; line-height: 1.6; display:block;">※ 빵이 완전히 잘라지지 않게 조심스럽게 칼집을 내거나, 뚜껑 부분을 살짝 얹을 수 있도록 이쁘게 분리합니다.</span>
-          </p>
-        </div>
-        <div class="step-image-box">
-          <img src="images/image2.png" alt="모닝빵 가르기">
-        </div>
-      </div>
-    `,
-    "sectionClass": "section-2"
+    "num": 2,
+    "file": "02-career.html",
+    "eyebrow": "CREDENTIALS · 강사 이력",
+    "title": "강사 이력 및 수상 경력",
+    "bodyClass": "layout-career",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"주요 강의 이력\">\n          <h2 class=\"panel-heading\">\n            <span>주요 강의 이력</span>\n            <span class=\"panel-tag\">2023 – 2026</span>\n          </h2>\n          <ul class=\"timeline-list\">\n            <li class=\"timeline-item\">\n              <span class=\"timeline-year\">2026</span>\n              <div class=\"timeline-detail\">\n                하남경영고 학부모 특강(유기농 식빵·소보로빵 · 크리스마스 과일 케이크)<br>\n                하남중 진로체험 · 산곡초 특강·학부모 교육 · 청구·약수노인복지관 시니어 베이킹\n              </div>\n            </li>\n            <li class=\"timeline-item\">\n              <span class=\"timeline-year\">2025</span>\n              <div class=\"timeline-detail\">하남경영고 · 남한중 · 산곡초 학부모 교육</div>\n            </li>\n            <li class=\"timeline-item\">\n              <span class=\"timeline-year\">2024</span>\n              <div class=\"timeline-detail\">\n                감일초(학부모·5학년 생태교육) · 서부초 · 산곡초 학부모 교육<br>\n                서부초 출판의 날 기념 간식·답례품 제작\n              </div>\n            </li>\n            <li class=\"timeline-item\">\n              <span class=\"timeline-year\">2023</span>\n              <div class=\"timeline-detail\">산곡초 학부모 교육</div>\n            </li>\n          </ul>\n          <p class=\"career-footnote\">초·중·고 학생 진로·생태체험, 학부모 교육 및 복지관 맞춤형 베이킹·요리 강좌 출강</p>\n        </section>\n\n        <div class=\"career-column\">\n          <section class=\"content-panel\" aria-label=\"자격 및 전문 수료\">\n            <h2 class=\"panel-heading\">\n              <span>자격 및 전문 수료</span>\n              <span class=\"panel-tag\">국가·민간 자격</span>\n            </h2>\n            <ul class=\"timeline-list\">\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2025</span>\n                <div class=\"timeline-detail\">아동요리지도사 1급 · 아동교육지도사 1급</div>\n              </li>\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2023</span>\n                <div class=\"timeline-detail\">\n                  천연발효빵 마스터 자격 취득<br>\n                  종로호텔제과직업전문학교 케이크디자인·천연발효빵 수료<br>\n                  아동건강생활 코치 양성과정 수료\n                </div>\n              </li>\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2022</span>\n                <div class=\"timeline-detail\">국가공인 제빵기능사 취득 · 퍼스트아카데미 제과제빵 수료</div>\n              </li>\n            </ul>\n          </section>\n\n          <section class=\"content-panel content-panel--paper\" aria-label=\"대표 활동 및 수상 이력\">\n            <h2 class=\"panel-heading\">\n              <span>대표 활동 및 수상 이력</span>\n              <span class=\"panel-tag\">라일락의 작업실</span>\n            </h2>\n            <ul class=\"timeline-list\">\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2026</span>\n                <div class=\"timeline-detail\">\n                  약수노인종합복지관장 표창장\n                  <span class=\"timeline-detail-note\">우수 후원자 단체부문 · 오븐엔조이 살바코리아팀</span>\n                </div>\n              </li>\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2025</span>\n                <div class=\"timeline-detail\">국회의원 표창장</div>\n              </li>\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2023</span>\n                <div class=\"timeline-detail\">하남시장 감사장 · 한벚재단 20년 지속 기부 감사장</div>\n              </li>\n              <li class=\"timeline-item\">\n                <span class=\"timeline-year\">2014</span>\n                <div class=\"timeline-detail\">하남발도르프 숲골어린이집 대표 · 2010 아토피 환아용 무첨가 찐빵 연구</div>\n              </li>\n            </ul>\n          </section>\n        </div>"
   },
   {
-    "title": "[2단계] 단팥 앙금 넣기",
-    "html": `
-      <div class="step-container">
-        <div class="step-text-box" style="flex: 0.8;">
-          <div class="step-badge">STEP 02</div>
-          <p class="step-description">
-            반으로 가른 모닝빵에 단팥앙금을 듬뿍 넣어주세요.<br><br>
-            <span style="font-size: 14.5px; color: #686b82; line-height: 1.6; display:block;">※ 앙금이 모닝빵 밖으로 너무 흘러넘치지 않도록 적당히 모양을 잡아가며 채워 줍니다.</span>
-          </p>
-        </div>
-        <div style="flex: 1.4; display: flex; gap: 16px; height: 460px; justify-content: center; align-items: center;">
-          <div style="flex: 1; height: 100%; border-radius: 0px; overflow: hidden; display: flex; justify-content: center; align-items: center;">
-            <img src="images/image3.png" style="width: 100%; height: 100%; object-fit: contain;">
-          </div>
-          <div style="flex: 1; height: 100%; border-radius: 0px; overflow: hidden; display: flex; justify-content: center; align-items: center;">
-            <img src="images/image4.png" style="width: 100%; height: 100%; object-fit: contain;">
-          </div>
-        </div>
-      </div>
-    `,
-    "sectionClass": "section-2"
+    "num": 3,
+    "file": "03-intro.html",
+    "eyebrow": "LESSON OVERVIEW · 레슨 소개",
+    "title": "오픈 단팥빵 소개",
+    "bodyClass": "layout-showcase",
+    "bodyHtml": "\n        <div class=\"showcase-stack\">\n          <section class=\"content-panel content-panel--paper\" aria-label=\"오늘의 베이킹 소개\">\n            <h2 class=\"panel-heading\">\n              <span>무오븐 간편 베이킹</span>\n              <span class=\"panel-tag\">시니어·초등 저학년 맞춤</span>\n            </h2>\n            <p class=\"step-desc\">\n              강사가 직접 구워 준비한 폭신한 <strong>수제 모닝빵</strong>에 알알이 식감이 살아있는 <strong>달콤한 통팥 앙금</strong>을 채우고, 초코펜으로 자유롭게 그림을 그려 나만의 특별한 오픈 단팥빵을 완성하는 과정입니다.\n            </p>\n          </section>\n\n          <section class=\"content-panel\" aria-label=\"수업 매력 포인트\">\n            <h2 class=\"panel-heading\">\n              <span>수업 핵심 포인트</span>\n              <span class=\"panel-tag\">소근육·창의 활동</span>\n            </h2>\n            <ul class=\"editorial-list\">\n              <li>오븐 없이도 짧은 시간(20~40분) 안에 높은 완성도의 수제 빵 제작 가능</li>\n              <li>모닝빵 가르기·앙금 채우기·초코펜 드로잉으로 즐거운 손근육·창의 체험</li>\n              <li>유산지와 종이 도시락 포장으로 곧바로 선물·시식 가능</li>\n            </ul>\n          </section>\n\n          <div class=\"recipe-facts\" role=\"list\" aria-label=\"수업 기본 사양\">\n            <div class=\"recipe-fact\" role=\"listitem\">\n              <span class=\"recipe-fact-label\">오븐 필요</span>\n              <span class=\"recipe-fact-value\">무오븐</span>\n            </div>\n            <div class=\"recipe-fact\" role=\"listitem\">\n              <span class=\"recipe-fact-label\">소요 시간</span>\n              <span class=\"recipe-fact-value\">20~40분</span>\n            </div>\n            <div class=\"recipe-fact\" role=\"listitem\">\n              <span class=\"recipe-fact-label\">추천 대상</span>\n              <span class=\"recipe-fact-value\">시니어·아동</span>\n            </div>\n          </div>\n        </div>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/image1.png\" width=\"651\" height=\"869\" loading=\"lazy\" decoding=\"async\" alt=\"폭신한 수제 모닝빵 사이에 달콤한 통팥 앙금을 채우고 뚜껑에 초코펜 장식을 더한 오픈 단팥빵 완성작\">\n          </div>\n          <figcaption class=\"media-caption\">수제 모닝빵과 통팥 앙금, 초코펜 장식이 어우러진 오픈 단팥빵</figcaption>\n        </figure>"
   },
   {
-    "title": "[3단계] 초코펜 장식 및 포장",
-    "html": `
-      <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
-        <div style="display: flex; gap: 32px; width: 1000px; justify-content: center; margin-bottom: 24px;">
-          <div style="border-radius: 0px; overflow:hidden; border: none; width: 620px; height: 360px; background: transparent; padding: 0; display:flex; justify-content:center; align-items:center;">
-            <img src="images/image5.png" style="width:100%; height:100%; object-fit: contain;">
-          </div>
-        </div>
-        <div class="conclusion" style="padding: 24px 32px; width: 1000px;">
-          <h3 class="conclusion-line" style="font-size: 22px; color: var(--theme-color);">나만의 오픈 단팥빵 완성!</h3>
-          <p style="font-size: 15px; color: #686b82; margin-top: 8px; line-height: 1.6;">
-            초코펜으로 단팥빵 뚜껑에 자유롭게 그림을 그려 장식하고, 종이 도시락에 유산지를 깔아 이쁘게 포장해 보세요.
-          </p>
-        </div>
-      </div>
-    `,
-    "sectionClass": "section-outro"
+    "num": 4,
+    "file": "04-step-1.html",
+    "eyebrow": "STEP 01 · 만드는 순서",
+    "title": "수제 모닝빵 반으로 가르기",
+    "bodyClass": "layout-step",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"1단계 작업 설명\">\n          <div class=\"step-meta\">\n            <span class=\"step-badge\">STEP 01</span>\n            <span class=\"step-phase\">모닝빵 손질</span>\n          </div>\n          <h2 class=\"step-heading\">직접 만든 폭신한 모닝빵을 가로로 갈라 뚜껑을 분리합니다</h2>\n          <p class=\"step-desc\">\n            빵칼을 이용해 수제 모닝빵의 윗부분 약 1/3 지점을 가로로 부드럽게 갈라 앙금을 채울 바닥 빵과 초코펜으로 그림을 그릴 뚜껑 부분을 깔끔하게 분리해 준비합니다.\n          </p>\n          <aside class=\"tip-callout\" aria-label=\"실패 방지 베이킹 팁\">\n            <span class=\"tip-callout-label\">실패 방지 포인트</span>\n            <p class=\"tip-callout-text\">빵칼을 힘주어 누르면 폭신한 모닝빵이 납작하게 찌그러집니다. 칼을 앞뒤로 가볍게 톱질하듯 움직여 썰어야 둥글고 예쁜 모닝빵 형태가 살아납니다.</p>\n          </aside>\n        </section>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/image2.png\" width=\"651\" height=\"869\" loading=\"lazy\" decoding=\"async\" alt=\"폭신하게 구워진 수제 모닝빵을 가로로 정갈하게 갈라 뚜껑과 바닥 면을 분리한 1단계 모습\">\n          </div>\n          <figcaption class=\"media-caption\">모닝빵의 윗부분 뚜껑을 깔끔하게 분리해 앙금 채우기를 준비한 상태</figcaption>\n        </figure>"
+  },
+  {
+    "num": 5,
+    "file": "05-step-2.html",
+    "eyebrow": "STEP 02 · 만드는 순서",
+    "title": "통팥 앙금 듬뿍 채우기",
+    "bodyClass": "layout-step",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"2단계 작업 설명\">\n          <div class=\"step-meta\">\n            <span class=\"step-badge\">STEP 02</span>\n            <span class=\"step-phase\">앙금 충진</span>\n          </div>\n          <h2 class=\"step-heading\">가른 모닝빵 위에 달콤한 통팥 앙금을 도톰하게 채웁니다</h2>\n          <p class=\"step-desc\">\n            스푼이나 스쿱을 사용해 바닥 모닝빵 위에 통팥 앙금을 넉넉하게 올리고, 가장자리로 너무 흘러넘치지 않도록 둥글게 모양을 다듬은 뒤 뚜껑 빵을 살짝 얹어 오픈 단팥빵 형태를 잡습니다.\n          </p>\n          <aside class=\"tip-callout\" aria-label=\"실패 방지 베이킹 팁\">\n            <span class=\"tip-callout-label\">모양 잡기 포인트</span>\n            <p class=\"tip-callout-text\">중앙을 살짝 높게 돔 형태로 쌓아 올린 뒤 뚜껑을 비스듬히 얹어 주면 통팥 앙금이 먹음직스럽게 드러나는 오픈 단팥빵만의 매력적인 비주얼이 완성됩니다.</p>\n          </aside>\n        </section>\n\n        <div class=\"media-pair\">\n          <figure class=\"media-stage\">\n            <div class=\"media-frame\">\n              <img src=\"images/image3.png\" width=\"651\" height=\"869\" loading=\"lazy\" decoding=\"async\" alt=\"반으로 가른 모닝빵 위에 달콤한 통팥 앙금을 스푼으로 듬뿍 올리는 모습\">\n            </div>\n            <figcaption class=\"media-caption\">바닥 빵 위에 통팥 앙금을 넉넉히 채우는 과정</figcaption>\n          </figure>\n          <figure class=\"media-stage\">\n            <div class=\"media-frame\">\n              <img src=\"images/image4.png\" width=\"651\" height=\"869\" loading=\"lazy\" decoding=\"async\" alt=\"통팥 앙금을 둥글게 정돈해 채운 뒤 뚜껑 빵을 얹을 준비를 마친 모습\">\n            </div>\n            <figcaption class=\"media-caption\">앙금이 넘치지 않도록 모양을 단정히 정리한 상태</figcaption>\n          </figure>\n        </div>"
+  },
+  {
+    "num": 6,
+    "file": "06-step-3.html",
+    "eyebrow": "STEP 03 · 장식 및 포장",
+    "title": "초코펜 장식 및 도시락 포장하기",
+    "bodyClass": "layout-step",
+    "bodyHtml": "\n        <section class=\"content-panel\" aria-label=\"3단계 작업 설명\">\n          <div class=\"step-meta\">\n            <span class=\"step-badge\">STEP 03</span>\n            <span class=\"step-phase\">드로잉 및 포장</span>\n          </div>\n          <h2 class=\"step-heading\">초코펜으로 자유롭게 장식하고 유산지 도시락에 포장합니다</h2>\n          <p class=\"step-desc\">\n            따뜻한 물에 적당히 녹인 초코펜으로 단팥빵 뚜껑 위에 웃는 표정이나 꽃, 이니셜 등 나만의 그림을 자유롭게 그려 장식합니다. 초콜릿이 살짝 굳으면 종이 도시락에 유산지를 깔아 정갈하게 담아 마무리합니다.\n          </p>\n          <aside class=\"tip-callout\" aria-label=\"실패 방지 베이킹 팁\">\n            <span class=\"tip-callout-label\">포장 및 보관 포인트</span>\n            <p class=\"tip-callout-text\">초코펜 그림이 도시락 뚜껑에 묻지 않도록 2~3분간 굳힌 뒤 뚜껑을 닫아주세요. 방부제가 없는 수제 빵이므로 당일~다음 날 실온 보관하며 신선하게 즐기세요.</p>\n          </aside>\n        </section>\n\n        <figure class=\"media-stage\">\n          <div class=\"media-frame\">\n            <img src=\"images/image5.png\" width=\"651\" height=\"869\" loading=\"lazy\" decoding=\"async\" alt=\"초코펜으로 귀여운 그림을 그려 장식한 오픈 단팥빵을 유산지를 깐 종이 도시락에 담아 완성한 모습\">\n          </div>\n          <figcaption class=\"media-caption\">초코펜 드로잉을 마쳐 유산지 종이 도시락에 담은 나만의 오픈 단팥빵</figcaption>\n        </figure>"
   }
 ];
+      const total = slidesData.length;
+      const pad2 = (n) => String(n).padStart(2, '0');
 
-let currentIdx = -1;
+      let currentIdx = -1;
 
-const hubView = document.getElementById('hub-view');
-const slideView = document.getElementById('slide-view');
-const slideTitle = document.getElementById('active-slide-title');
-const slideContent = document.getElementById('active-slide-content');
-const prevBtn = document.getElementById('nav-prev-btn');
-const nextBtn = document.getElementById('nav-next-btn');
-const hubBtn = document.getElementById('nav-hub-btn');
+      const hubView = document.getElementById('hub-view');
+      const slideView = document.getElementById('slide-view');
+      const progressTrack = document.getElementById('slide-progress-track');
+      const progressFill = document.getElementById('slide-progress-fill');
+      const slideEyebrow = document.getElementById('active-slide-eyebrow');
+      const slideTitle = document.getElementById('active-slide-title');
+      const slideCounter = document.getElementById('active-slide-counter');
+      const slideBody = document.getElementById('active-slide-body');
+      const prevBtn = document.getElementById('nav-prev-btn');
+      const nextBtn = document.getElementById('nav-next-btn');
+      const hubBtn = document.getElementById('nav-hub-btn');
 
-function renderHub() {
-  currentIdx = -1;
-  
-  slideView.style.display = 'none';
-  slideView.classList.remove('active');
-  
-  hubView.style.display = 'block';
-  document.body.style.overflow = 'auto'; // 허브 뷰에서는 스크롤 가능하게 설정
-  window.scrollTo(0, 0); // 화면 상단으로 스크롤 이동
-  
-  setTimeout(() => {
-    hubView.classList.add('active');
-  }, 10);
-}
+      function renderHub() {
+        currentIdx = -1;
+        slideView.classList.remove('active');
+        hubView.classList.add('active');
+        progressTrack.hidden = true;
+        progressFill.style.width = '0%';
+        progressTrack.setAttribute('aria-valuenow', '0');
+        document.title = "오픈 단팥빵 만들기 — 베이킹·요리 클래스 슬라이드";
+        window.scrollTo(0, 0);
+      }
 
-function renderSlide(idx) {
-  if (idx < 0 || idx >= slidesData.length) {
-    renderHub();
-    return;
-  }
-  
-  currentIdx = idx;
-  
-  hubView.style.display = 'none';
-  hubView.classList.remove('active');
-  
-  const slide = slidesData[idx];
-  slideTitle.textContent = slide.title;
-  slideContent.innerHTML = slide.html;
-  
-  slideView.className = 'view active ' + slide.sectionClass;
-  document.body.style.overflow = 'hidden'; // 슬라이드 뷰에서는 스크롤바 감춤
-  window.scrollTo(0, 0); // 화면 상단으로 스크롤 이동
-  
-  if (idx === 0) {
-    prevBtn.innerHTML = '<span class="nav-disabled"><i data-lucide="arrow-left" style="width:16px; height:16px;"></i> 이전</span>';
-    prevBtn.href = "#";
-    prevBtn.style.pointerEvents = 'none';
-  } else {
-    prevBtn.innerHTML = '<i data-lucide="arrow-left" style="width:16px; height:16px; display:inline-block; vertical-align:middle;"></i> 이전';
-    prevBtn.href = "#slide-" + idx;
-    prevBtn.style.pointerEvents = 'auto';
-  }
-  
-  if (idx === slidesData.length - 1) {
-    nextBtn.innerHTML = '<span class="nav-disabled">다음 <i data-lucide="arrow-right" style="width:16px; height:16px;"></i></span>';
-    nextBtn.href = "#";
-    nextBtn.style.pointerEvents = 'none';
-  } else {
-    nextBtn.innerHTML = '다음 <i data-lucide="arrow-right" style="width:16px; height:16px; display:inline-block; vertical-align:middle;"></i>';
-    nextBtn.href = "#slide-" + (idx + 2);
-    nextBtn.style.pointerEvents = 'auto';
-  }
-  
-  hubBtn.textContent = String(idx + 1).padStart(2, '0') + " / " + String(slidesData.length).padStart(2, '0');
-  
-  lucide.createIcons();
-  
-  slideView.style.display = 'flex';
-  setTimeout(() => {
-    slideView.classList.add('active');
-  }, 10);
-}
+      function renderSlide(idx) {
+        if (idx < 0 || idx >= total) {
+          renderHub();
+          return;
+        }
 
-function handleHashChange() {
-  const hash = location.hash;
-  const match = hash.match(/^#slide-([0-9]+)$/);
-  if (match) {
-    const idx = parseInt(match[1]) - 1;
-    renderSlide(idx);
-  } else {
-    renderHub();
-  }
-}
+        currentIdx = idx;
+        const slide = slidesData[idx];
+        const numLabel = pad2(idx + 1) + ' / ' + pad2(total);
 
-window.addEventListener('hashchange', handleHashChange);
+        hubView.classList.remove('active');
+        slideView.classList.add('active');
 
-document.addEventListener('keydown', (e) => {
-  if (currentIdx === -1) return;
-  if (e.key === 'ArrowRight') {
-    if (currentIdx < slidesData.length - 1) {
-      e.preventDefault(); // 브라우저 기본 포커스 스크롤 방지
-      location.hash = "#slide-" + (currentIdx + 2);
-    }
-  } else if (e.key === 'ArrowLeft') {
-    if (currentIdx > 0) {
-      e.preventDefault(); // 브라우저 기본 포커스 스크롤 방지
-      location.hash = "#slide-" + currentIdx;
-    }
-  } else if (e.key === 'Escape') {
-    e.preventDefault();
-    location.hash = "";
-  }
-});
+        slideEyebrow.innerHTML = '<span class="slide-eyebrow-dot" aria-hidden="true"></span>' + slide.eyebrow;
+        slideTitle.textContent = slide.title;
+        slideCounter.textContent = numLabel;
+        slideCounter.setAttribute('aria-label', '현재 슬라이드 ' + (idx + 1) + ' / 전체 ' + total);
 
-hubBtn.addEventListener('click', (e) => {
-  e.preventDefault();
-  location.hash = "";
-});
+        slideBody.className = 'slide-body ' + slide.bodyClass;
+        slideBody.innerHTML = slide.bodyHtml;
 
-handleHashChange();
-</script>
+        const pct = (((idx + 1) / total) * 100).toFixed(2) + '%';
+        progressTrack.hidden = false;
+        progressFill.style.width = pct;
+        progressTrack.setAttribute('aria-valuenow', String(idx + 1));
+
+        hubBtn.textContent = numLabel;
+        hubBtn.setAttribute('aria-label', '전체 목차로 돌아가기 (현재 ' + (idx + 1) + ' / ' + total + ')');
+
+        if (idx === 0) {
+          prevBtn.setAttribute('aria-disabled', 'true');
+          prevBtn.classList.add('is-disabled');
+          prevBtn.setAttribute('tabindex', '-1');
+          prevBtn.href = '#slide-1';
+        } else {
+          prevBtn.removeAttribute('aria-disabled');
+          prevBtn.classList.remove('is-disabled');
+          prevBtn.removeAttribute('tabindex');
+          prevBtn.href = '#slide-' + idx;
+          prevBtn.setAttribute('aria-label', '이전 슬라이드 (' + pad2(idx) + '번 ' + slidesData[idx - 1].title + ')');
+        }
+
+        if (idx === total - 1) {
+          nextBtn.setAttribute('aria-disabled', 'true');
+          nextBtn.classList.add('is-disabled');
+          nextBtn.setAttribute('tabindex', '-1');
+          nextBtn.href = '#slide-' + total;
+        } else {
+          nextBtn.removeAttribute('aria-disabled');
+          nextBtn.classList.remove('is-disabled');
+          nextBtn.removeAttribute('tabindex');
+          nextBtn.href = '#slide-' + (idx + 2);
+          nextBtn.setAttribute('aria-label', '다음 슬라이드 (' + pad2(idx + 2) + '번 ' + slidesData[idx + 1].title + ')');
+        }
+
+        document.title = pad2(idx + 1) + ' · ' + slide.title + ' — ' + "오픈 단팥빵 만들기";
+        window.scrollTo(0, 0);
+      }
+
+      function handleHashChange() {
+        const match = window.location.hash.match(/^#slide-([0-9]+)$/);
+        if (match) {
+          renderSlide(parseInt(match[1], 10) - 1);
+        } else {
+          renderHub();
+        }
+      }
+
+      window.addEventListener('hashchange', handleHashChange);
+
+      document.addEventListener('keydown', function (e) {
+        if (currentIdx === -1 || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowRight') {
+          if (currentIdx < total - 1) {
+            e.preventDefault();
+            window.location.hash = '#slide-' + (currentIdx + 2);
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (currentIdx > 0) {
+            e.preventDefault();
+            window.location.hash = '#slide-' + currentIdx;
+          }
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          window.location.hash = '';
+        }
+      });
+
+      hubBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.location.hash = '';
+      });
+
+      handleHashChange();
+    })();
+  </script>
 </body>
 </html>
