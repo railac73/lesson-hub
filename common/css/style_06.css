@@ -513,3 +513,49 @@
     .slide-nav .nav-center a:hover {
       color: #101114;
     }
+
+/* 레슨 홈 이동 링크 */
+.lesson-home-bar {
+  margin-bottom: 18px;
+}
+.lesson-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #dedee5;
+  background: #ffffff;
+  color: #4b4d5f;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.lesson-home-link:hover {
+  border-color: var(--theme-color);
+  color: var(--theme-color);
+  background: #faf9ff;
+}
+.slide-nav .nav-center {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.slide-nav .nav-center .nav-home-link {
+  color: #4b4d5f;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #e4e4ec;
+  background: #f8f8fb;
+}
+.slide-nav .nav-center .nav-home-link:hover {
+  border-color: var(--theme-color);
+  color: var(--theme-color);
+}
+.slide-nav .nav-sep {
+  color: #cfd1dc;
+  font-size: 12px;
+}

@@ -1024,3 +1024,60 @@ body.standalone-slide {
     gap: var(--space-3);
   }
 }
+
+/* Lesson Home Navigation Links (Hub Topbar & Slide Bottom Nav) */
+.hub-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+}
+
+.hub-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px var(--space-1-5);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-card);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hub-home-link:hover {
+  border-color: var(--accent-orange);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.slide-nav-center {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.slide-nav-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-1) var(--space-1-5);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-paper);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.slide-nav-home:hover {
+  border-color: var(--accent-orange);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+}

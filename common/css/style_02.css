@@ -125,3 +125,19 @@ body{background:#0c0c0d;display:flex;justify-content:center;align-items:center;h
 .deck.dark .nav .disabled{color:rgba(255,255,255,.18);}
 .pagenum{position:absolute;top:34px;right:40px;font-size:12px;color:var(--faint);z-index:20;}
 .deck.dark .pagenum{color:var(--darkSub);}
+
+/* 레슨 홈 이동 링크 */
+.hub-top-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.hub-home-link{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--divider);background:#fff;color:var(--subtle);font-size:13px;font-weight:600;
+  text-decoration:none;transition:border-color .2s,color .2s;}
+.hub-home-link:hover{border-color:var(--warm);color:var(--warm);}
+.nav .center{display:inline-flex;align-items:center;gap:12px;}
+.nav .center a.nav-home-link{color:var(--subtle);font-weight:600;padding:3px 10px;border-radius:6px;
+  border:1px solid var(--divider);background:rgba(255,255,255,.7);}
+.nav .center a.nav-home-link:hover{border-color:var(--warm);color:var(--warm);opacity:1;}
+.deck.dark .nav .center a.nav-home-link{color:var(--darkSub);border-color:rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);}
+.deck.dark .nav .center a.nav-home-link:hover{border-color:var(--warm);color:var(--warm);}
+.nav .nav-sep{color:var(--divider);}
+.deck.dark .nav .nav-sep{color:rgba(255,255,255,.22);}
