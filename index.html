@@ -9,7 +9,7 @@
   <meta name="keywords" content="Railac의 맛있는 자료 홈, Railac, 라일락의 작업실, 한혜숙 강사, 하남 베이킹 출강, 학부모 베이킹 특강, 초등 진로체험 베이킹, 천연발효빵 강사, 유기농 식빵 클래스, 시니어 베이킹, 제과제빵 출강, 곰돌이 마들렌, 고구마 크럼블 머핀, 보우짱 크럼블 머핀, 수제 청귤청">
   <meta name="author" content="한혜숙 (라일락의 작업실)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#7132f5">
+  <meta name="theme-color" content="#FAF6F0">
   <!-- 검색엔진 소유권 인증 시 아래 주석을 해제하고 발급받은 content 값을 입력하세요 -->
   <!-- <meta name="google-site-verification" content="GOOGLE_VERIFICATION_CODE" /> -->
   <!-- <meta name="naver-site-verification" content="NAVER_VERIFICATION_CODE" /> -->
@@ -21,7 +21,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="라일락의 작업실 · 한혜숙 강사">
-  <meta property="og:title" content="라일락의 작업실 · 한혜숙 강사 | 베이킹·요리 출강 클래스 &amp; 교육자료">
+  <meta property="og:title" content="Railac의 맛있는 자료 홈 · 라일락의 작업실 한혜숙 강사">
   <meta property="og:description" content="첨가물 없는 정직한 유기농 홈베이킹·천연발효빵·쿠킹 클래스 13개 커리큘럼. 경기 하남·서울·수도권 학교·학부모·복지관 출강 안내.">
   <meta property="og:url" content="https://railac73.github.io/lesson-hub/">
   <meta property="og:image" content="https://railac73.github.io/lesson-hub/card/assets/card_og.png">
@@ -31,7 +31,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="라일락의 작업실 · 한혜숙 강사 | 베이킹·요리 출강 클래스">
+  <meta name="twitter:title" content="Railac의 맛있는 자료 홈 · 라일락의 작업실 한혜숙 강사">
   <meta name="twitter:description" content="유기농 홈베이킹·천연발효빵·쿠킹 클래스 13개 커리큘럼 및 출강 안내">
   <meta name="twitter:image" content="https://railac73.github.io/lesson-hub/card/assets/card_og.png">
 
@@ -141,42 +141,221 @@
     ]
   }
   </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap"
-    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
-    * {
+    :root {
+      color-scheme: light;
+      --bg-canvas: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F5F2EE;
+      --bg-soft-hover: #EAE4DC;
+
+      --ink-primary: #231C18;
+      --ink-secondary: #564B44;
+      --ink-muted: #665A52;
+
+      --accent-crust: #8A4F1E;
+      --accent-crust-hover: #6E3D15;
+      --accent-crust-soft: #F7ECDF;
+      --accent-sage: #2B563E;
+      --accent-sage-soft: #EAF3ED;
+
+      --border-hairline: #E5DFD7;
+      --border-strong: #CBBFA9;
+
+      --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+
+      --max-w: 1200px;
+      --pad-x: clamp(20px, 4vw, 48px);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
-      background: #f8f8fb;
-      font-family: 'IBM Plex Sans', 'Noto Sans KR', sans-serif;
-      color: #101114;
-      min-height: 100vh;
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* === Hero Header === */
-    .hero {
-      max-width: 1280px;
-      width: 100%;
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    ::selection {
+      background-color: var(--accent-crust-soft);
+      color: var(--ink-primary);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent-crust);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 200;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* === Sticky Single-Source Top Navigation === */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 56px 80px 18px;
-      text-align: center;
+      padding: 12px var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background-color: var(--ink-primary);
+      color: var(--bg-canvas);
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1;
+      padding-bottom: 1px;
+    }
+
+    .topbar-sub {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+    }
+
+    .topbar-link:hover {
+      background-color: var(--bg-soft);
+      color: var(--ink-primary);
+    }
+
+    .topbar-link svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2;
+    }
+
+    .topbar-link--accent {
+      background-color: var(--ink-primary);
+      color: var(--bg-canvas);
+      margin-left: 4px;
+    }
+
+    .topbar-link--accent:hover {
+      background-color: var(--accent-crust);
+      color: var(--bg-surface);
+    }
+
+    /* === Compact Editorial Hero + Unified Instructor Strip === */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(32px, 4.5vw, 52px) var(--pad-x) 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title-group {
+      flex: 1 1 0;
+      min-width: 0;
     }
 
     .hero h1 {
-      font-size: clamp(36px, 5.6vw, 72px);
-      font-weight: 700;
-      color: #101114;
+      font-size: clamp(2.15rem, 4.8vw, 4rem);
+      font-weight: 800;
+      color: var(--ink-primary);
       letter-spacing: -0.03em;
-      margin-bottom: 16px;
-      line-height: 1.18;
+      line-height: 1.15;
+      margin-bottom: 12px;
     }
 
     .hero h1 .brand-r {
@@ -187,19 +366,18 @@
       height: 1.04em;
       margin-right: 0.08em;
       vertical-align: 0.04em;
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: var(--font-serif);
       font-size: 0.88em;
       font-weight: 800;
       line-height: 1;
       padding-bottom: 0.04em;
-      color: #faf6f0;
-      -webkit-text-fill-color: #faf6f0;
-      background: #231c18;
-      border-radius: 0.22em;
-      border: 1.5px solid #4a3c34;
-      box-shadow: inset 0 0 0 2.5px rgba(250, 246, 240, 0.24), 0 6px 16px rgba(35, 28, 24, 0.18);
+      color: var(--bg-canvas);
+      background-color: var(--ink-primary);
+      border-radius: 0.2em;
+      border: 1.5px solid #4A3C34;
+      box-shadow: inset 0 0 0 2px rgba(250, 246, 240, 0.24), 0 6px 14px rgba(35, 28, 24, 0.14);
       transform: rotate(-4deg);
-      transition: transform 0.25s ease;
+      transition: transform 0.25s var(--ease-out);
     }
 
     .hero h1:hover .brand-r {
@@ -207,500 +385,445 @@
     }
 
     .hero h1 .brand-accent {
-      background: linear-gradient(135deg, #7132f5, #a855f7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--accent-crust);
     }
 
-    .hero p {
-      font-size: 18px;
-      color: #686b82;
-      max-width: 720px;
-      margin: 0 auto;
-      line-height: 1.6;
-      word-break: keep-all;
+    .hero-lead {
+      font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+      color: var(--ink-secondary);
+      max-width: 62ch;
+      line-height: 1.65;
     }
 
-    /* === Stats Bar === */
-    .stats-bar {
-      max-width: 1280px;
-      width: 100%;
-      margin: 40px auto 0;
-      padding: 0 80px;
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .stat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 20px;
-      background: white;
-      border: 1px solid #e8e8f0;
-      border-radius: 100px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #4b4d5f;
-    }
-
-    .stat-chip i {
-      width: 18px !important;
-      height: 18px !important;
-      color: #7132f5 !important;
-      stroke-width: 2 !important;
-    }
-
-    .stat-chip-link {
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .stat-chip-link:hover {
-      border-color: #7132f5;
-      color: #7132f5;
-      background: #f9f6ff;
-      transform: translateY(-2px);
-    }
-
-    /* === Instructor Resume Banner === */
-    .resume-banner-wrap {
-      max-width: 1280px;
-      width: 100%;
-      margin: 36px auto 0;
-      padding: 0 80px;
-    }
-
-    .resume-banner {
-      background: white;
-      border: 1px solid #e4ddf5;
-      border-radius: 20px;
-      padding: 24px 32px;
+    /* Compact Single-Source Instructor Strip (replaces redundant stats bar + heavy banner) */
+    .instructor-strip {
+      margin-top: 24px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
-      box-shadow: 0 10px 32px rgba(113, 50, 245, 0.06);
-      transition: all 0.25s ease;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .resume-banner:hover {
-      border-color: #7132f5;
-      box-shadow: 0 16px 44px rgba(113, 50, 245, 0.12);
-    }
-
-    .resume-banner-left {
+    .instructor-identity {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 14px;
+      min-width: 0;
+      flex: 1 1 280px;
     }
 
-    .resume-avatar {
-      width: 76px;
-      height: 76px;
-      border-radius: 18px;
+    .instructor-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
       object-fit: cover;
       object-position: 54% 18%;
-      border: 2px solid #ede7fb;
+      border: 1px solid var(--border-hairline);
       flex-shrink: 0;
     }
 
-    .resume-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
+    .instructor-copy h2 {
+      font-size: 1rem;
       font-weight: 700;
-      color: #7132f5;
-      background: #f5f0ff;
-      padding: 4px 12px;
-      border-radius: 99px;
-      margin-bottom: 8px;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+      margin-bottom: 2px;
     }
 
-    .resume-badge i {
-      width: 14px !important;
-      height: 14px !important;
-      stroke-width: 2.2 !important;
+    .instructor-copy p {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
     }
 
-    .resume-banner-title {
-      font-size: 21px;
-      font-weight: 700;
-      color: #101114;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .resume-banner-desc {
-      font-size: 14px;
-      color: #686b82;
-      line-height: 1.5;
-      word-break: keep-all;
-    }
-
-    .resume-banner-actions {
+    .instructor-actions {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .resume-btn {
-      display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s ease;
+      flex-wrap: wrap;
     }
 
-    .resume-btn i {
-      width: 17px !important;
-      height: 17px !important;
-      stroke-width: 2 !important;
-    }
-
-    .resume-btn-primary {
-      background: linear-gradient(135deg, #7132f5 0%, #9333ea 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(113, 50, 245, 0.24);
-    }
-
-    .resume-btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(113, 50, 245, 0.34);
-    }
-
-    .resume-btn-secondary {
-      background: #f6f4fb;
-      color: #4b3872;
-      border: 1px solid #e2daf5;
-    }
-
-    .resume-btn-secondary:hover {
-      background: #ede7fb;
-      border-color: #c8b6f2;
-      transform: translateY(-2px);
-    }
-
-    /* === Lesson Grid === */
-    .lessons-container {
-      max-width: 1280px;
-      width: 100%;
-      margin: 48px auto 80px;
-      padding: 0 80px;
-    }
-
-    .lessons-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    /* === Lesson Card === */
-    .lesson-card {
-      position: relative;
-      background: white;
-      border: 1px solid #e8e8f0;
-      border-radius: 20px;
-      overflow: hidden;
-      text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .lesson-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 60px rgba(113, 50, 245, 0.12);
-      border-color: #7132f5;
-    }
-
-    .lesson-card:active {
-      transform: scale(0.98);
-    }
-
-    /* Card Gradient Top */
-    .card-gradient {
-      height: 8px;
-      background: linear-gradient(90deg, #7132f5, #a855f7, #7132f5);
-      background-size: 200% 100%;
-      animation: shimmer 3s ease-in-out infinite;
-    }
-
-    @keyframes shimmer {
-
-      0%,
-      100% {
-        background-position: 0% 50%;
-      }
-
-      50% {
-        background-position: 100% 50%;
-      }
-    }
-
-    .card-body {
-      padding: 28px 28px 24px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-number {
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: #7132f5;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .card-lesson-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #101114;
-      line-height: 1.35;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-
-    .card-desc {
-      font-size: 14px;
-      color: #686b82;
-      line-height: 1.6;
-      margin-bottom: 20px;
-      flex: 1;
-    }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding-top: 16px;
-      border-top: 1px solid #f0f0f5;
-    }
-
-    .card-meta-item {
+    .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
-      color: #9497a9;
-      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
     }
 
-    .card-meta-item i {
-      width: 14px !important;
-      height: 14px !important;
-      stroke-width: 2 !important;
-      color: #b0b3c5 !important;
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2;
     }
 
-    .card-arrow {
-      position: absolute;
-      top: 28px;
-      right: 28px;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #f4f4f7;
+    .btn-primary {
+      background-color: var(--accent-crust);
+      color: var(--bg-surface);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-crust-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border-color: var(--border-hairline);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-soft);
+      border-color: var(--border-strong);
+    }
+
+    /* === Main Lesson Directory === */
+    .directory {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 8px var(--pad-x) 64px;
+    }
+
+    .controls-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .card-arrow i {
-      width: 18px !important;
-      height: 18px !important;
-      color: #b0b3c5 !important;
-      stroke-width: 2 !important;
-      transition: all 0.2s ease;
-    }
-
-    .lesson-card:hover .card-arrow {
-      background: #7132f5;
-    }
-
-    .lesson-card:hover .card-arrow i {
-      color: white !important;
-    }
-
-    /* === Coming Soon Card === */
-    .coming-soon {
-      border: 2px dashed #dedee5;
-      background: #fafafe;
-    }
-
-    .coming-soon .card-gradient {
-      background: #e8e8f0;
-      animation: none;
-    }
-
-    .coming-soon .card-number {
-      color: #b0b3c5;
-    }
-
-    .coming-soon .card-lesson-title {
-      color: #b0b3c5;
-    }
-
-    .coming-soon .card-desc {
-      color: #c8c9d5;
-    }
-
-    .coming-soon:hover {
-      transform: none;
-      box-shadow: none;
-      border-color: #dedee5;
-    }
-
-    .coming-soon .card-arrow {
-      background: transparent;
-    }
-
-    .coming-soon .card-arrow i {
-      color: #dedee5 !important;
-    }
-
-    .coming-soon:hover .card-arrow {
-      background: transparent;
-    }
-
-    .coming-soon:hover .card-arrow i {
-      color: #dedee5 !important;
-    }
-
-    /* === Filter Bar === */
-    .filter-bar {
+    .filter-group {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 28px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .filter-btn {
       appearance: none;
       font-family: inherit;
-      padding: 9px 18px;
-      border-radius: 100px;
-      border: 1px solid #e4e4ee;
-      background: white;
-      color: #55586e;
-      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
     }
 
     .filter-btn:hover {
-      border-color: #7132f5;
-      color: #7132f5;
-      background: #f9f6ff;
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+      background-color: var(--bg-soft);
     }
 
     .filter-btn[aria-pressed="true"] {
-      background: #7132f5;
-      border-color: #7132f5;
-      color: #ffffff;
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: var(--bg-canvas);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: min(300px, 100%);
+      flex: 0 1 300px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      caret-color: var(--accent-crust);
+      transition: border-color 0.18s var(--ease-out);
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--ink-primary);
+      font-size: 0.875rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.is-visible {
+      display: inline-flex;
+    }
+
+    .result-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* === Photo-First Editorial Lesson Grid === */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lesson-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s var(--ease-out), transform 0.22s var(--ease-out);
+    }
+
+    .lesson-card:hover {
+      border-color: var(--accent-crust);
+      transform: translateY(-3px);
     }
 
     .lesson-card.is-hidden {
       display: none;
     }
 
-    .card-top-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-right: 44px;
+    .card-thumb {
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-soft);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .card-top-meta .card-number {
-      margin-bottom: 0;
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .lesson-card:hover .card-thumb img {
+      transform: scale(1.03);
+    }
+
+    .card-body {
+      padding: 18px 20px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-crust);
+      font-variant-numeric: tabular-nums;
     }
 
     .card-tag {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 600;
       padding: 2px 9px;
-      border-radius: 99px;
-      background: #f4f0ff;
-      color: #6228d8;
-      letter-spacing: -0.01em;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-soft);
+      color: var(--ink-secondary);
     }
 
-    .card-tag.tag-new {
-      background: #fef3e6;
-      color: #b5540c;
+    .card-tag--new {
+      background-color: var(--accent-sage-soft);
+      color: var(--accent-sage);
     }
 
-    /* === Custom Menu Catalog Section === */
-    .catalog-wrap {
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto 40px;
-      padding: 0 80px;
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
     }
 
-    .catalog-box {
-      background: white;
-      border: 1px solid #e6e3f2;
-      border-radius: 20px;
-      padding: 32px 36px;
+    .card-desc {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+      margin-bottom: 16px;
+      flex: 1;
     }
 
-    .catalog-head {
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-meta-specs {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-meta-item svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2;
+      color: var(--ink-muted);
+    }
+
+    .card-open-hint {
+      color: var(--accent-crust);
+      font-weight: 700;
+    }
+
+    /* Empty Search State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    .empty-state h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* === Flat Section Bands (No Nested Cards) === */
+    .band {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 40px var(--pad-x);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .band-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 22px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #f0eef7;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
 
-    .catalog-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #101114;
-      letter-spacing: -0.02em;
+    .band-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      letter-spacing: -0.025em;
     }
 
-    .catalog-sub {
-      font-size: 13.5px;
-      color: #686b82;
+    .band-sub {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
     }
 
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .catalog-col {
-      background: #faf9fd;
-      border: 1px solid #ece9f6;
-      border-radius: 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
       padding: 18px 20px;
     }
 
     .catalog-col h3 {
-      font-size: 14px;
+      font-size: 0.9375rem;
       font-weight: 700;
-      color: #5d25d1;
+      color: var(--accent-crust);
       margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .catalog-col ul {
@@ -708,36 +831,29 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 13.5px;
-      color: #45485c;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
       line-height: 1.5;
     }
 
-    /* === FAQ Section (SEO & Inquiry Guide) === */
-    .faq-wrap {
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto 72px;
-      padding: 0 80px;
-    }
-
-    .faq-list {
+    .faq-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
     }
 
     .faq-item {
-      background: #faf9fd;
-      border: 1px solid #ece9f6;
-      border-radius: 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
       padding: 16px 20px;
     }
 
     .faq-item summary {
-      font-size: 14.5px;
+      font-size: 0.9375rem;
       font-weight: 700;
-      color: #101114;
+      color: var(--ink-primary);
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -753,9 +869,9 @@
 
     .faq-item summary::after {
       content: '+';
-      font-size: 18px;
+      font-size: 1.15rem;
       font-weight: 700;
-      color: #7132f5;
+      color: var(--accent-crust);
       flex-shrink: 0;
     }
 
@@ -766,32 +882,29 @@
     .faq-item p {
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px solid #ece9f6;
-      font-size: 13.5px;
-      color: #4b4d5f;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
       line-height: 1.65;
-      word-break: keep-all;
     }
 
     /* === Footer === */
     .footer {
-      max-width: 1280px;
-      width: 100%;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 40px 80px;
+      padding: 32px var(--pad-x) 48px;
+      border-top: 1px solid var(--border-hairline);
       text-align: center;
-      border-top: 1px solid #e8e8f0;
     }
 
-    .footer p {
-      font-size: 13px;
-      color: #9497a9;
-      line-height: 1.8;
+    .footer-brand {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      line-height: 1.7;
     }
 
-    .footer .instructor {
-      font-weight: 600;
-      color: #686b82;
+    .footer-brand strong {
+      color: var(--ink-primary);
     }
 
     .footer-links {
@@ -800,617 +913,570 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 16px;
-      font-size: 12.5px;
+      font-size: 0.85rem;
     }
 
     .footer-links a {
-      color: #686b82;
+      color: var(--ink-secondary);
       text-decoration: none;
-      font-weight: 500;
-    }
-
-    .footer-links a:hover {
-      color: #7132f5;
-      text-decoration: underline;
-    }
-
-    .footer-copyright {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid #ececf3;
-      font-size: 12px;
-      color: #7d8094;
-      line-height: 1.7;
-      word-break: keep-all;
-    }
-
-    .footer-copyright strong {
-      color: #55586e;
       font-weight: 600;
     }
 
-    /* === Responsive Breakpoints (Google & Naver Mobile-First Indexing) === */
-    @media (max-width: 1024px) {
-      .hero,
-      .stats-bar,
-      .resume-banner-wrap,
-      .lessons-container,
-      .catalog-wrap,
-      .faq-wrap,
-      .footer {
-        padding-left: 32px;
-        padding-right: 32px;
-      }
+    .footer-links a:hover {
+      color: var(--accent-crust);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
+    .footer-copyright {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    .footer-copyright strong {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    /* === Responsive Breakpoints === */
+    @media (max-width: 1024px) {
       .lessons-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .catalog-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .resume-banner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .resume-banner-actions {
-        flex-wrap: wrap;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 680px) {
-      .hero {
-        padding: 36px 20px 14px;
+    @media (max-width: 720px) {
+      .topbar-inner {
+        gap: 8px;
       }
 
-      .hero h1 {
-        font-size: clamp(32px, 8.6vw, 44px);
+      .topbar-sub {
+        display: none;
       }
 
-      .hero p {
-        font-size: 15px;
+      .topbar-link {
+        padding: 7px 9px;
       }
 
-      .stats-bar,
-      .resume-banner-wrap,
-      .lessons-container,
-      .catalog-wrap,
-      .faq-wrap,
-      .footer {
-        padding-left: 20px;
-        padding-right: 20px;
+      .topbar-link span {
+        display: none;
       }
 
-      .resume-banner {
-        padding: 20px;
+      .topbar-link--accent span {
+        display: inline;
       }
 
-      .resume-banner-left {
+      .result-hint {
+        display: none;
+      }
+
+      .controls-bar {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
+        align-items: stretch;
+      }
+
+      .search-box {
+        width: 100%;
+        flex-basis: auto;
       }
 
       .lessons-grid,
       .catalog-grid,
-      .faq-list {
+      .faq-grid {
         grid-template-columns: 1fr;
       }
 
-      .catalog-box {
-        padding: 22px 20px;
+      .instructor-identity {
+        flex: 1 1 100%;
       }
 
-      .catalog-head {
-        flex-direction: column;
-        gap: 6px;
+      .instructor-actions {
+        width: 100%;
+      }
+
+      .instructor-actions .btn {
+        flex: 1 1 calc(50% - 4px);
+        justify-content: center;
+        white-space: nowrap;
+        font-size: 0.8125rem;
+        padding: 9px 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#lessons">레슨 목록으로 건너뛰기</a>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <h1><span class="brand-r" title="Lilac이 아닌 나만의 시그니처, Railac">R</span><span class="brand-accent">ailac의</span> 맛있는 자료 홈</h1>
-    <p>라일락의 작업실 · 한혜숙 제과제빵·천연발효빵 전문 강사의 유기농 베이킹·요리 출강 프로그램.<br>경기 하남·서울·수도권 학교·학부모·복지관 교육자료를 한눈에 확인하세요.</p>
-  </header>
-
-  <!-- Stats -->
-  <div class="stats-bar">
-    <div class="stat-chip">
-      <i data-lucide="book-open"></i>
-      총 13개 교육자료
+  <!-- Single-Source Sticky Top Navigation -->
+  <nav class="topbar" aria-label="주요 메뉴">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="#top">
+        <span class="topbar-mark" aria-hidden="true">R</span>
+        <span>라일락의 작업실 <span class="topbar-sub">· 한혜숙 강사</span></span>
+      </a>
+      <div class="topbar-nav">
+        <a class="topbar-link" href="card/profile.html" id="mobile-profile-link" aria-label="모바일 프로필">
+          <i data-lucide="smartphone"></i>
+          <span>모바일 프로필</span>
+        </a>
+        <a class="topbar-link" href="card/business_card.html" id="business-card-link" aria-label="디지털 명함">
+          <i data-lucide="credit-card"></i>
+          <span>디지털 명함</span>
+        </a>
+        <a class="topbar-link topbar-link--accent" href="mailto:railac73@gmail.com" id="contact-nav-link">
+          <i data-lucide="mail"></i>
+          <span>출강 문의</span>
+        </a>
+      </div>
     </div>
-    <a class="stat-chip stat-chip-link" href="resume/instructor_resume.html">
-      <i data-lucide="user"></i>
-      강사: 한혜숙
-    </a>
-    <div class="stat-chip">
-      <i data-lucide="cake-slice"></i>
-      베이킹 · 요리 · 수제청
-    </div>
-    <a class="stat-chip stat-chip-link" href="card/profile.html">
-      <i data-lucide="smartphone"></i>
-      모바일 프로필
-    </a>
-    <a class="stat-chip stat-chip-link" href="card/business_card.html">
-      <i data-lucide="credit-card"></i>
-      디지털 명함
-    </a>
-  </div>
+  </nav>
 
-  <!-- Instructor Resume Banner -->
-  <section class="resume-banner-wrap" aria-label="강사 이력서">
-    <div class="resume-banner">
-      <div class="resume-banner-left">
-        <img class="resume-avatar" src="resume/images/instructor.png" alt="한혜숙 강사 프로필">
-        <div>
-          <div class="resume-badge">
-            <i data-lucide="award"></i>
-            INSTRUCTOR RESUME · A4
-          </div>
-          <h2 class="resume-banner-title">한혜숙 강사 이력서 &amp; 커리큘럼 안내서</h2>
-          <p class="resume-banner-desc">라일락의 작업실 대표 · 2023~2026 초·중·고·복지관 출강 이력, 국가공인 제빵기능사·천연발효빵 마스터 자격 및 대표 13개 레슨 포트폴리오</p>
+  <!-- Hero + Compact Instructor Strip -->
+  <header class="hero" id="top">
+    <div class="hero-top">
+      <div class="hero-title-group">
+        <h1><span class="brand-r" title="Lilac이 아닌 나만의 시그니처, Railac">R</span><span class="brand-accent">ailac의</span> 맛있는 자료 홈</h1>
+        <p class="hero-lead">유기농 밀가루·100% 우유버터·천연발효로 진행하는 베이킹·요리 출강 커리큘럼. 경기 하남·서울·수도권 학교·학부모·복지관 13개 교육자료를 바로 열어보세요.</p>
+      </div>
+    </div>
+
+    <section class="instructor-strip" aria-label="강사 소개 및 이력서 바로가기">
+      <div class="instructor-identity">
+        <img class="instructor-avatar" src="resume/images/instructor.png" width="52" height="52" alt="라일락의 작업실 한혜숙 강사 프로필 사진">
+        <div class="instructor-copy">
+          <h2>한혜숙 강사 · 라일락의 작업실 대표</h2>
+          <p>국가공인 제빵기능사 · 천연발효빵 마스터 · 2023~2026 초·중·고·복지관 출강</p>
         </div>
       </div>
-      <div class="resume-banner-actions">
-        <a class="resume-btn resume-btn-primary" href="resume/instructor_resume.html" id="resume-view">
+      <div class="instructor-actions">
+        <a class="btn btn-primary" href="resume/instructor_resume.html" id="resume-view">
           <i data-lucide="file-text"></i>
-          A4 이력서
+          A4 이력서 보기
         </a>
-        <a class="resume-btn resume-btn-secondary" href="resume/강사_이력서_한혜숙_A4.pdf" target="_blank" rel="noopener" id="resume-pdf">
+        <a class="btn btn-secondary" href="resume/강사_이력서_한혜숙_A4.pdf" target="_blank" rel="noopener" id="resume-pdf">
           <i data-lucide="download"></i>
-          PDF
-        </a>
-        <a class="resume-btn resume-btn-secondary" href="card/profile.html" id="mobile-profile-link">
-          <i data-lucide="smartphone"></i>
-          모바일 프로필
-        </a>
-        <a class="resume-btn resume-btn-secondary" href="card/business_card.html" id="business-card-link">
-          <i data-lucide="credit-card"></i>
-          디지털 명함
+          PDF 다운로드
         </a>
       </div>
-    </div>
-  </section>
+    </section>
+  </header>
 
-  <!-- Lesson Cards -->
-  <main class="lessons-container">
-    <div class="filter-bar" role="group" aria-label="교육자료 카테고리 필터">
-      <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">전체 (13)</button>
-      <button type="button" class="filter-btn" data-cat="baking" aria-pressed="false">구움과자 · 케이크 (7)</button>
-      <button type="button" class="filter-btn" data-cat="bread" aria-pressed="false">발효빵 · 샌드위치 (4)</button>
-      <button type="button" class="filter-btn" data-cat="cooking" aria-pressed="false">요리 · 수제청 (2)</button>
+  <!-- Main Directory: Category Filter + Live Search + 13 Photo Cards -->
+  <main class="directory" id="lessons">
+    <div class="controls-bar">
+      <div class="filter-group" role="group" aria-label="교육자료 카테고리 필터">
+        <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">전체 13</button>
+        <button type="button" class="filter-btn" data-cat="baking" aria-pressed="false">구움과자 · 케이크 7</button>
+        <button type="button" class="filter-btn" data-cat="bread" aria-pressed="false">발효빵 · 샌드위치 4</button>
+        <button type="button" class="filter-btn" data-cat="cooking" aria-pressed="false">요리 · 수제청 2</button>
+      </div>
+
+      <div class="search-box">
+        <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+        <input type="search" id="lesson-search" class="search-input" placeholder="메뉴·재료·대상 검색" aria-label="레슨 검색">
+        <button type="button" id="search-clear" class="search-clear" aria-label="검색어 지우기">&times;</button>
+      </div>
     </div>
 
-    <div class="lessons-grid">
+    <div class="result-meta" aria-live="polite">
+      <span id="result-count">총 13개 레슨 표시 중</span>
+      <span class="result-hint">카드를 클릭하면 강의 슬라이드로 이동합니다</span>
+    </div>
+
+    <div class="lessons-grid" id="lessons-grid">
 
       <!-- 01. 곰돌이 마들렌 -->
       <a class="lesson-card" href="lessons/01_곰돌이_마들렌/slides.html" id="lesson-01" data-cat="baking">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/01_곰돌이_마들렌/images/image12.png" alt="초코펜으로 표정을 그린 귀여운 곰돌이 마들렌 완성 사진" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 01</div>
+          <div class="card-top">
+            <span class="card-num">LESSON 01</span>
             <span class="card-tag">전 연령·복지관</span>
           </div>
-          <h2 class="card-lesson-title">곰돌이 마들렌<br>만들기</h2>
+          <h2 class="card-title">곰돌이 마들렌 만들기</h2>
           <p class="card-desc">우유버터, 비정제 원당, 유기농 박력분, 무항생제 달걀로 만드는 귀여운 곰돌이 모양 마들렌</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              13 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 13 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 120~180분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              120~180분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 02. 감자샐러드 샌드위치 -->
       <a class="lesson-card" href="lessons/02_감자샐러드_샌드위치/slides.html" id="lesson-02" data-cat="bread">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/02_감자샐러드_샌드위치/images/slide_img_02.webp" alt="직접 만든 유기농 식빵에 감자샐러드를 채운 샌드위치 완성 사진" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 02</div>
+          <div class="card-top">
+            <span class="card-num">LESSON 02</span>
             <span class="card-tag">시니어·복지관</span>
           </div>
-          <h2 class="card-lesson-title">감자샐러드<br>샌드위치 만들기</h2>
+          <h2 class="card-title">감자샐러드 샌드위치 만들기</h2>
           <p class="card-desc">직접 만든 유기농 식빵, 풀리쉬 사전반죽, 고소한 우유 삶은 감자와 달걀로 속을 꽉 채운 샌드위치</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              11 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 11 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 약 120분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              약 120분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 03. 오픈 단팥빵 -->
       <a class="lesson-card" href="lessons/03_오픈 단팥빵/slides.html" id="lesson-03" data-cat="bread">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/03_오픈 단팥빵/images/image1.png" alt="수제 모닝빵과 통팥 앙금으로 만든 오픈 단팥빵 완성 사진" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 03</div>
+          <div class="card-top">
+            <span class="card-num">LESSON 03</span>
             <span class="card-tag">시니어·초등</span>
           </div>
-          <h2 class="card-lesson-title">오픈 단팥빵<br>만들기</h2>
+          <h2 class="card-title">오픈 단팥빵 만들기</h2>
           <p class="card-desc">직접 만든 모닝빵과 달달한 통팥을 이용해 만드는 귀엽고 맛있는 오픈 단팥빵</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              6 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 6 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 약 60분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              약 60분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 04. 보우짱 크럼블 머핀 -->
       <a class="lesson-card" href="lessons/04_보우짱_크럼블_머핀/slides.html" id="lesson-04" data-cat="baking">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/04_보우짱_크럼블_머핀/images/pumpkin_muffin_hero.png" alt="제주 보우짱 단호박과 바삭한 소보로 크럼블이 올라간 수제 머핀" loading="lazy" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 04</div>
+          <div class="card-top">
+            <span class="card-num">LESSON 04</span>
             <span class="card-tag">학부모·성인</span>
           </div>
-          <h2 class="card-lesson-title">보우짱 크럼블 머핀<br>만들기</h2>
+          <h2 class="card-title">보우짱 크럼블 머핀 만들기</h2>
           <p class="card-desc">달콤하고 포슬포슬한 보우짱(미니 단호박)과 고소 바삭한 소보로 크럼블이 듬뿍 올라간 영양 머핀</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              12 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 12 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 120~180분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              120~180분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 05. 청귤청 -->
       <a class="lesson-card" href="lessons/05_청귤청/slides.html" id="lesson-05" data-cat="cooking">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/05_청귤청/images/cheongyul_hero_v2.jpg" alt="제주 무농약 청귤과 비정제 원당으로 담근 수제 청귤청" loading="lazy" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 05</div>
+          <div class="card-top">
+            <span class="card-num">LESSON 05</span>
             <span class="card-tag">계절 특강</span>
           </div>
-          <h2 class="card-lesson-title">청귤청<br>만들기</h2>
+          <h2 class="card-title">청귤청 만들기</h2>
           <p class="card-desc">제주 무농약 청귤과 사탕수수 즙으로 만든 비정제 원당으로 만드는 건강하고 상큼한 수제 청귤청</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              12 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 12 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 120~180분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              120~180분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 06. 고구마 크럼블 머핀 -->
       <a class="lesson-card" href="lessons/06_고구마_크럼블 머핀/slides.html" id="lesson-06" data-cat="baking">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/06_고구마_크럼블 머핀/images/sweet_potato_muffin_hero.png" alt="찐고구마와 바삭한 소보로 크럼블을 올린 수제 고구마 머핀" loading="lazy" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 06</div>
+          <div class="card-top">
+            <span class="card-num">LESSON 06</span>
             <span class="card-tag">진로·생태 · 영상</span>
           </div>
-          <h2 class="card-lesson-title">고구마 크럼블 머핀<br>만들기</h2>
+          <h2 class="card-title">고구마 크럼블 머핀 만들기</h2>
           <p class="card-desc">달콤하고 영양 가득한 찐고구마와 바삭 고소한 소보로 크럼블 머핀 · 시판 빵 성분 비교 &amp; 시연 영상 연동</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              20 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 20 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 120~180분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              120~180분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 07. 유기농 식빵 & 소보로빵 -->
       <a class="lesson-card" href="lessons/07_유기농_식빵_소보로빵/slides.html" id="lesson-07" data-cat="bread">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/07_유기농_식빵_소보로빵/images/organic_bread_soboro.jpg" alt="풀리쉬 사전반죽으로 구워낸 유기농 식빵과 바삭한 소보로빵" loading="lazy" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 07</div>
+          <div class="card-top">
+            <span class="card-num">LESSON 07</span>
             <span class="card-tag">학부모 심화</span>
           </div>
-          <h2 class="card-lesson-title">유기농 식빵 &amp;<br>소보로빵 만들기</h2>
+          <h2 class="card-title">유기농 식빵 &amp; 소보로빵 만들기</h2>
           <p class="card-desc">유기농 강력분, T65, 풀리쉬 사전반죽으로 화이트리에보다 맛있고 소화가 잘 되는 수제 식빵과 바삭한 소보로빵 (하남경영고 학부모 특강)</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              20 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 20 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 180~240분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              180~240분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 08. 곰돌이 마들렌 케이크 -->
       <a class="lesson-card" href="lessons/08_곰돌이_마들렌_케이크/slides.html" id="lesson-08" data-cat="baking">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/08_곰돌이_마들렌_케이크/images/sample_cake.jpg" alt="투명 무스띠와 핑크 리본, 고깔모자 토퍼로 완성한 곰돌이 마들렌 케이크" loading="lazy" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 08</div>
+          <div class="card-top">
+            <span class="card-num">LESSON 08</span>
             <span class="card-tag">초등·학부모</span>
           </div>
-          <h2 class="card-lesson-title">귀여운 곰돌이<br>마들렌 케이크</h2>
+          <h2 class="card-title">귀여운 곰돌이 마들렌 케이크</h2>
           <p class="card-desc">은은한 커피향 곰돌이 마들렌에 초코펜으로 예쁜 표정을 그리고 무스띠 틀과 토퍼로 완성하는 나만의 마들렌 케이크 (산곡초등학교 특강)</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              19 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 19 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 120~180분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              120~180분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 09. 사과 감자샐러드 샌드위치 -->
       <a class="lesson-card" href="lessons/09_사과_감자샐러드_샌드위치/slides.html" id="lesson-09" data-cat="bread">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/09_사과_감자샐러드_샌드위치/images/cover_apple_sandwich.jpg" alt="유기농 식빵에 아삭한 사과 감자샐러드를 도톰하게 채운 샌드위치" loading="lazy" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 09</div>
+          <div class="card-top">
+            <span class="card-num">LESSON 09</span>
             <span class="card-tag">학부모 연수</span>
           </div>
-          <h2 class="card-lesson-title">사과 감자샐러드<br>샌드위치 만들기</h2>
+          <h2 class="card-title">사과 감자샐러드 샌드위치 만들기</h2>
           <p class="card-desc">직접 만든 유기농 식빵, 풀리쉬 사전반죽, 우유에 삶은 감자·달걀에 아삭하고 상큼한 사과를 더한 샌드위치</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              11 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 11 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 약 120분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              약 120분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 10. 모카 파운드 케이크 -->
       <a class="lesson-card" href="lessons/10_모카_파운드_케이크/slides.html" id="lesson-10" data-cat="baking">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/10_모카_파운드_케이크/images/mocha_pound_hero.jpg" alt="아몬드 슬라이스를 올려 노릇하게 구운 모카 파운드 케이크" loading="lazy" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 10</div>
-            <span class="card-tag tag-new">NEW · 학부모 인기</span>
+          <div class="card-top">
+            <span class="card-num">LESSON 10</span>
+            <span class="card-tag card-tag--new">NEW · 학부모 인기</span>
           </div>
-          <h2 class="card-lesson-title">모카 파운드 케이크<br>만들기</h2>
+          <h2 class="card-title">모카 파운드 케이크 만들기</h2>
           <p class="card-desc">100% 우유 발효버터와 비정제 원당, 은은한 커피 향으로 굽는 정통 크림법 파운드 케이크 (시판 3사 성분표 비교 포함 · 플레인 겸용)</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              12 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 12 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 120~180분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              120~180분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 11. 누구나 라자냐 & 그리스식 샐러드 -->
       <a class="lesson-card" href="lessons/11_누구나_라자냐_그리스식_샐러드/slides.html" id="lesson-11" data-cat="cooking">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/11_누구나_라자냐_그리스식_샐러드/images/lasagna_salad_hero.jpg" alt="오븐에 구운 미트 라자냐와 수제 리코타 치즈 그리스식 샐러드" loading="lazy" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 11</div>
-            <span class="card-tag tag-new">NEW · 쿠킹 클래스</span>
+          <div class="card-top">
+            <span class="card-num">LESSON 11</span>
+            <span class="card-tag card-tag--new">NEW · 쿠킹 클래스</span>
           </div>
-          <h2 class="card-lesson-title">누구나 라자냐 &amp;<br>그리스식 샐러드</h2>
+          <h2 class="card-title">누구나 라자냐 &amp; 그리스식 샐러드</h2>
           <p class="card-desc">대파기름으로 잡내를 잡은 진한 미트 라자냐와 직접 만드는 수제 리코타 치즈·파르펠레 그리스식 샐러드 홈파티 요리</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              10 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 10 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 120~180분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              120~180분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 12. 오트밀 초코칩 쿠키 -->
       <a class="lesson-card" href="lessons/12_오트밀_초코칩_쿠키/slides.html" id="lesson-12" data-cat="baking">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/12_오트밀_초코칩_쿠키/images/oatmeal_cookie_hero.jpg" alt="크리스피 오트밀과 벨기에 초코칩, 호두가 어우러진 수제 쿠키" loading="lazy" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 12</div>
-            <span class="card-tag tag-new">NEW · 학부모·가족</span>
+          <div class="card-top">
+            <span class="card-num">LESSON 12</span>
+            <span class="card-tag card-tag--new">NEW · 학부모·가족</span>
           </div>
-          <h2 class="card-lesson-title">오트밀 초코칩 쿠키<br>만들기</h2>
+          <h2 class="card-title">오트밀 초코칩 쿠키 만들기</h2>
           <p class="card-desc">크리스피 오트밀, 벨기에 다크 초코칩, 로스팅 호두를 듬뿍 넣고 30분 냉장 휴지로 바삭하게 구워내는 수제 아메리칸 쿠키</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              10 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 10 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 120~180분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              120~180분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
       <!-- 13. 촉촉한 초코 머핀 -->
       <a class="lesson-card" href="lessons/13_초코_머핀/slides.html" id="lesson-13" data-cat="baking">
-        <div class="card-gradient"></div>
+        <div class="card-thumb">
+          <img src="lessons/13_초코_머핀/images/choco_muffin_hero.jpg" alt="무가당 코코아와 벨기에 초코칩이 듬뿍 들어간 촉촉한 초코 머핀" loading="lazy" decoding="async">
+        </div>
         <div class="card-body">
-          <div class="card-top-meta">
-            <div class="card-number">Lesson 13</div>
-            <span class="card-tag tag-new">NEW · 초등·학부모</span>
+          <div class="card-top">
+            <span class="card-num">LESSON 13</span>
+            <span class="card-tag card-tag--new">NEW · 초등·학부모</span>
           </div>
-          <h2 class="card-lesson-title">촉촉한 초코 머핀<br>만들기</h2>
+          <h2 class="card-title">촉촉한 초코 머핀 만들기</h2>
           <p class="card-desc">우유 발효버터, 유기농 박력분, 무가당 코코아 파우더와 벨기에 초코칩으로 우리 가족이 안심하고 즐기는 기본 초코 머핀</p>
           <div class="card-meta">
-            <span class="card-meta-item">
-              <i data-lucide="layers"></i>
-              10 슬라이드
+            <span class="card-meta-specs">
+              <span class="card-meta-item"><i data-lucide="layers"></i> 10 슬라이드</span>
+              <span class="card-meta-item"><i data-lucide="clock"></i> 120~180분</span>
             </span>
-            <span class="card-meta-item">
-              <i data-lucide="clock"></i>
-              120~180분
-            </span>
+            <span class="card-open-hint">열기</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i data-lucide="arrow-right"></i>
         </div>
       </a>
 
     </div>
+
+    <div class="empty-state" id="empty-state" role="status">
+      <h3>조건에 맞는 레슨이 없습니다</h3>
+      <p>다른 검색어를 입력하거나 전체 카테고리 보기로 초기화해 보세요.</p>
+      <button type="button" class="btn btn-secondary" id="reset-filters-btn">전체 13개 레슨 보기</button>
+    </div>
   </main>
 
-  <!-- Custom Menu Catalog -->
-  <section class="catalog-wrap" aria-label="맞춤 개설 가능 보유 레시피 카탈로그">
-    <div class="catalog-box">
-      <div class="catalog-head">
-        <h2 class="catalog-title">맞춤 개설 가능 보유 레시피 카탈로그</h2>
-        <span class="catalog-sub">대상·계절·예산에 맞춰 추가 개설 가능한 라일락의 작업실 보유 레시피</span>
+  <!-- Custom Menu Catalog (Flat, No Nested Card Wrapper) -->
+  <section class="band" aria-label="맞춤 개설 가능 보유 레시피 카탈로그">
+    <div class="band-head">
+      <h2 class="band-title">맞춤 개설 가능 보유 레시피</h2>
+      <span class="band-sub">대상·계절·예산에 맞춰 추가 개설 가능한 라일락의 작업실 보유 레시피</span>
+    </div>
+    <div class="catalog-grid">
+      <div class="catalog-col">
+        <h3>시즌 · 디자인 케이크</h3>
+        <ul>
+          <li>크리스마스 과일 케이크</li>
+          <li>청귤 버터 케이크 (레몬 아이싱)</li>
+          <li>생화 케이크 디자인</li>
+          <li>촉촉한 수제 쉬폰 케이크</li>
+        </ul>
       </div>
-      <div class="catalog-grid">
-        <div class="catalog-col">
-          <h3>시즌 · 디자인 케이크</h3>
-          <ul>
-            <li>• 크리스마스 과일 케이크</li>
-            <li>• 청귤 버터 케이크 (레몬 아이싱)</li>
-            <li>• 생화 케이크 디자인</li>
-            <li>• 촉촉한 수제 쉬폰 케이크</li>
-          </ul>
-        </div>
-        <div class="catalog-col">
-          <h3>천연발효 · 하드 계열 빵</h3>
-          <ul>
-            <li>• 풀먼 식빵 (플레인·통밀·분말)</li>
-            <li>• 프랑스식 바게트</li>
-            <li>• 레즌누아 (무화과·호두)</li>
-            <li>• 아토피 환아용 무첨가 찐빵</li>
-          </ul>
-        </div>
-        <div class="catalog-col">
-          <h3>쿠키 · 머핀 · 파이류</h3>
-          <ul>
-            <li>• 단짠단짠 콘 쿠키 · 휘낭시에</li>
-            <li>• 뉴욕 · 말차 르뱅 쿠키</li>
-            <li>• 제주 당근 머핀 · 모카 마들렌</li>
-            <li>• 수제 호두 파이 · 호박 파이</li>
-          </ul>
-        </div>
-        <div class="catalog-col">
-          <h3>초등 돌봄 · 쿠킹 클래스</h3>
-          <ul>
-            <li>• 유기농 식빵 피자 (자연치즈)</li>
-            <li>• 수제 리코타 치즈 샐러드</li>
-            <li>• 출판의 날·행사 대량 답례품</li>
-            <li>• 시판 빵 식품성분표 탐구</li>
-          </ul>
-        </div>
+      <div class="catalog-col">
+        <h3>천연발효 · 하드 계열 빵</h3>
+        <ul>
+          <li>풀먼 식빵 (플레인·통밀·분말)</li>
+          <li>프랑스식 바게트</li>
+          <li>레즌누아 (무화과·호두)</li>
+          <li>아토피 환아용 무첨가 찐빵</li>
+        </ul>
+      </div>
+      <div class="catalog-col">
+        <h3>쿠키 · 머핀 · 파이류</h3>
+        <ul>
+          <li>단짠단짠 콘 쿠키 · 휘낭시에</li>
+          <li>뉴욕 · 말차 르뱅 쿠키</li>
+          <li>제주 당근 머핀 · 모카 마들렌</li>
+          <li>수제 호두 파이 · 호박 파이</li>
+        </ul>
+      </div>
+      <div class="catalog-col">
+        <h3>초등 돌봄 · 쿠킹 클래스</h3>
+        <ul>
+          <li>유기농 식빵 피자 (자연치즈)</li>
+          <li>수제 리코타 치즈 샐러드</li>
+          <li>출판의 날·행사 대량 답례품</li>
+          <li>시판 빵 식품성분표 탐구</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- FAQ Section (Visible content matching FAQPage JSON-LD) -->
-  <section class="faq-wrap" aria-label="출강 안내 및 자주 묻는 질문">
-    <div class="catalog-box">
-      <div class="catalog-head">
-        <h2 class="catalog-title">출강 안내 및 자주 묻는 질문</h2>
-        <span class="catalog-sub">경기 하남 · 서울 · 수도권 학교 · 학부모 · 복지관 맞춤형 출강</span>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>라일락의 작업실 베이킹·요리 출강 가능 지역과 대상은 어떻게 되나요?</summary>
-          <p>경기 하남시를 중심으로 서울 및 수도권 전역 출강이 가능합니다. 초·중·고등학교 학생 진로·생태체험, 학부모 교육 특강, 노인종합복지관 시니어 베이킹 및 기관 맞춤형 원데이 클래스를 운영합니다.</p>
-        </details>
-        <details class="faq-item" open>
-          <summary>라일락의 작업실 베이킹 수업은 어떤 재료를 사용하나요?</summary>
-          <p>가공버터·마가린·쇼트닝·화학 유화제·합성향료를 배제하고, 유기농 밀가루, 100% 우유버터, 비정제 원당, 무항생제 달걀, 천연발효 사전반죽(풀리쉬) 등 정직한 원재료만을 사용해 아이부터 어르신까지 속이 편안한 빵을 만듭니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>13개 대표 커리큘럼 외에 계절·예산에 맞춘 맞춤 메뉴 개설도 가능한가요?</summary>
-          <p>네, 가능합니다. 크리스마스 과일 케이크, 청귤 버터 케이크, 풀먼 식빵, 바게트, 레즌누아, 르뱅 쿠키, 호두·호박 파이, 식빵 피자 등 보유 레시피를 대상 연령과 시간·예산에 맞춰 유연하게 구성해 드립니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>출강 문의 및 강사 이력서 확인은 어디서 할 수 있나요?</summary>
-          <p>페이지 상단의 A4 강사 이력서(PDF 포함)와 모바일 프로필에서 2023~2026 출강 실적과 자격을 바로 확인하실 수 있으며, 이메일(railac73@gmail.com)로 출강 일정과 커리큘럼 상담이 가능합니다.</p>
-        </details>
-      </div>
+  <!-- FAQ Section (Flat, Matches FAQPage JSON-LD) -->
+  <section class="band" aria-label="출강 안내 및 자주 묻는 질문">
+    <div class="band-head">
+      <h2 class="band-title">출강 안내 및 자주 묻는 질문</h2>
+      <span class="band-sub">경기 하남 · 서울 · 수도권 학교 · 학부모 · 복지관 맞춤형 출강</span>
+    </div>
+    <div class="faq-grid">
+      <details class="faq-item">
+        <summary>라일락의 작업실 베이킹·요리 출강 가능 지역과 대상은 어떻게 되나요?</summary>
+        <p>경기 하남시를 중심으로 서울 및 수도권 전역 출강이 가능합니다. 초·중·고등학교 학생 진로·생태체험, 학부모 교육 특강, 노인종합복지관 시니어 베이킹 및 기관 맞춤형 원데이 클래스를 운영합니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>라일락의 작업실 베이킹 수업은 어떤 재료를 사용하나요?</summary>
+        <p>가공버터·마가린·쇼트닝·화학 유화제·합성향료를 배제하고, 유기농 밀가루, 100% 우유버터, 비정제 원당, 무항생제 달걀, 천연발효 사전반죽(풀리쉬) 등 정직한 원재료만을 사용해 아이부터 어르신까지 속이 편안한 빵을 만듭니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>13개 대표 커리큘럼 외에 계절·예산에 맞춘 맞춤 메뉴 개설도 가능한가요?</summary>
+        <p>네, 가능합니다. 크리스마스 과일 케이크, 청귤 버터 케이크, 풀먼 식빵, 바게트, 레즌누아, 르뱅 쿠키, 호두·호박 파이, 식빵 피자 등 보유 레시피를 대상 연령과 시간·예산에 맞춰 유연하게 구성해 드립니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>출강 문의 및 강사 이력서 확인은 어디서 할 수 있나요?</summary>
+        <p>페이지 상단의 A4 강사 이력서(PDF 포함)와 모바일 프로필에서 2023~2026 출강 실적과 자격을 바로 확인하실 수 있으며, 이메일(railac73@gmail.com)로 출강 일정과 커리큘럼 상담이 가능합니다.</p>
+      </details>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="footer">
-    <p>
-      <span class="instructor">라일락의 작업실</span> · 한혜숙 강사
-      · 제과제빵 · 천연 발효빵 · 케이크 디자인 · 경기 하남·서울·수도권 출강
+    <p class="footer-brand">
+      <strong>라일락의 작업실</strong> · 한혜숙 강사 · 제과제빵 · 천연 발효빵 · 케이크 디자인 · 경기 하남·서울·수도권 출강
     </p>
     <nav class="footer-links" aria-label="사이트 주요 링크">
       <a href="card/profile.html">모바일 프로필</a>
@@ -1430,15 +1496,55 @@
     (function () {
       const btns = Array.from(document.querySelectorAll('.filter-btn'));
       const cards = Array.from(document.querySelectorAll('.lesson-card'));
+      const searchInput = document.getElementById('lesson-search');
+      const clearBtn = document.getElementById('search-clear');
+      const countEl = document.getElementById('result-count');
+      const emptyEl = document.getElementById('empty-state');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      let activeCat = 'all';
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        clearBtn.classList.toggle('is-visible', q.length > 0);
+
+        let visible = 0;
+        cards.forEach(function (card) {
+          const catMatch = activeCat === 'all' || card.dataset.cat === activeCat;
+          const textMatch = !q || card.textContent.toLowerCase().includes(q);
+          const show = catMatch && textMatch;
+          card.classList.toggle('is-hidden', !show);
+          if (show) visible++;
+        });
+
+        countEl.textContent = q || activeCat !== 'all'
+          ? '조건에 맞는 ' + visible + '개 레슨 표시 중 (전체 ' + cards.length + '개)'
+          : '총 ' + cards.length + '개 레슨 표시 중';
+
+        emptyEl.classList.toggle('is-visible', visible === 0);
+      }
+
       btns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          const cat = btn.dataset.cat;
+          activeCat = btn.dataset.cat;
           btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-          cards.forEach(function (card) {
-            const match = cat === 'all' || card.dataset.cat === cat;
-            card.classList.toggle('is-hidden', !match);
-          });
+          applyFilters();
         });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        searchInput.focus();
+        applyFilters();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        activeCat = 'all';
+        searchInput.value = '';
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === 'all')); });
+        applyFilters();
       });
     })();
   </script>
