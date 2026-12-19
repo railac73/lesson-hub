@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script src="../../common/js/lesson-guard.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 · 실온 버터 크림화하기 — 모카 파운드 케이크 만들기</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../common/css/style_10.css">
+</head>
+<body class="standalone-slide">
+  <a class="skip-link" href="#main-slide">본문으로 건너뛰기</a>
+
+  <div class="slide-progress-track" role="progressbar" aria-label="강의 진행률" aria-valuemin="1" aria-valuemax="12" aria-valuenow="5">
+    <div class="slide-progress-fill" style="width: 41.67%;"></div>
+  </div>
+
+  <main id="main-slide" class="slide-shell">
+    <header class="slide-header">
+      <div class="slide-header-main">
+        <span class="slide-eyebrow"><span class="slide-eyebrow-dot" aria-hidden="true"></span>STEP 01 · 만드는 순서</span>
+        <h1 class="slide-title">실온 버터 크림화하기</h1>
+      </div>
+      <span class="slide-counter" aria-label="현재 슬라이드 5 / 전체 12">05 / 12</span>
+    </header>
+
+    <div class="slide-body layout-step">
+        <section class="content-panel" aria-label="1단계 작업 설명">
+          <div class="step-meta">
+            <span class="step-badge">STEP 01</span>
+            <span class="step-phase">크림화 공정</span>
+          </div>
+          <h2 class="step-heading">말랑한 실온 버터에 비정제 원당을 넣고 크림화합니다</h2>
+          <p class="step-desc">
+            손가락으로 눌렀을 때 부드럽게 들어가는 실온 버터를 먼저 풀어 마요네즈 질감으로 만듭니다. 이어 비정제 원당과 소금을 넣고 색이 뽀얗고 부드러워질 때까지 충분히 공기를 포집하며 섞어줍니다.
+          </p>
+          <aside class="tip-callout" aria-label="실패 방지 베이킹 팁">
+            <span class="tip-callout-label">실패 방지 포인트</span>
+            <p class="tip-callout-text">파운드 케이크는 버터 크림화 단계에서 포집된 공기가 굽기 시 팽창과 부드러운 식감을 좌우합니다. 버터가 녹아 기름이 뜨지 않도록 20°C 안팎의 실온 상태를 유지하세요.</p>
+          </aside>
+        </section>
+
+        <figure class="media-stage">
+          <div class="media-frame">
+            <img src="images/step1_creaming.png" width="1152" height="864" loading="lazy" decoding="async" alt="유리 볼에 담긴 실온 연화 우유버터와 황금빛 비정제 원당을 크림화하기 위해 준비한 모습">
+          </div>
+          <figcaption class="media-caption">실온 연화 버터에 비정제 원당을 더해 크림화하는 첫 단계</figcaption>
+        </figure>
+    </div>
+  </main>
+
+  <nav class="slide-nav" aria-label="슬라이드 탐색">
+    <div class="slide-nav-inner">
+      <a class="slide-nav-btn" href="04-ingredients.html" aria-label="이전 슬라이드 (04번 준비물 및 재료 계량표)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>이전</span></a>
+      <a class="slide-nav-hub" href="slides.html" aria-label="전체 목차로 돌아가기 (현재 5 / 12)">05 / 12</a>
+      <a class="slide-nav-btn" href="06-step-2.html" aria-label="다음 슬라이드 (06번 달걀 나누어 넣고 유화하기)"><span>다음</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const prevUrl = "04-ingredients.html";
+      const nextUrl = "06-step-2.html";
+      document.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowRight' && nextUrl) {
+          e.preventDefault();
+          window.location.href = nextUrl;
+        } else if (e.key === 'ArrowLeft' && prevUrl) {
+          e.preventDefault();
+          window.location.href = prevUrl;
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          window.location.href = 'slides.html';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

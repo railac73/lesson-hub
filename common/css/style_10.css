@@ -1,0 +1,1026 @@
+/* ==========================================================================
+   10_모카_파운드_케이크 단일 공통 스타일시트
+   Path: ws_han/common/css/style_10.css
+   Standards: Impeccable Design System · Astryx Modular Layout ·
+              Google Modern Web Guidance · unslop Editorial Baking Book
+   ========================================================================== */
+
+:root {
+  /* Palette — Editorial Baking Book Warm Paper Tone-on-Tone */
+  --bg-canvas: #FAF6F0;
+  --surface-card: #FFFFFF;
+  --surface-paper: #F4EDE3;
+  --surface-callout: #FDF8EF;
+  --border-hairline: #EAE0D5;
+  --border-strong: #D9C9B8;
+
+  /* Brand Accent — Roasted Mocha & Espresso Gold */
+  --accent-gold: #C98E46;
+  --accent-orange: #8B572A;
+  --accent-ink: #6B3E1B;        /* WCAG AA+ (>= 6.5:1 on #FAF6F0 & #FFFFFF) */
+  --accent-soft: #F7EFE5;
+
+  /* Typography Ink — High Contrast Espresso & Warm Brown */
+  --text-primary: #2C221E;      /* ~14.6:1 on #FAF6F0, ~15.8:1 on #FFFFFF */
+  --text-secondary: #6E5D54;    /* ~5.7:1 on #FAF6F0, ~6.2:1 on #FFFFFF */
+  --text-muted: #76645A;        /* ~5.0:1 on #FAF6F0, ~5.5:1 on #FFFFFF */
+
+  /* 8pt Grid Spacing Scale */
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-1-5: 12px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+
+  /* Radii & Restrained Elevation */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgba(44, 34, 30, 0.04), 0 6px 18px rgba(44, 34, 30, 0.03);
+  --shadow-media: 0 4px 16px rgba(44, 34, 30, 0.06);
+
+  /* Typography */
+  --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout Dimensions */
+  --container-max: 1200px;
+  --nav-height: 60px;
+  --progress-height: 3px;
+
+  /* Motion & Focus */
+  --transition-fast: 0.16s ease;
+  --transition-base: 0.22s ease;
+  --focus-outline: 2px solid var(--accent-orange);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+  min-height: 100vh;
+  overflow-x: clip;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Skip Link for Keyboard Accessibility */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-2);
+  z-index: 10000;
+  padding: var(--space-1) var(--space-2);
+  background: var(--text-primary);
+  color: var(--surface-card);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   SPA View Controller (slides.html) & Standalone Slide Mode (01~12.html)
+   ========================================================================== */
+.view {
+  display: none;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.view.active {
+  display: block;
+  opacity: 1;
+}
+
+#slide-view.active,
+body.standalone-slide {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Top Progress Bar
+   ========================================================================== */
+.slide-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--progress-height);
+  background-color: var(--border-hairline);
+  z-index: 1000;
+}
+
+.slide-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--accent-gold);
+  transition: width var(--transition-base);
+}
+
+/* ==========================================================================
+   HUB VIEW — Editorial Recipe Index
+   ========================================================================== */
+#hub-view {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 48px) var(--space-8);
+}
+
+.hub-header {
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.hub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.hub-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--accent-gold);
+}
+
+.page-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.625rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.page-subtitle {
+  font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+.hub-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  margin-top: var(--space-1);
+}
+
+.hub-meta-pill {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 4px var(--space-1-5);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hub Sections */
+.section {
+  margin-bottom: var(--space-5);
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding-bottom: var(--space-1-5);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.num-range {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-hairline);
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.card:hover {
+  border-color: var(--accent-orange);
+  background-color: var(--surface-callout);
+}
+
+.card-num {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.card-file {
+  margin-top: auto;
+  padding-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SLIDE STAGE — Astryx Modular Shell
+   ========================================================================== */
+.slide-shell {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 3.2vh, 40px) clamp(20px, 4vw, 48px) calc(var(--nav-height) + var(--space-4));
+}
+
+/* Module 1: slide-header */
+.slide-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.slide-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+}
+
+.slide-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.slide-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.slide-title {
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.slide-counter {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 4px var(--space-1-5);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slide Body Container */
+.slide-body {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Module 2: content-panel & Module 3: media-stage & Module 4: tip-callout
+   ========================================================================== */
+.content-panel {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 2.6vw, 32px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.content-panel--paper {
+  background-color: var(--surface-callout);
+}
+
+.panel-heading {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+  padding-bottom: var(--space-1-5);
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1-5);
+}
+
+.panel-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 3px var(--space-1);
+  white-space: nowrap;
+}
+
+/* Media Stage & Fixed 4:3 Ratio Frame (Zero CLS) */
+.media-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.media-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--surface-paper);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-media);
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.media-frame--portrait img {
+  object-position: center 20%;
+}
+
+.media-caption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  padding-left: var(--space-1-5);
+  border-left: 2px solid var(--accent-gold);
+}
+
+/* Tip Callout Box (Fail-Proof Baking Tip) */
+.tip-callout {
+  margin-top: auto;
+  background-color: var(--surface-callout);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+}
+
+.tip-callout-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.tip-callout-text {
+  font-size: clamp(0.875rem, 1.15vw, 0.9375rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Section-Specific Standardized Layouts
+   ========================================================================== */
+
+/* 01: Editorial Instructor Profile (2-Column) */
+.layout-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.profile-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.profile-name {
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.profile-quote {
+  font-size: clamp(1rem, 1.45vw, 1.1875rem);
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--text-primary);
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--accent-gold);
+}
+
+.profile-subcopy {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.editorial-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.editorial-list li {
+  position: relative;
+  padding-left: var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.editorial-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-orange);
+}
+
+/* 02: Career & Awards (2-Column Balanced Editorial CV) */
+.layout-career {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.career-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.timeline-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--space-1-5);
+  align-items: baseline;
+  padding-bottom: var(--space-1-5);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.timeline-year {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-detail {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.timeline-detail-note {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.career-footnote {
+  margin-top: auto;
+  padding-top: var(--space-1-5);
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* 03: Lesson Showcase (Recipe Intro + Hero Photo) */
+.layout-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.showcase-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.recipe-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1-5);
+}
+
+.recipe-fact {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-1-5) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recipe-fact-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.recipe-fact-value {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 04: Ingredients Spec Grid + Photo */
+.layout-ingredients {
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1-5);
+}
+
+.spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--space-1-5) var(--space-2);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.spec-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.spec-note {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.spec-qty {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.spec-row--highlight {
+  background-color: var(--surface-callout);
+  border-color: var(--border-strong);
+}
+
+/* 05~12: Standardized 45% / 55% Step Split Layout */
+.layout-step {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.step-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1-5);
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  background-color: var(--accent-gold);
+  border-radius: var(--radius-sm);
+  padding: 4px var(--space-1-5);
+  font-variant-numeric: tabular-nums;
+}
+
+.step-phase {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.step-heading {
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.step-desc {
+  font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+  line-height: 1.68;
+  color: var(--text-primary);
+}
+
+.step-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.step-checklist li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.step-checklist strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Module 5: Bottom Navigation Bar (slide-nav)
+   ========================================================================== */
+.slide-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background-color: var(--surface-card);
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.slide-nav-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 0 clamp(20px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.slide-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.slide-nav-btn:hover {
+  border-color: var(--accent-orange);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.slide-nav-btn[aria-disabled="true"],
+.slide-nav-btn.is-disabled {
+  color: var(--text-muted);
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: default;
+}
+
+.slide-nav-hub {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.slide-nav-hub:hover {
+  background-color: var(--surface-paper);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Desktop 16:9, Tablet, Mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .layout-step,
+  .layout-profile,
+  .layout-showcase,
+  .layout-ingredients {
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 820px) {
+  .slide-shell {
+    justify-content: flex-start;
+    padding-top: var(--space-3);
+    padding-bottom: calc(var(--nav-height) + var(--space-3));
+  }
+
+  .slide-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .layout-profile,
+  .layout-career,
+  .layout-showcase,
+  .layout-ingredients,
+  .layout-step {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: var(--space-half);
+  }
+
+  .timeline-year {
+    justify-self: start;
+  }
+
+  .slide-nav-btn {
+    padding: var(--space-1) var(--space-1-5);
+    font-size: 0.8125rem;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preference (Google Modern Web A11y)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==========================================================================
+   Additional Editorial Modules (Comparison / Dual Recipe Split)
+   ========================================================================== */
+.layout-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.compare-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.compare-item {
+  padding: var(--space-1-5) var(--space-2);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-orange);
+  border-radius: var(--radius-sm);
+}
+
+.compare-item-title {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.compare-item-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.media-frame--contain {
+  background-color: var(--surface-card);
+  padding: var(--space-1);
+}
+
+.media-frame--contain img {
+  object-fit: contain;
+}
+
+@media (max-width: 820px) {
+  .layout-compare {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}

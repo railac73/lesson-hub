@@ -429,6 +429,138 @@
       color: #dedee5 !important;
     }
 
+    /* === Filter Bar === */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      font-family: inherit;
+      padding: 9px 18px;
+      border-radius: 100px;
+      border: 1px solid #e4e4ee;
+      background: white;
+      color: #55586e;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #7132f5;
+      color: #7132f5;
+      background: #f9f6ff;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: #7132f5;
+      border-color: #7132f5;
+      color: #ffffff;
+    }
+
+    .lesson-card.is-hidden {
+      display: none;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-right: 44px;
+    }
+
+    .card-top-meta .card-number {
+      margin-bottom: 0;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: #f4f0ff;
+      color: #6228d8;
+      letter-spacing: -0.01em;
+    }
+
+    .card-tag.tag-new {
+      background: #fef3e6;
+      color: #b5540c;
+    }
+
+    /* === Custom Menu Catalog Section === */
+    .catalog-wrap {
+      width: 1280px;
+      margin: 0 auto 72px;
+      padding: 0 80px;
+    }
+
+    .catalog-box {
+      background: white;
+      border: 1px solid #e6e3f2;
+      border-radius: 20px;
+      padding: 32px 36px;
+    }
+
+    .catalog-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f0eef7;
+    }
+
+    .catalog-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #101114;
+      letter-spacing: -0.02em;
+    }
+
+    .catalog-sub {
+      font-size: 13.5px;
+      color: #686b82;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .catalog-col {
+      background: #faf9fd;
+      border: 1px solid #ece9f6;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .catalog-col h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #5d25d1;
+      margin-bottom: 10px;
+    }
+
+    .catalog-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: #45485c;
+      line-height: 1.5;
+    }
+
     /* === Footer === */
     .footer {
       width: 1280px;
@@ -465,7 +597,7 @@
   <div class="stats-bar">
     <div class="stat-chip">
       <i data-lucide="book-open"></i>
-      총 9개 교육자료
+      총 13개 교육자료
     </div>
     <a class="stat-chip stat-chip-link" href="resume/instructor_resume.html">
       <i data-lucide="user"></i>
@@ -473,11 +605,11 @@
     </a>
     <div class="stat-chip">
       <i data-lucide="cake-slice"></i>
-      베이킹 · 요리
+      베이킹 · 요리 · 수제청
     </div>
-    <a class="stat-chip stat-chip-link" href="resume/instructor_resume.html">
-      <i data-lucide="file-text"></i>
-      A4 강사 이력서
+    <a class="stat-chip stat-chip-link" href="card/profile.html">
+      <i data-lucide="smartphone"></i>
+      모바일 프로필
     </a>
     <div class="stat-chip">
       <i data-lucide="lock"></i>
@@ -500,17 +632,21 @@
             INSTRUCTOR RESUME · A4
           </div>
           <h2 class="resume-banner-title">한혜숙 강사 이력서 &amp; 커리큘럼 안내서</h2>
-          <p class="resume-banner-desc">라일락의 작업실 대표 · 2023~2026 초·중·고·복지관 출강 이력, 국가공인 제빵기능사·천연발효빵 마스터 자격 및 대표 9개 레슨 포트폴리오</p>
+          <p class="resume-banner-desc">라일락의 작업실 대표 · 2023~2026 초·중·고·복지관 출강 이력, 국가공인 제빵기능사·천연발효빵 마스터 자격 및 대표 13개 레슨 포트폴리오</p>
         </div>
       </div>
       <div class="resume-banner-actions">
         <a class="resume-btn resume-btn-primary" href="resume/instructor_resume.html" id="resume-view">
           <i data-lucide="file-text"></i>
-          A4 이력서 보기
+          A4 이력서
         </a>
         <a class="resume-btn resume-btn-secondary" href="resume/강사_이력서_한혜숙_A4.pdf" target="_blank" rel="noopener" id="resume-pdf">
           <i data-lucide="download"></i>
-          PDF 보기
+          PDF
+        </a>
+        <a class="resume-btn resume-btn-secondary" href="card/profile.html" id="mobile-profile-link">
+          <i data-lucide="smartphone"></i>
+          모바일 프로필
         </a>
         <a class="resume-btn resume-btn-secondary" href="card/business_card.html" id="business-card-link">
           <i data-lucide="credit-card"></i>
@@ -522,13 +658,23 @@
 
   <!-- Lesson Cards -->
   <main class="lessons-container">
+    <div class="filter-bar" role="group" aria-label="교육자료 카테고리 필터">
+      <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">전체 (13)</button>
+      <button type="button" class="filter-btn" data-cat="baking" aria-pressed="false">구움과자 · 케이크 (7)</button>
+      <button type="button" class="filter-btn" data-cat="bread" aria-pressed="false">발효빵 · 샌드위치 (4)</button>
+      <button type="button" class="filter-btn" data-cat="cooking" aria-pressed="false">요리 · 수제청 (2)</button>
+    </div>
+
     <div class="lessons-grid">
 
       <!-- 01. 곰돌이 마들렌 -->
-      <a class="lesson-card" href="lessons/01_곰돌이_마들렌/slides.html" id="lesson-01">
+      <a class="lesson-card" href="lessons/01_곰돌이_마들렌/slides.html" id="lesson-01" data-cat="baking">
         <div class="card-gradient"></div>
         <div class="card-body">
-          <div class="card-number">Lesson 01</div>
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 01</div>
+            <span class="card-tag">전 연령·복지관</span>
+          </div>
           <h2 class="card-lesson-title">곰돌이 마들렌<br>만들기</h2>
           <p class="card-desc">우유버터, 비정제 원당, 유기농 박력분, 무항생제 달걀로 만드는 귀여운 곰돌이 모양 마들렌</p>
           <div class="card-meta">
@@ -548,10 +694,13 @@
       </a>
 
       <!-- 02. 감자샐러드 샌드위치 -->
-      <a class="lesson-card" href="lessons/02_감자샐러드_샌드위치/slides.html" id="lesson-02">
+      <a class="lesson-card" href="lessons/02_감자샐러드_샌드위치/slides.html" id="lesson-02" data-cat="bread">
         <div class="card-gradient"></div>
         <div class="card-body">
-          <div class="card-number">Lesson 02</div>
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 02</div>
+            <span class="card-tag">시니어·복지관</span>
+          </div>
           <h2 class="card-lesson-title">감자샐러드<br>샌드위치 만들기</h2>
           <p class="card-desc">직접 만든 유기농 식빵, 풀리쉬 사전반죽, 고소한 우유 삶은 감자와 달걀로 속을 꽉 채운 샌드위치</p>
           <div class="card-meta">
@@ -571,10 +720,13 @@
       </a>
 
       <!-- 03. 오픈 단팥빵 -->
-      <a class="lesson-card" href="lessons/03_오픈 단팥빵/slides.html" id="lesson-03">
+      <a class="lesson-card" href="lessons/03_오픈 단팥빵/slides.html" id="lesson-03" data-cat="bread">
         <div class="card-gradient"></div>
         <div class="card-body">
-          <div class="card-number">Lesson 03</div>
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 03</div>
+            <span class="card-tag">시니어·초등</span>
+          </div>
           <h2 class="card-lesson-title">오픈 단팥빵<br>만들기</h2>
           <p class="card-desc">직접 만든 모닝빵과 달달한 통팥을 이용해 만드는 귀엽고 맛있는 오픈 단팥빵</p>
           <div class="card-meta">
@@ -594,10 +746,13 @@
       </a>
 
       <!-- 04. 보우짱 크럼블 머핀 -->
-      <a class="lesson-card" href="lessons/04_보우짱_크럼블_머핀/slides.html" id="lesson-04">
+      <a class="lesson-card" href="lessons/04_보우짱_크럼블_머핀/slides.html" id="lesson-04" data-cat="baking">
         <div class="card-gradient"></div>
         <div class="card-body">
-          <div class="card-number">Lesson 04</div>
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 04</div>
+            <span class="card-tag">학부모·성인</span>
+          </div>
           <h2 class="card-lesson-title">보우짱 크럼블 머핀<br>만들기</h2>
           <p class="card-desc">달콤하고 포슬포슬한 보우짱(미니 단호박)과 고소 바삭한 소보로 크럼블이 듬뿍 올라간 영양 머핀</p>
           <div class="card-meta">
@@ -617,10 +772,13 @@
       </a>
 
       <!-- 05. 청귤청 -->
-      <a class="lesson-card" href="lessons/05_청귤청/slides.html" id="lesson-05">
+      <a class="lesson-card" href="lessons/05_청귤청/slides.html" id="lesson-05" data-cat="cooking">
         <div class="card-gradient"></div>
         <div class="card-body">
-          <div class="card-number">Lesson 05</div>
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 05</div>
+            <span class="card-tag">계절 특강</span>
+          </div>
           <h2 class="card-lesson-title">청귤청<br>만들기</h2>
           <p class="card-desc">제주 무농약 청귤과 사탕수수 즙으로 만든 비정제 원당으로 만드는 건강하고 상큼한 수제 청귤청</p>
           <div class="card-meta">
@@ -640,12 +798,15 @@
       </a>
 
       <!-- 06. 고구마 크럼블 머핀 -->
-      <a class="lesson-card" href="lessons/06_고구마_크럼블 머핀/slides.html" id="lesson-06">
+      <a class="lesson-card" href="lessons/06_고구마_크럼블 머핀/slides.html" id="lesson-06" data-cat="baking">
         <div class="card-gradient"></div>
         <div class="card-body">
-          <div class="card-number">Lesson 06</div>
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 06</div>
+            <span class="card-tag">진로·생태 · 영상</span>
+          </div>
           <h2 class="card-lesson-title">고구마 크럼블 머핀<br>만들기</h2>
-          <p class="card-desc">달콤하고 영양 가득한 찐고구마와 바삭 고소한 소보로 크럼블이 듬뿍 올라간 포근한 수제 머핀</p>
+          <p class="card-desc">달콤하고 영양 가득한 찐고구마와 바삭 고소한 소보로 크럼블 머핀 · 시판 빵 성분 비교 &amp; 시연 영상 연동</p>
           <div class="card-meta">
             <span class="card-meta-item">
               <i data-lucide="layers"></i>
@@ -653,7 +814,7 @@
             </span>
             <span class="card-meta-item">
               <i data-lucide="clock"></i>
-              약 35분
+              약 35~90분
             </span>
           </div>
         </div>
@@ -663,10 +824,13 @@
       </a>
 
       <!-- 07. 유기농 식빵 & 소보로빵 -->
-      <a class="lesson-card" href="lessons/07_유기농_식빵_소보로빵/slides.html" id="lesson-07">
+      <a class="lesson-card" href="lessons/07_유기농_식빵_소보로빵/slides.html" id="lesson-07" data-cat="bread">
         <div class="card-gradient"></div>
         <div class="card-body">
-          <div class="card-number">Lesson 07</div>
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 07</div>
+            <span class="card-tag">학부모 심화</span>
+          </div>
           <h2 class="card-lesson-title">유기농 식빵 &amp;<br>소보로빵 만들기</h2>
           <p class="card-desc">유기농 강력분, T65, 풀리쉬 사전반죽으로 화이트리에보다 맛있고 소화가 잘 되는 수제 식빵과 바삭한 소보로빵 (하남경영고 학부모 특강)</p>
           <div class="card-meta">
@@ -686,10 +850,13 @@
       </a>
 
       <!-- 08. 곰돌이 마들렌 케이크 -->
-      <a class="lesson-card" href="lessons/08_곰돌이_마들렌_케이크/slides.html" id="lesson-08">
+      <a class="lesson-card" href="lessons/08_곰돌이_마들렌_케이크/slides.html" id="lesson-08" data-cat="baking">
         <div class="card-gradient"></div>
         <div class="card-body">
-          <div class="card-number">Lesson 08</div>
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 08</div>
+            <span class="card-tag">초등·학부모</span>
+          </div>
           <h2 class="card-lesson-title">귀여운 곰돌이<br>마들렌 케이크</h2>
           <p class="card-desc">은은한 커피향 곰돌이 마들렌에 초코펜으로 예쁜 표정을 그리고 무스띠 틀과 토퍼로 완성하는 나만의 마들렌 케이크 (산곡초등학교 특강)</p>
           <div class="card-meta">
@@ -709,10 +876,13 @@
       </a>
 
       <!-- 09. 사과 감자샐러드 샌드위치 -->
-      <a class="lesson-card" href="lessons/09_사과_감자샐러드_샌드위치/slides.html" id="lesson-09">
+      <a class="lesson-card" href="lessons/09_사과_감자샐러드_샌드위치/slides.html" id="lesson-09" data-cat="bread">
         <div class="card-gradient"></div>
         <div class="card-body">
-          <div class="card-number">Lesson 09</div>
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 09</div>
+            <span class="card-tag">시니어·복지관</span>
+          </div>
           <h2 class="card-lesson-title">사과 감자샐러드<br>샌드위치 만들기</h2>
           <p class="card-desc">직접 만든 유기농 식빵, 풀리쉬 사전반죽, 우유에 삶은 감자·달걀에 아삭하고 상큼한 사과를 더한 샌드위치</p>
           <div class="card-meta">
@@ -731,8 +901,160 @@
         </div>
       </a>
 
+      <!-- 10. 모카 파운드 케이크 -->
+      <a class="lesson-card" href="lessons/10_모카_파운드_케이크/slides.html" id="lesson-10" data-cat="baking">
+        <div class="card-gradient"></div>
+        <div class="card-body">
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 10</div>
+            <span class="card-tag tag-new">NEW · 학부모 인기</span>
+          </div>
+          <h2 class="card-lesson-title">모카 파운드 케이크<br>만들기</h2>
+          <p class="card-desc">100% 우유 발효버터와 비정제 원당, 은은한 커피 향으로 굽는 정통 크림법 파운드 케이크 (시판 3사 성분표 비교 포함 · 플레인 겸용)</p>
+          <div class="card-meta">
+            <span class="card-meta-item">
+              <i data-lucide="layers"></i>
+              12 슬라이드
+            </span>
+            <span class="card-meta-item">
+              <i data-lucide="clock"></i>
+              약 60~90분
+            </span>
+          </div>
+        </div>
+        <div class="card-arrow">
+          <i data-lucide="arrow-right"></i>
+        </div>
+      </a>
+
+      <!-- 11. 누구나 라자냐 & 그리스식 샐러드 -->
+      <a class="lesson-card" href="lessons/11_누구나_라자냐_그리스식_샐러드/slides.html" id="lesson-11" data-cat="cooking">
+        <div class="card-gradient"></div>
+        <div class="card-body">
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 11</div>
+            <span class="card-tag tag-new">NEW · 쿠킹 클래스</span>
+          </div>
+          <h2 class="card-lesson-title">누구나 라자냐 &amp;<br>그리스식 샐러드</h2>
+          <p class="card-desc">대파기름으로 잡내를 잡은 진한 미트 라자냐와 직접 만드는 수제 리코타 치즈·파르펠레 그리스식 샐러드 홈파티 요리</p>
+          <div class="card-meta">
+            <span class="card-meta-item">
+              <i data-lucide="layers"></i>
+              10 슬라이드
+            </span>
+            <span class="card-meta-item">
+              <i data-lucide="clock"></i>
+              약 90~120분
+            </span>
+          </div>
+        </div>
+        <div class="card-arrow">
+          <i data-lucide="arrow-right"></i>
+        </div>
+      </a>
+
+      <!-- 12. 오트밀 초코칩 쿠키 -->
+      <a class="lesson-card" href="lessons/12_오트밀_초코칩_쿠키/slides.html" id="lesson-12" data-cat="baking">
+        <div class="card-gradient"></div>
+        <div class="card-body">
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 12</div>
+            <span class="card-tag tag-new">NEW · 학부모·가족</span>
+          </div>
+          <h2 class="card-lesson-title">오트밀 초코칩 쿠키<br>만들기</h2>
+          <p class="card-desc">크리스피 오트밀, 벨기에 다크 초코칩, 로스팅 호두를 듬뿍 넣고 30분 냉장 휴지로 바삭하게 구워내는 수제 아메리칸 쿠키</p>
+          <div class="card-meta">
+            <span class="card-meta-item">
+              <i data-lucide="layers"></i>
+              10 슬라이드
+            </span>
+            <span class="card-meta-item">
+              <i data-lucide="clock"></i>
+              약 60분
+            </span>
+          </div>
+        </div>
+        <div class="card-arrow">
+          <i data-lucide="arrow-right"></i>
+        </div>
+      </a>
+
+      <!-- 13. 촉촉한 초코 머핀 -->
+      <a class="lesson-card" href="lessons/13_초코_머핀/slides.html" id="lesson-13" data-cat="baking">
+        <div class="card-gradient"></div>
+        <div class="card-body">
+          <div class="card-top-meta">
+            <div class="card-number">Lesson 13</div>
+            <span class="card-tag tag-new">NEW · 초등·학부모</span>
+          </div>
+          <h2 class="card-lesson-title">촉촉한 초코 머핀<br>만들기</h2>
+          <p class="card-desc">우유 발효버터, 유기농 박력분, 무가당 코코아 파우더와 벨기에 초코칩으로 우리 가족이 안심하고 즐기는 기본 초코 머핀</p>
+          <div class="card-meta">
+            <span class="card-meta-item">
+              <i data-lucide="layers"></i>
+              10 슬라이드
+            </span>
+            <span class="card-meta-item">
+              <i data-lucide="clock"></i>
+              약 45~60분
+            </span>
+          </div>
+        </div>
+        <div class="card-arrow">
+          <i data-lucide="arrow-right"></i>
+        </div>
+      </a>
+
     </div>
   </main>
+
+  <!-- Custom Menu Catalog -->
+  <section class="catalog-wrap" aria-label="맞춤 개설 가능 보유 레시피 카탈로그">
+    <div class="catalog-box">
+      <div class="catalog-head">
+        <h2 class="catalog-title">맞춤 개설 가능 보유 레시피 카탈로그</h2>
+        <span class="catalog-sub">대상·계절·예산에 맞춰 추가 개설 가능한 라일락의 작업실 보유 레시피</span>
+      </div>
+      <div class="catalog-grid">
+        <div class="catalog-col">
+          <h3>시즌 · 디자인 케이크</h3>
+          <ul>
+            <li>• 크리스마스 과일 케이크</li>
+            <li>• 청귤 버터 케이크 (레몬 아이싱)</li>
+            <li>• 생화 케이크 디자인</li>
+            <li>• 촉촉한 수제 쉬폰 케이크</li>
+          </ul>
+        </div>
+        <div class="catalog-col">
+          <h3>천연발효 · 하드 계열 빵</h3>
+          <ul>
+            <li>• 풀먼 식빵 (플레인·통밀·분말)</li>
+            <li>• 프랑스식 바게트</li>
+            <li>• 레즌누아 (무화과·호두)</li>
+            <li>• 아토피 환아용 무첨가 찐빵</li>
+          </ul>
+        </div>
+        <div class="catalog-col">
+          <h3>쿠키 · 머핀 · 파이류</h3>
+          <ul>
+            <li>• 단짠단짠 콘 쿠키 · 휘낭시에</li>
+            <li>• 뉴욕 · 말차 르뱅 쿠키</li>
+            <li>• 제주 당근 머핀 · 모카 마들렌</li>
+            <li>• 수제 호두 파이 · 호박 파이</li>
+          </ul>
+        </div>
+        <div class="catalog-col">
+          <h3>초등 돌봄 · 쿠킹 클래스</h3>
+          <ul>
+            <li>• 유기농 식빵 피자 (자연치즈)</li>
+            <li>• 수제 리코타 치즈 샐러드</li>
+            <li>• 출판의 날·행사 대량 답례품</li>
+            <li>• 시판 빵 식품성분표 탐구</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer class="footer">
@@ -744,6 +1066,20 @@
 
   <script>
     lucide.createIcons();
+    (function () {
+      const btns = Array.from(document.querySelectorAll('.filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.lesson-card'));
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cat = btn.dataset.cat;
+          btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+          cards.forEach(function (card) {
+            const match = cat === 'all' || card.dataset.cat === cat;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+    })();
   </script>
 </body>
 

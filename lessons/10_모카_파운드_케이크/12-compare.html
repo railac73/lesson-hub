@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script src="../../common/js/lesson-guard.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 · 시판 파운드 케이크 성분표 비교 탐구 — 모카 파운드 케이크 만들기</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../common/css/style_10.css">
+</head>
+<body class="standalone-slide">
+  <a class="skip-link" href="#main-slide">본문으로 건너뛰기</a>
+
+  <div class="slide-progress-track" role="progressbar" aria-label="강의 진행률" aria-valuemin="1" aria-valuemax="12" aria-valuenow="12">
+    <div class="slide-progress-fill" style="width: 100.00%;"></div>
+  </div>
+
+  <main id="main-slide" class="slide-shell">
+    <header class="slide-header">
+      <div class="slide-header-main">
+        <span class="slide-eyebrow"><span class="slide-eyebrow-dot" aria-hidden="true"></span>INGREDIENT LAB · 시판 빵 성분표 비교</span>
+        <h1 class="slide-title">시판 파운드 케이크 성분표 비교 탐구</h1>
+      </div>
+      <span class="slide-counter" aria-label="현재 슬라이드 12 / 전체 12">12 / 12</span>
+    </header>
+
+    <div class="slide-body layout-compare">
+        <section class="content-panel" aria-label="시판 파운드 케이크와 수제 파운드 비교">
+          <h2 class="panel-heading">
+            <span>원재료명 비교 핵심 포인트</span>
+            <span class="panel-tag">성분표 읽기</span>
+          </h2>
+          <ul class="compare-list">
+            <li class="compare-item">
+              <span class="compare-item-title">유지류: 마가린·쇼트닝 vs 100% 우유 발효버터</span>
+              <p class="compare-item-desc">시판 파운드 케이크(파리바게뜨·뚜레쥬르 등)는 팜유·야자경화유 기반 마가린과 쇼트닝을 주로 사용하지만, 수제 교안은 100% 우유 발효버터만 사용합니다.</p>
+            </li>
+            <li class="compare-item">
+              <span class="compare-item-title">달걀·당류: 냉동 전란액·물엿 vs 무항생제 생달걀·비정제 원당</span>
+              <p class="compare-item-desc">시판 대량 생산품은 가공 난황액·난백액과 고당류 믹스(코스트코 등 100g당 당류 37g)를 사용하는 반면, 신선한 무항생제 달걀과 비정제 원당을 배합합니다.</p>
+            </li>
+            <li class="compare-item">
+              <span class="compare-item-title">첨가물: 혼합제제·유화제·합성향료 배제</span>
+              <p class="compare-item-desc">D-소비톨, 글리세린지방산에스테르, 잔탄검, 합성 바닐라·호두향 없이 정직한 기본 재료만으로 완성합니다.</p>
+            </li>
+          </ul>
+        </section>
+
+        <figure class="media-stage">
+          <div class="media-frame media-frame--contain">
+            <img src="images/extra_paris_label.png" width="1111" height="488" loading="lazy" decoding="async" alt="마가린, 쇼트닝, 혼합제제 식품첨가물, 합성향료 등이 표기된 시판 호두 파운드 케이크 실제 원재료명 라벨">
+          </div>
+          <figcaption class="media-caption">실제 시판 파운드 케이크 뒷면 원재료명 표기 사례 — 구매 전 유지류와 첨가물 확인 습관이 중요합니다</figcaption>
+        </figure>
+    </div>
+  </main>
+
+  <nav class="slide-nav" aria-label="슬라이드 탐색">
+    <div class="slide-nav-inner">
+      <a class="slide-nav-btn" href="11-tips.html" aria-label="이전 슬라이드 (11번 원 포인트 조리 팁 및 보관 가이드)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>이전</span></a>
+      <a class="slide-nav-hub" href="slides.html" aria-label="전체 목차로 돌아가기 (현재 12 / 12)">12 / 12</a>
+      <span class="slide-nav-btn is-disabled" aria-disabled="true"><span>다음</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const prevUrl = "11-tips.html";
+      const nextUrl = null;
+      document.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowRight' && nextUrl) {
+          e.preventDefault();
+          window.location.href = nextUrl;
+        } else if (e.key === 'ArrowLeft' && prevUrl) {
+          e.preventDefault();
+          window.location.href = prevUrl;
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          window.location.href = 'slides.html';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
