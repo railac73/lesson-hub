@@ -9,7 +9,7 @@
   <meta name="keywords" content="Railac의 맛있는 자료 홈, Railac, 라일락의 작업실, 한혜숙 강사, 하남 베이킹 출강, 학부모 베이킹 특강, 초등 진로체험 베이킹, 천연발효빵 강사, 유기농 식빵 클래스, 시니어 베이킹, 제과제빵 출강, 곰돌이 마들렌, 고구마 크럼블 머핀, 보우짱 크럼블 머핀, 수제 청귤청">
   <meta name="author" content="한혜숙 (라일락의 작업실)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#FAF6F0">
+  <meta name="theme-color" content="#FFFFFF">
   <!-- 검색엔진 소유권 인증 시 아래 주석을 해제하고 발급받은 content 값을 입력하세요 -->
   <!-- <meta name="google-site-verification" content="GOOGLE_VERIFICATION_CODE" /> -->
   <!-- <meta name="naver-site-verification" content="NAVER_VERIFICATION_CODE" /> -->
@@ -154,21 +154,23 @@
       color-scheme: light;
       --bg-canvas: #FFFFFF;
       --bg-surface: #FFFFFF;
-      --bg-soft: #F5F2EE;
-      --bg-soft-hover: #EAE4DC;
+      --bg-soft: #F5F2F6;
+      --bg-soft-hover: #EBE4EE;
 
-      --ink-primary: #231C18;
-      --ink-secondary: #564B44;
-      --ink-muted: #665A52;
+      --ink-primary: #241B26;
+      --ink-secondary: #534657;
+      --ink-muted: #655869;
 
-      --accent-crust: #8A4F1E;
-      --accent-crust-hover: #6E3D15;
-      --accent-crust-soft: #F7ECDF;
+      --accent-plum: #5B3C63;
+      --accent-plum-hover: #462B4D;
+      --accent-plum-deep: #2E1E36;
+      --accent-plum-soft: #F2EAF5;
+      --accent-crust: #8A5424;
       --accent-sage: #2B563E;
       --accent-sage-soft: #EAF3ED;
 
-      --border-hairline: #E5DFD7;
-      --border-strong: #CBBFA9;
+      --border-hairline: #E6DEE9;
+      --border-strong: #CBBCD1;
 
       --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       --font-serif: 'Playfair Display', Georgia, serif;
@@ -206,7 +208,7 @@
     }
 
     ::selection {
-      background-color: var(--accent-crust-soft);
+      background-color: var(--accent-plum-soft);
       color: var(--ink-primary);
     }
 
@@ -214,7 +216,7 @@
     button:focus-visible,
     input:focus-visible,
     summary:focus-visible {
-      outline: 2px solid var(--accent-crust);
+      outline: 2px solid var(--accent-plum);
       outline-offset: 2px;
     }
 
@@ -273,8 +275,8 @@
       width: 26px;
       height: 26px;
       border-radius: 6px;
-      background-color: var(--ink-primary);
-      color: var(--bg-canvas);
+      background-color: var(--accent-plum-deep);
+      color: #FAF6FB;
       font-family: var(--font-serif);
       font-size: 0.95rem;
       font-weight: 800;
@@ -319,13 +321,13 @@
     }
 
     .topbar-link--accent {
-      background-color: var(--ink-primary);
-      color: var(--bg-canvas);
+      background-color: var(--accent-plum-deep);
+      color: #FAF6FB;
       margin-left: 4px;
     }
 
     .topbar-link--accent:hover {
-      background-color: var(--accent-crust);
+      background-color: var(--accent-plum);
       color: var(--bg-surface);
     }
 
@@ -371,11 +373,11 @@
       font-weight: 800;
       line-height: 1;
       padding-bottom: 0.04em;
-      color: var(--bg-canvas);
-      background-color: var(--ink-primary);
+      color: #FAF6FB;
+      background-color: var(--accent-plum-deep);
       border-radius: 0.2em;
-      border: 1.5px solid #4A3C34;
-      box-shadow: inset 0 0 0 2px rgba(250, 246, 240, 0.24), 0 6px 14px rgba(35, 28, 24, 0.14);
+      border: 1.5px solid var(--accent-plum);
+      box-shadow: inset 0 0 0 2px rgba(250, 246, 251, 0.24), 0 6px 14px rgba(46, 30, 54, 0.16);
       transform: rotate(-4deg);
       transition: transform 0.25s var(--ease-out);
     }
@@ -385,7 +387,7 @@
     }
 
     .hero h1 .brand-accent {
-      color: var(--accent-crust);
+      color: var(--accent-plum);
     }
 
     .hero-lead {
@@ -470,12 +472,12 @@
     }
 
     .btn-primary {
-      background-color: var(--accent-crust);
+      background-color: var(--accent-plum);
       color: var(--bg-surface);
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-crust-hover);
+      background-color: var(--accent-plum-hover);
     }
 
     .btn-secondary {
@@ -536,9 +538,9 @@
     }
 
     .filter-btn[aria-pressed="true"] {
-      background-color: var(--ink-primary);
-      border-color: var(--ink-primary);
-      color: var(--bg-canvas);
+      background-color: var(--accent-plum-deep);
+      border-color: var(--accent-plum-deep);
+      color: #FAF6FB;
     }
 
     .search-box {
@@ -567,7 +569,7 @@
       color: var(--ink-primary);
       font-family: inherit;
       font-size: 0.875rem;
-      caret-color: var(--accent-crust);
+      caret-color: var(--accent-plum);
       transition: border-color 0.18s var(--ease-out);
     }
 
@@ -630,7 +632,7 @@
     }
 
     .lesson-card:hover {
-      border-color: var(--accent-crust);
+      border-color: var(--accent-plum);
       transform: translateY(-3px);
     }
 
@@ -744,7 +746,7 @@
     }
 
     .card-open-hint {
-      color: var(--accent-crust);
+      color: var(--accent-plum);
       font-weight: 700;
     }
 
@@ -820,7 +822,7 @@
     .catalog-col h3 {
       font-size: 0.9375rem;
       font-weight: 700;
-      color: var(--accent-crust);
+      color: var(--accent-plum);
       margin-bottom: 10px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border-hairline);
@@ -871,7 +873,7 @@
       content: '+';
       font-size: 1.15rem;
       font-weight: 700;
-      color: var(--accent-crust);
+      color: var(--accent-plum);
       flex-shrink: 0;
     }
 
@@ -923,7 +925,7 @@
     }
 
     .footer-links a:hover {
-      color: var(--accent-crust);
+      color: var(--accent-plum);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
